@@ -20,7 +20,8 @@ module.exports = async function publish({ github, context, core }, directory = "
   if (ref !== "refs/heads/main" || !["push", "workflow_dispatch"].includes(eventName)) return;
   const { git, repos } = github.rest;
   const head = async () => (await git.getRef({ ...repo, ref: "heads/main" })).data.object.sha;
-  if (await head() !== sha) return core.notice("A newer commit is on main. Skipping this build.");
+  const skip = () => core.notice("A newer commit is on main. Skipping this build.");
+  if (await head() !== sha) return skip();
 
   const short = sha.slice(0, 7);
   const input = `NodeModulesCleaner_${version}_${short}_aarch64.dmg`;
@@ -68,6 +69,14 @@ module.exports = async function publish({ github, context, core }, directory = "
   const replaced = [];
   let moved = false;
 
+  async function rollback() {
+    const warn = error => core.warning(`Release cleanup failed: ${error.message}`);
+    if (moved) await moveTag(previous.object.sha).catch(warn);
+    if (!current) return repos.deleteRelease(target).catch(warn);
+    await Promise.all(uploaded.map(id => remove(id).catch(warn)));
+    await Promise.all(replaced.map(({ id, name }) => rename(id, name).catch(warn)));
+  }
+
   // Keep both working downloads until both replacements have finished uploading.
   try {
     const results = await Promise.allSettled(files.map(async ({ name, data, type }) => {
@@ -84,7 +93,10 @@ module.exports = async function publish({ github, context, core }, directory = "
     }));
     const failure = results.find(result => result.status === "rejected");
     if (failure) throw failure.reason;
-    if (await head() !== sha) throw new Error("main changed during upload. Skipping this build.");
+    if (await head() !== sha) {
+      await rollback();
+      return skip();
+    }
 
     if (current) {
       for (const [index, { name }] of files.entries()) {
@@ -103,14 +115,7 @@ module.exports = async function publish({ github, context, core }, directory = "
     }
     await repos.updateRelease({ ...target, ...details, draft: false });
   } catch (error) {
-    const warn = failure => core.warning(`Release cleanup failed: ${failure.message}`);
-    if (moved) await moveTag(previous.object.sha).catch(warn);
-    if (!current) {
-      await repos.deleteRelease(target).catch(warn);
-    } else {
-      await Promise.all(uploaded.map(id => remove(id).catch(warn)));
-      await Promise.all(replaced.map(({ id, name }) => rename(id, name).catch(warn)));
-    }
+    await rollback();
     throw error;
   }
 

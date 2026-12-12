@@ -4,7 +4,7 @@
 
 NodeModulesCleaner は Mac 上の `node_modules` を検索し、使用容量をプロジェクトごとに表示します。不要な依存パッケージのフォルダを選んで削除できます。
 
-**[正式版 DMG をダウンロード（Apple シリコン）](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [開発版ビルド](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [操作デモを見る（GIF）](assets/demo.en.gif)
+**[最新の開発版 DMG をダウンロード（Apple シリコン）](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [正式版](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [操作デモを見る（GIF）](assets/demo.en.gif)
 
 正式版 v0.3.0 のインストーラとアプリの名前は引き続き **NodeClean** で、表示言語は簡体字中国語です。スクリーンショットとデモでは、18 言語に対応した **NodeModulesCleaner** の開発版でサンプルプロジェクトを使用しています。
 
@@ -16,8 +16,9 @@ NodeModulesCleaner は Mac 上の `node_modules` を検索し、使用容量を�
 
 Apple シリコン搭載の Mac と macOS 12.3 以降が必要です。
 
-- 正式版の DMG は [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) からダウンロードします。
-- 開発版を試すには GitHub にサインインし、[GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) で `main` ブランチの直近の成功した実行を開きます。**Artifacts** から NodeModulesCleaner のアーカイブをダウンロードして展開します。
+`main` ブランチでテストとパッケージ作成が成功するたびに、[開発版の DMG](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) が自動更新されます。GitHub にサインインせずにダウンロードできます。
+
+[SHA-256 チェックサムファイル](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [プレリリースの詳細](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. ファイル名が `_aarch64.dmg` で終わるディスクイメージを開きます。
 2. 左側の **NodeModulesCleaner** を右側の **Applications**（アプリケーション）にドラッグします。キーボードを使う場合は、NodeModulesCleaner を選択して `Command+C` でコピーし、`Shift+Command+A` で「アプリケーション」を開いて `Command+V` でペーストします。

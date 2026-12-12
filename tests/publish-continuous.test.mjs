@@ -26,7 +26,7 @@ function response(data) {
   return { data: structuredClone(data) };
 }
 
-async function fixture(t, { first = false, corrupt = false, head = sha, failure } = {}) {
+async function fixture(t, { first = false, corrupt = false, head = sha, advanceMain = false, failure } = {}) {
   const directory = await mkdtemp(join(tmpdir(), "nmc-release-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   await Promise.all([
@@ -80,6 +80,7 @@ async function fixture(t, { first = false, corrupt = false, head = sha, failure 
     async uploadReleaseAsset({ release_id, name, data }) {
       assert.equal(release_id, release.id);
       uploads.push(name);
+      if (advanceMain) refs["heads/main"] = "c".repeat(40);
       if (!first) for (const [key, value] of Object.entries(oldFiles)) assert.equal(files()[key], value);
       if (failure === "upload" && name.startsWith(checksum)) throw new Error("upload failed");
       return response(add(name, Buffer.from(data).toString()));
@@ -134,6 +135,17 @@ test("skips builds superseded on main", async t => {
   assert.deepEqual(repo.uploads, []);
   assert.equal(repo.refs["tags/continuous"], previous);
 });
+
+for (const first of [true, false]) {
+  test(`a push during upload discards the ${first ? "draft" : "staged assets"} without failing CI`, async t => {
+    const repo = await fixture(t, { first, advanceMain: true });
+    await repo.run({ eventName: "workflow_dispatch" });
+    assert.equal(repo.uploads.length, 2);
+    if (first) assert.equal(repo.release, null);
+    else assert.deepEqual(repo.files(), oldFiles);
+    assert.equal(repo.refs["tags/continuous"], first ? null : previous);
+  });
+}
 
 test("pull requests and tag pushes do not publish", async t => {
   const repo = await fixture(t);

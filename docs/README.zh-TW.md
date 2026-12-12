@@ -4,7 +4,7 @@
 
 NodeModulesCleaner 會在 Mac 上尋找 `node_modules`，依專案顯示使用的儲存空間，讓你選擇要清理的相依套件檔案夾。
 
-**[下載正式版 DMG（Apple 晶片）](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [下載開發版](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [觀看操作示範（GIF）](assets/demo.zh-CN.gif)
+**[下載最新開發版 DMG（Apple 晶片）](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [正式版](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [觀看操作示範（GIF）](assets/demo.zh-CN.gif)
 
 v0.3.0 正式版的安裝檔和 App 仍名為 **NodeClean**，介面為簡體中文。截圖與示範使用支援 18 種語言的 **NodeModulesCleaner** 開發版，展示的是範例專案。
 
@@ -16,8 +16,9 @@ v0.3.0 正式版的安裝檔和 App 仍名為 **NodeClean**，介面為簡體中
 
 需要搭載 Apple 晶片且執行 macOS 12.3 或更新版本的 Mac。
 
-- 從 [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) 下載正式版 DMG。
-- 若要試用開發版，請登入 GitHub，在 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) 開啟 `main` 分支最近一次成功的建置，從 **Artifacts** 下載並解壓縮 NodeModulesCleaner 封存檔。
+`main` 分支每次通過測試並成功封裝後，[開發版 DMG](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) 都會自動更新。無需登入 GitHub 即可下載。
+
+[SHA-256 校驗檔](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [預覽版本詳細資訊](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. 開啟檔名以 `_aarch64.dmg` 結尾的磁碟映像檔。
 2. 將左側的 **NodeModulesCleaner** 拖移到右側的 **Applications**（應用程式）。也可以使用鍵盤。選取 NodeModulesCleaner，按 `Command+C` 拷貝，再按 `Shift+Command+A` 開啟「應用程式」，然後按 `Command+V` 貼上。

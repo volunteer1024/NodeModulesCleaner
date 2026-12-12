@@ -9,6 +9,8 @@ const placeholders = text => (text.match(/\{\w+\}/g) ?? []).sort();
 const keys = object => Object.keys(object).sort();
 const readme = code => code === "zh-CN" ? "README.md" : `docs/README.${code}.md`;
 const { productName } = JSON.parse(await read("src-tauri/tauri.conf.json"));
+const releases = `https://github.com/volunteer1024/${productName}/releases`;
+const developmentDMG = `${releases}/download/continuous/${productName}_aarch64.dmg`;
 
 for (const code of codes) {
   assert.equal(systemLanguage([code]), code);
@@ -75,6 +77,9 @@ await Promise.all(codes.map(async code => {
     assert.ok(doc.includes(`](${link})`), `Missing link in ${file} to ${link}`);
   }
   const links = [...doc.matchAll(/(!?)\[([^\]]*)\]\(([^)]+)\)/g)];
+  for (const url of [developmentDMG, `${developmentDMG}.sha256`, `${releases}/tag/continuous`, `${releases}/latest`]) {
+    assert.ok(links.some(([, image, label, target]) => !image && label.trim() && target === url), `Missing download link in ${file} to ${url}`);
+  }
   await Promise.all(links.map(async ([, image, label, target]) => {
     if (image) assert.ok(label.trim(), `Missing image description in ${file} for ${target}`);
     if (!/^(?:[a-z]+:|#|\/)/i.test(target)) {

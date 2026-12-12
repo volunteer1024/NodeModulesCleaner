@@ -4,7 +4,7 @@
 
 NodeModulesCleaner tìm các thư mục `node_modules` trên máy Mac và hiển thị dung lượng từng dự án sử dụng. Bạn chọn những thư mục chứa gói phụ thuộc cần xóa.
 
-**[Tải bản ổn định (chip Apple, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Bản phát triển](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Xem bản minh họa (GIF)](assets/demo.en.gif)
+**[Tải bản phát triển mới nhất (chip Apple, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [Bản ổn định](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [Xem bản minh họa (GIF)](assets/demo.en.gif)
 
 Ở phiên bản v0.3.0, bộ cài và ứng dụng vẫn mang tên **NodeClean**. Giao diện dùng tiếng Trung giản thể. Ảnh chụp màn hình và bản minh họa sử dụng các dự án mẫu trong phiên bản đang phát triển của **NodeModulesCleaner**, có hỗ trợ 18 ngôn ngữ.
 
@@ -16,8 +16,9 @@ Trong bản minh họa, chúng tôi quét `~/Projects` và chọn hai thư mục
 
 Cần có máy Mac dùng chip Apple chạy macOS 12.3 trở lên.
 
-- Tải tệp DMG của bản ổn định từ [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
-- Để dùng thử bản phát triển, hãy đăng nhập vào GitHub và mở lần chạy thành công gần nhất của nhánh `main` trong [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). Tải tệp nén NodeModulesCleaner trong mục **Artifacts** rồi giải nén.
+[Tệp DMG của bản phát triển](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) tự động cập nhật sau mỗi lần kiểm thử và đóng gói thành công trên nhánh `main`. Bạn có thể tải tệp mà không cần đăng nhập vào GitHub.
+
+[Tệp chứa mã kiểm tra SHA-256](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [Chi tiết bản thử nghiệm](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. Mở tệp có tên kết thúc bằng `_aarch64.dmg`.
 2. Kéo **NodeModulesCleaner** ở bên trái vào **Applications** (Ứng dụng) ở bên phải. Nếu dùng bàn phím, hãy chọn NodeModulesCleaner, nhấn `Command+C` để sao chép, `Shift+Command+A` để mở Ứng dụng, rồi nhấn `Command+V` để dán.

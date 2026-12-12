@@ -4,7 +4,7 @@
 
 NodeModulesCleaner menemukan folder `node_modules` di Mac dan menampilkan ruang yang digunakan setiap proyek. Anda memilih sendiri folder dependensi yang akan dihapus.
 
-**[Unduh versi stabil (Apple silicon, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Versi pengembangan](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Lihat demo (GIF)](assets/demo.en.gif)
+**[Unduh DMG pengembangan terbaru (Apple silicon)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [Versi stabil](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [Lihat demo (GIF)](assets/demo.en.gif)
 
 Penginstal dan aplikasi v0.3.0 masih bernama **NodeClean**. Antarmukanya menggunakan bahasa Tionghoa Sederhana. Tangkapan layar dan demo menampilkan proyek contoh di versi pengembangan **NodeModulesCleaner** yang mendukung 18 bahasa.
 
@@ -16,8 +16,9 @@ Dalam demo, kami memindai `~/Projects` dan memilih dua folder yang tidak berubah
 
 Memerlukan Mac dengan Apple silicon yang menjalankan macOS 12.3 atau lebih baru.
 
-- Unduh DMG versi stabil dari [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
-- Untuk mencoba versi pengembangan, masuk ke GitHub dan buka proses terakhir yang berhasil untuk cabang `main` di [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). Unduh arsip NodeModulesCleaner dari bagian **Artifacts**, lalu ekstrak isinya.
+[DMG versi pengembangan](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) diperbarui secara otomatis setiap kali pengujian dan pengemasan di cabang `main` berhasil. Anda dapat mengunduhnya tanpa masuk ke GitHub.
+
+[File checksum SHA-256](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [Detail prarilis](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. Buka file yang namanya diakhiri dengan `_aarch64.dmg`.
 2. Seret **NodeModulesCleaner** di sebelah kiri ke **Applications** (Aplikasi) di sebelah kanan. Untuk menggunakan papan ketik, pilih NodeModulesCleaner, tekan `Command+C` untuk menyalin, `Shift+Command+A` untuk membuka Aplikasi, lalu `Command+V` untuk menempelkan.

@@ -43,6 +43,7 @@ Run `pnpm check:i18n` for translations alone. The [checker](../scripts/check-i18
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:ui
+node --test tests/publish-continuous.test.mjs
 cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 cargo test --locked --manifest-path src-tauri/Cargo.toml
@@ -56,4 +57,10 @@ Keep related changes together and target `main`. Describe the problem, the chang
 
 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) runs frontend and Rust checks in parallel on pull requests targeting `main`. Pushes to `main`, `v*` tags and manual runs also produce an Apple silicon DMG after both checks pass. Download it from **Artifacts** on the run page within 14 days. After extracting the archive, run `shasum -a 256 -c *.dmg.sha256` in the directory containing the DMG and checksum.
 
-These builds use an ad hoc signature and have not been notarized by Apple. The workflow does not publish releases. See the [README](README.en.md) for local packaging steps and [Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) for published downloads.
+## Download the latest development build
+
+Pushes and manual runs on `main` can build in parallel. Updates to the [continuous pre-release](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous) run one at a time. Only the latest commit on `main` can replace the downloads. The pre-release page links to the commit and workflow run.
+
+Download the [DMG](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) and [checksum](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) into one directory and run `shasum -a 256 -c NodeModulesCleaner_aarch64.dmg.sha256`.
+
+Development builds use an ad hoc signature and have not been notarized by Apple. Pull requests, version tags and manual builds on other branches cannot update this pre-release. The workflow leaves [stable releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) untouched. See the [README](README.en.md) for local packaging steps.

@@ -4,7 +4,7 @@
 
 NodeModulesCleaner, Mac’inizdeki `node_modules` klasörlerini bulur ve her projenin ne kadar yer kapladığını gösterir. Hangi bağımlılık klasörlerinin silineceğini siz seçersiniz.
 
-**[Kararlı sürümü indir (Apple çip, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Geliştirme sürümleri](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Demoyu izle (GIF)](assets/demo.en.gif)
+**[En yeni geliştirme sürümünü indir (Apple çip, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [Kararlı sürüm](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [Demoyu izle (GIF)](assets/demo.en.gif)
 
 v0.3.0 sürümünde yükleyici ve uygulama hâlâ **NodeClean** adını taşıyor. Arayüz Basitleştirilmiş Çince. Ekran görüntüleri ve demo, **NodeModulesCleaner** uygulamasının 18 dili destekleyen geliştirme sürümündeki örnek projeleri gösteriyor.
 
@@ -16,8 +16,9 @@ Demoda `~/Projects` klasörünü tarayıp en az 30 gündür değişmeyen iki kla
 
 Apple çipli ve macOS 12.3 veya daha yeni bir sürümü çalıştıran bir Mac gerekir.
 
-- Kararlı sürümün DMG dosyasını [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) sayfasından indirin.
-- Geliştirme sürümünü denemek için GitHub’da oturum açın ve [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) sayfasında `main` dalı için başarıyla tamamlanan son çalıştırmayı açın. **Artifacts** bölümünden NodeModulesCleaner arşivini indirip ayıklayın.
+`main` dalında testler ve paketleme başarıyla tamamlandığında [geliştirme sürümünün DMG dosyası](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) otomatik olarak güncellenir. Dosyayı GitHub’da oturum açmadan indirebilirsiniz.
+
+[SHA-256 sağlama toplamı dosyası](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [Ön sürüm ayrıntıları](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. Adı `_aarch64.dmg` ile biten dosyayı açın.
 2. Soldaki **NodeModulesCleaner** simgesini sağdaki **Applications** (Uygulamalar) klasörüne sürükleyin. Klavyeyle yüklemek için NodeModulesCleaner uygulamasını seçin. Kopyalamak için `Command+C`, Uygulamalar’ı açmak için `Shift+Command+A` ve yapıştırmak için `Command+V` tuşlarına basın.

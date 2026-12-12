@@ -43,6 +43,7 @@ pnpm tauri dev
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:ui
+node --test tests/publish-continuous.test.mjs
 cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 cargo test --locked --manifest-path src-tauri/Cargo.toml
@@ -56,4 +57,10 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 
 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) 对发往 `main` 的 PR 并行运行前端和 Rust 检查。推送到 `main`、推送 `v*` 标签或手动运行时，检查通过后会额外生成 Apple 芯片版 DMG。可在当次运行的 **Artifacts** 下载构建产物，保留 14 天。解压后，在包含 DMG 和校验文件的目录中运行 `shasum -a 256 -c *.dmg.sha256`。
 
-构建产物使用 ad hoc 签名，未经过 Apple 公证。工作流不会发布正式版本。手动打包命令见 [README](README.md)，正式安装包见 [Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)。
+## 获取最新开发版
+
+推送到 `main` 或在该分支手动运行工作流时，不同提交可以并行构建。更新 [continuous 预发布](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)时，任务依次执行，只有当前 `main` 的最新提交可以替换下载文件。预发布页列出了对应的提交和构建记录。
+
+下载 [DMG](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) 和 [SHA-256 校验文件](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) 后，在同一目录运行 `shasum -a 256 -c NodeModulesCleaner_aarch64.dmg.sha256`。
+
+开发版采用 ad hoc 签名，未经过 Apple 公证。PR、版本标签和其他分支的手动构建不会更新预发布。工作流保留已有的[正式版本](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)。手动打包命令见 [README](README.md)。

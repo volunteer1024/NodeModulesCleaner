@@ -12,7 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  # Supersede previous PR checks without making pushes wait for a macOS runner.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -123,7 +124,8 @@ jobs:
       contents: write
     concurrency:
       group: publish-continuous
-      cancel-in-progress: false
+      # Builds can finish out of order. A stale job must not displace the newest one.
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

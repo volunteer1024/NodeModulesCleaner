@@ -4,7 +4,7 @@
 
 NodeModulesCleaner는 Mac에서 `node_modules` 폴더를 찾아 프로젝트별 사용 공간을 보여 줍니다. 삭제할 의존성 폴더는 직접 선택할 수 있습니다.
 
-**[정식 버전 DMG 다운로드(Apple Silicon)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [개발 빌드](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [사용 예시 보기(GIF)](assets/demo.en.gif)
+**[최신 개발 버전 DMG 다운로드(Apple Silicon)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [정식 버전](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [사용 예시 보기(GIF)](assets/demo.en.gif)
 
 정식 버전 v0.3.0의 설치 파일과 앱 이름은 여전히 **NodeClean**이며 인터페이스는 중국어 간체입니다. 스크린샷과 데모에서는 18개 언어를 지원하는 **NodeModulesCleaner** 개발 버전으로 예제 프로젝트를 스캔합니다.
 
@@ -16,8 +16,9 @@ NodeModulesCleaner는 Mac에서 `node_modules` 폴더를 찾아 프로젝트별 
 
 Apple Silicon이 탑재되고 macOS 12.3 이상이 설치된 Mac이 필요합니다.
 
-- [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)에서 정식 버전 DMG를 다운로드합니다.
-- 개발 버전은 GitHub에 로그인한 후 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml)에서 `main` 브랜치의 최근 실행 중 성공한 최신 항목을 엽니다. **Artifacts**에서 NodeModulesCleaner 파일을 다운로드하고 압축을 풉니다.
+`main` 브랜치에서 테스트와 패키징이 성공할 때마다 [개발 버전 DMG](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)가 자동으로 업데이트됩니다. GitHub에 로그인하지 않아도 다운로드할 수 있습니다.
+
+[SHA-256 체크섬 파일](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [사전 릴리스 정보](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. 이름이 `_aarch64.dmg`로 끝나는 디스크 이미지를 엽니다.
 2. 왼쪽의 **NodeModulesCleaner**를 오른쪽의 **Applications**(응용 프로그램)로 드래그합니다. 키보드를 사용하려면 NodeModulesCleaner를 선택하고 `Command+C`로 복사한 다음 `Shift+Command+A`로 응용 프로그램 폴더를 열고 `Command+V`로 붙여넣습니다.

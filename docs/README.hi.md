@@ -4,7 +4,7 @@
 
 NodeModulesCleaner आपके Mac पर `node_modules` फ़ोल्डर ढूँढता है और दिखाता है कि हर प्रोजेक्ट कितनी जगह लेता है। आप चुन सकते हैं कि किन डिपेंडेंसी फ़ोल्डर को हटाना है।
 
-**[स्थिर संस्करण डाउनलोड करें (Apple सिलिकॉन, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [डेवलपमेंट बिल्ड](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [डेमो देखें (GIF)](assets/demo.en.gif)
+**[नवीनतम डेवलपमेंट बिल्ड डाउनलोड करें (Apple सिलिकॉन, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [स्थिर संस्करण](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [डेमो देखें (GIF)](assets/demo.en.gif)
 
 v0.3.0 में इंस्टॉलर और ऐप का नाम अब भी **NodeClean** है और इंटरफ़ेस सरलीकृत चीनी में है। स्क्रीनशॉट और डेमो में **NodeModulesCleaner** के विकासाधीन संस्करण में नमूना प्रोजेक्ट दिखाए गए हैं। यह संस्करण 18 भाषाओं में उपलब्ध है।
 
@@ -16,8 +16,9 @@ v0.3.0 में इंस्टॉलर और ऐप का नाम अब 
 
 इसके लिए Apple सिलिकॉन वाला Mac चाहिए, जिस पर macOS 12.3 या बाद का संस्करण चल रहा हो।
 
-- [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) से स्थिर संस्करण की DMG फ़ाइल डाउनलोड करें।
-- विकासाधीन संस्करण आज़माने के लिए GitHub में साइन इन करें और [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) में `main` ब्रांच का सबसे हाल का सफल रन खोलें। **Artifacts** से NodeModulesCleaner का आर्काइव डाउनलोड करके अनज़िप करें।
+`main` ब्रांच पर हर बार जाँच और पैकेजिंग सफल होने के बाद [डेवलपमेंट बिल्ड की DMG फ़ाइल](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) अपने आप अपडेट हो जाती है। आप इसे GitHub में साइन इन किए बिना डाउनलोड कर सकते हैं।
+
+[SHA-256 चेकसम फ़ाइल](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [प्री-रिलीज़ की जानकारी](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. वह फ़ाइल खोलें जिसके नाम के अंत में `_aarch64.dmg` है।
 2. बाईं ओर मौजूद **NodeModulesCleaner** को खींचकर दाईं ओर के **Applications** (ऐप्लिकेशन) फ़ोल्डर में छोड़ें। कीबोर्ड से इंस्टॉल करने के लिए NodeModulesCleaner चुनें। कॉपी करने के लिए `Command+C`, ऐप्लिकेशन फ़ोल्डर खोलने के लिए `Shift+Command+A` और पेस्ट करने के लिए `Command+V` दबाएँ।

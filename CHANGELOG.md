@@ -9,7 +9,7 @@
 - 补充屏幕阅读器使用的控件名称、状态提示和快捷键说明，支持阿拉伯语从右向左排版。
 - DMG 由 Finder 显示图标名称，另附可离线阅读的多语言安装指南，包含键盘安装步骤。
 - 新增示例截图、操作演示、[贡献指南](CONTRIBUTING.md)、四类反馈表单和[私密安全报告渠道](SECURITY.md)。项目采用 [MIT 许可证](LICENSE)，应用内附许可文件。
-- GitHub Actions 自动检查翻译、键盘操作、浅色与深色模式下的无障碍表现，并运行 Rust 测试。测试通过后可生成 Apple 芯片版 DMG 和 SHA-256 校验文件。
+- GitHub Actions 自动检查翻译、键盘操作、浅色与深色模式下的无障碍表现，并运行 Rust 测试。`main` 最新提交通过检查并打包后，会更新[开发版预发布页](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)的 Apple 芯片版 DMG 和 SHA-256 校验文件。无需登录即可下载。
 
 ## [v0.3.0](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/v0.3.0) · 2026-12-12
 

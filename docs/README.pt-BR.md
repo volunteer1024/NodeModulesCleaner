@@ -4,7 +4,7 @@
 
 O NodeModulesCleaner encontra as pastas `node_modules` no Mac e mostra quanto espaço cada projeto ocupa. Você escolhe quais pastas de dependências apagar.
 
-**[Baixar DMG estável (chip da Apple)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Versões de desenvolvimento](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Ver demonstração (GIF)](assets/demo.en.gif)
+**[Baixar o DMG de desenvolvimento mais recente (chip da Apple)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [Versão estável](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [Ver demonstração (GIF)](assets/demo.en.gif)
 
 O instalador e o app da versão v0.3.0 ainda se chamam **NodeClean**. A interface está em chinês simplificado. As capturas de tela e a demonstração mostram projetos de exemplo na versão de desenvolvimento do **NodeModulesCleaner**, disponível em 18 idiomas.
 
@@ -16,8 +16,9 @@ Na demonstração, analisamos `~/Projects` e selecionamos duas pastas sem altera
 
 É necessário um Mac com chip da Apple e macOS 12.3 ou posterior.
 
-- Baixe o DMG da versão estável em [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
-- Para testar a versão de desenvolvimento, entre no GitHub e abra a execução mais recente concluída com sucesso na branch `main` em [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). Em **Artifacts**, baixe o arquivo do NodeModulesCleaner e descompacte-o.
+O [DMG de desenvolvimento](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) é atualizado automaticamente sempre que os testes e o empacotamento na branch `main` terminam com sucesso. Você pode baixá-lo sem fazer login no GitHub.
+
+[Arquivo de soma de verificação SHA-256](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [Detalhes da pré-versão](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. Abra o arquivo cujo nome termina em `_aarch64.dmg`.
 2. Arraste o **NodeModulesCleaner** à esquerda para **Applications** (Aplicativos) à direita. Para usar o teclado, selecione o NodeModulesCleaner, pressione `Command+C` para copiar, `Shift+Command+A` para abrir Aplicativos e `Command+V` para colar.

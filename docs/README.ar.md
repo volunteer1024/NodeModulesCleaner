@@ -6,7 +6,7 @@
 
 يعثر NodeModulesCleaner على مجلدات `node_modules` في جهاز Mac ويعرض المساحة التي يشغلها كل مشروع. يمكنك اختيار مجلدات التبعيات التي تريد حذفها.
 
-**[تنزيل الإصدار المستقر (DMG لشريحة Apple)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [إصدارات التطوير](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [مشاهدة العرض التوضيحي (GIF)](assets/demo.en.gif)
+**[تنزيل أحدث نسخة تطوير (DMG لشريحة Apple)](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg)** · [الإصدار المستقر](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) · [مشاهدة العرض التوضيحي (GIF)](assets/demo.en.gif)
 
 ما زال ملف التثبيت والتطبيق في الإصدار v0.3.0 يحملان اسم **NodeClean**، والواجهة بالصينية المبسّطة. تعرض اللقطات والعرض التوضيحي مشاريع تجريبية في نسخة التطوير من **NodeModulesCleaner** التي تدعم 18 لغة.
 
@@ -18,8 +18,9 @@
 
 يلزم جهاز Mac مزوّد بشريحة Apple ويعمل بنظام macOS 12.3 أو أحدث.
 
-- نزّل ملف DMG للإصدار المستقر من [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
-- لتجربة نسخة التطوير، سجّل الدخول إلى GitHub وافتح أحدث تشغيل ناجح للفرع `main` في [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). نزّل أرشيف NodeModulesCleaner من قسم **Artifacts** وفكّ ضغطه.
+يُحدَّث [ملف DMG لنسخة التطوير](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg) تلقائيًا كلما نجحت الاختبارات وعملية إنشاء الحزمة في الفرع `main`. يمكنك تنزيله دون تسجيل الدخول إلى GitHub.
+
+[ملف التحقق من سلامة التنزيل باستخدام SHA-256](https://github.com/volunteer1024/NodeModulesCleaner/releases/download/continuous/NodeModulesCleaner_aarch64.dmg.sha256) · [تفاصيل الإصدار التجريبي](https://github.com/volunteer1024/NodeModulesCleaner/releases/tag/continuous)
 
 1. افتح الملف الذي ينتهي اسمه بـ `_aarch64.dmg`.
 2. اسحب **NodeModulesCleaner** من اليسار إلى مجلد **Applications** (التطبيقات) على اليمين. لاستخدام لوحة المفاتيح، حدّد NodeModulesCleaner واضغط على `Command+C` لنسخه، ثم `Shift+Command+A` لفتح مجلد التطبيقات، ثم `Command+V` للصقه.
