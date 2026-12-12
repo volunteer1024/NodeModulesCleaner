@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md)
 
-NodeClean menemukan folder `node_modules` di Mac dan menampilkan ruang yang digunakan setiap proyek. Anda memilih sendiri folder dependensi yang akan dihapus.
+NodeModulesCleaner menemukan folder `node_modules` di Mac dan menampilkan ruang yang digunakan setiap proyek. Anda memilih sendiri folder dependensi yang akan dihapus.
 
-**[Unduh untuk Mac (Apple silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Lihat demo (GIF)](assets/demo.en.gif)
+**[Unduh versi stabil (Apple silicon, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Versi pengembangan](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Lihat demo (GIF)](assets/demo.en.gif)
 
-Antarmuka v0.3.0 menggunakan bahasa Tionghoa Sederhana. Tangkapan layar dan demo menampilkan proyek contoh di versi pengembangan yang mendukung 18 bahasa.
+Penginstal dan aplikasi v0.3.0 masih bernama **NodeClean**. Antarmukanya menggunakan bahasa Tionghoa Sederhana. Tangkapan layar dan demo menampilkan proyek contoh di versi pengembangan **NodeModulesCleaner** yang mendukung 18 bahasa.
 
 ![Hasil pemindaian menampilkan jalur dan ukuran folder dependensi dari enam proyek. Dua folder dipilih.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ Dalam demo, kami memindai `~/Projects` dan memilih dua folder yang tidak berubah
 
 Memerlukan Mac dengan Apple silicon yang menjalankan macOS 12.3 atau lebih baru.
 
-1. Unduh file yang namanya diakhiri dengan `_aarch64.dmg` dari [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest), lalu buka file tersebut.
-2. Seret **NodeClean** di sebelah kiri ke **Applications** (Aplikasi) di sebelah kanan. Untuk menggunakan papan ketik, pilih NodeClean, tekan `Command+C` untuk menyalin, `Shift+Command+A` untuk membuka Aplikasi, lalu `Command+V` untuk menempelkan.
-3. Setelah penyalinan selesai, buka NodeClean dari Aplikasi.
+- Unduh DMG versi stabil dari [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
+- Untuk mencoba versi pengembangan, masuk ke GitHub dan buka proses terakhir yang berhasil untuk cabang `main` di [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). Unduh arsip NodeModulesCleaner dari bagian **Artifacts**, lalu ekstrak isinya.
+
+1. Buka file yang namanya diakhiri dengan `_aarch64.dmg`.
+2. Seret **NodeModulesCleaner** di sebelah kiri ke **Applications** (Aplikasi) di sebelah kanan. Untuk menggunakan papan ketik, pilih NodeModulesCleaner, tekan `Command+C` untuk menyalin, `Shift+Command+A` untuk membuka Aplikasi, lalu `Command+V` untuk menempelkan.
+3. Setelah penyalinan selesai, buka NodeModulesCleaner dari Aplikasi.
 
 App ini menggunakan tanda tangan ad hoc dan belum dinotarisasi oleh Apple. Gatekeeper mungkin menampilkan peringatan saat Anda pertama kali membukanya. [Panduan Apple untuk membuka app dengan aman](https://support.apple.com/id-id/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## Komunitas
 
-Isi [formulir masukan](https://github.com/volunteer1024/NodeClean/issues/new/choose) dalam bahasa yang Anda sukai untuk melaporkan bug, mengusulkan fitur, memperbaiki terjemahan, atau melaporkan masalah aksesibilitas. Harap [laporkan kerentanan keamanan secara privat](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+Isi [formulir masukan](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) dalam bahasa yang Anda sukai untuk melaporkan bug, mengusulkan fitur, memperbaiki terjemahan, atau melaporkan masalah aksesibilitas. Harap [laporkan kerentanan keamanan secara privat](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[Riwayat perubahan](CHANGELOG.en.md) · [Kontribusi kode atau terjemahan](CONTRIBUTING.en.md) · [Kebijakan keamanan](SECURITY.en.md) · [Pengujian dan build](https://github.com/volunteer1024/NodeClean/actions) · [Lisensi MIT](../LICENSE)
+[Riwayat perubahan](CHANGELOG.en.md) · [Kontribusi kode atau terjemahan](CONTRIBUTING.en.md) · [Kebijakan keamanan](SECURITY.en.md) · [Pengujian dan build](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [Lisensi MIT](../LICENSE)

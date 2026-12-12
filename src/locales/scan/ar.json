@@ -44,7 +44,7 @@
   "deleteSelected": "حذف المحدد",
   "cleaning": "جارٍ التنظيف",
   "cleaned": "انتهى التنظيف",
-  "nativeOnly": "افتح NodeClean على macOS للوصول إلى المجلدات المحلية.",
+  "nativeOnly": "افتح NodeModulesCleaner على macOS للوصول إلى المجلدات المحلية.",
   "failure": "تعذّر إكمال العملية.",
   "unreadable": "مجلدات تعذّرت قراءتها · {count}",
   "skippedHint": "عرض المجلدات المتخطاة",

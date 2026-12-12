@@ -91,7 +91,7 @@ func drawBackground(scale: Int) throws {
 
     // Finder supplies the real app and Applications folder icons on these two surfaces.
     for center in [CGFloat(180), CGFloat(540)] {
-        let panel = roundedRect(x: center - 94, y: 54, width: 188, height: 174, radius: 23)
+        let panel = roundedRect(x: center - 110, y: 54, width: 220, height: 178, radius: 23)
         context.saveGState()
         context.setShadow(offset: CGSize(width: 0, height: -4), blur: 13, color: color(0x414867, opacity: 0.08))
         context.addPath(panel)

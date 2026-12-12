@@ -44,7 +44,7 @@
   "deleteSelected": "Eliminar selección",
   "cleaning": "Limpiando",
   "cleaned": "Limpieza finalizada",
-  "nativeOnly": "Abre NodeClean en macOS para acceder a las carpetas locales.",
+  "nativeOnly": "Abre NodeModulesCleaner en macOS para acceder a las carpetas locales.",
   "failure": "No se pudo completar la operación.",
   "unreadable": "Carpetas ilegibles · {count}",
   "skippedHint": "Ver carpetas omitidas",

@@ -1,5 +1,5 @@
-"NSDesktopFolderUsageDescription" = "NodeClean deve accedere alla cartella Scrivania per cercare le cartelle node_modules.";
-"NSDocumentsFolderUsageDescription" = "NodeClean deve accedere alla cartella Documenti per cercare le cartelle node_modules.";
-"NSDownloadsFolderUsageDescription" = "NodeClean deve accedere alla cartella Download per cercare le cartelle node_modules.";
-"NSRemovableVolumesUsageDescription" = "NodeClean deve accedere al volume rimovibile selezionato per cercare le cartelle node_modules.";
-"NSNetworkVolumesUsageDescription" = "NodeClean deve accedere al volume di rete selezionato per cercare le cartelle node_modules.";
+"NSDesktopFolderUsageDescription" = "NodeModulesCleaner deve accedere alla cartella Scrivania per cercare le cartelle node_modules.";
+"NSDocumentsFolderUsageDescription" = "NodeModulesCleaner deve accedere alla cartella Documenti per cercare le cartelle node_modules.";
+"NSDownloadsFolderUsageDescription" = "NodeModulesCleaner deve accedere alla cartella Download per cercare le cartelle node_modules.";
+"NSRemovableVolumesUsageDescription" = "NodeModulesCleaner deve accedere al volume rimovibile selezionato per cercare le cartelle node_modules.";
+"NSNetworkVolumesUsageDescription" = "NodeModulesCleaner deve accedere al volume di rete selezionato per cercare le cartelle node_modules.";

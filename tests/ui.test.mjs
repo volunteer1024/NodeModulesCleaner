@@ -51,11 +51,14 @@ async function audit(page, view) {
   assert.deepEqual(violations, [], `Accessibility violations on ${view}`);
 }
 
-describe("NodeClean", { concurrency: true }, () => {
+describe("NodeModulesCleaner", { concurrency: true }, () => {
   test("all 18 languages preserve scan results, filters, selection and keyboard focus", async t => {
-    const page = await openApp(t, { locale: "zh-HK" });
+    const page = await openApp(t, { locale: "zh-HK", viewport: { width: 701, height: 680 } });
     const root = page.locator("html");
     const picker = page.locator("#language");
+    const title = await page.title();
+    assert.equal(title, "NodeModulesCleaner");
+    assert.equal(await page.locator(".wordmark").innerText(), title);
     assert.equal(await root.getAttribute("lang"), "zh-TW");
     const locales = Object.keys(languages);
     assert.equal(locales.length, 18);
@@ -85,6 +88,10 @@ describe("NodeClean", { concurrency: true }, () => {
       assert.equal(await page.locator("#open-settings:focus").count(), 1);
       assert.equal(await page.locator("#scan-heading").textContent(), scan.heading);
       assert.equal(await page.locator("#activity-text").textContent(), scan.complete);
+      const [brand, nav, status] = await page.locator(".wordmark span:last-child, .workspace-nav, #activity")
+        .evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()));
+      const [left, right] = lang === "ar" ? [status, brand] : [brand, status];
+      assert.ok(left.right <= nav.left && nav.right <= right.left, `Title bar overlap in ${lang}`);
       assert.equal(await page.locator("#results-scroll").getAttribute("aria-label"), scan.moduleList);
       assert.equal(await page.locator("#result-search").inputValue(), "alpha");
       assert.equal(await page.locator("#result-sort").inputValue(), "path");

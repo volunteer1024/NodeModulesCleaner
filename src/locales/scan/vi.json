@@ -44,7 +44,7 @@
   "deleteSelected": "Xóa mục đã chọn",
   "cleaning": "Đang dọn dẹp",
   "cleaned": "Đã dọn dẹp xong",
-  "nativeOnly": "Mở NodeClean trên macOS để truy cập thư mục cục bộ.",
+  "nativeOnly": "Mở NodeModulesCleaner trên macOS để truy cập thư mục cục bộ.",
   "failure": "Không thể hoàn tất thao tác.",
   "unreadable": "Thư mục không đọc được · {count}",
   "skippedHint": "Xem thư mục đã bỏ qua",

@@ -219,7 +219,7 @@ pub fn run() {
             reveal_in_finder
         ])
         .run(tauri::generate_context!())
-        .expect("failed to launch NodeClean");
+        .expect("failed to launch NodeModulesCleaner");
 }
 
 #[cfg(test)]

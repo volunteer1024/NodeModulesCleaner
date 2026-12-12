@@ -1,5 +1,5 @@
-"NSDesktopFolderUsageDescription" = "NodeClean needs access to your Desktop folder to find node_modules folders.";
-"NSDocumentsFolderUsageDescription" = "NodeClean needs access to your Documents folder to find node_modules folders.";
-"NSDownloadsFolderUsageDescription" = "NodeClean needs access to your Downloads folder to find node_modules folders.";
-"NSRemovableVolumesUsageDescription" = "NodeClean needs access to the selected removable volume to find node_modules folders.";
-"NSNetworkVolumesUsageDescription" = "NodeClean needs access to the selected network volume to find node_modules folders.";
+"NSDesktopFolderUsageDescription" = "NodeModulesCleaner needs access to your Desktop folder to find node_modules folders.";
+"NSDocumentsFolderUsageDescription" = "NodeModulesCleaner needs access to your Documents folder to find node_modules folders.";
+"NSDownloadsFolderUsageDescription" = "NodeModulesCleaner needs access to your Downloads folder to find node_modules folders.";
+"NSRemovableVolumesUsageDescription" = "NodeModulesCleaner needs access to the selected removable volume to find node_modules folders.";
+"NSNetworkVolumesUsageDescription" = "NodeModulesCleaner needs access to the selected network volume to find node_modules folders.";

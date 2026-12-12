@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · **Tiếng Việt**
 
-NodeClean tìm các thư mục `node_modules` trên máy Mac và hiển thị dung lượng từng dự án sử dụng. Bạn chọn những thư mục chứa gói phụ thuộc cần xóa.
+NodeModulesCleaner tìm các thư mục `node_modules` trên máy Mac và hiển thị dung lượng từng dự án sử dụng. Bạn chọn những thư mục chứa gói phụ thuộc cần xóa.
 
-**[Tải về cho Mac (chip Apple, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Xem bản minh họa (GIF)](assets/demo.en.gif)
+**[Tải bản ổn định (chip Apple, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Bản phát triển](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Xem bản minh họa (GIF)](assets/demo.en.gif)
 
-Giao diện của v0.3.0 dùng tiếng Trung giản thể. Ảnh chụp màn hình và bản minh họa sử dụng các dự án mẫu trong phiên bản đang phát triển có hỗ trợ 18 ngôn ngữ.
+Ở phiên bản v0.3.0, bộ cài và ứng dụng vẫn mang tên **NodeClean**. Giao diện dùng tiếng Trung giản thể. Ảnh chụp màn hình và bản minh họa sử dụng các dự án mẫu trong phiên bản đang phát triển của **NodeModulesCleaner**, có hỗ trợ 18 ngôn ngữ.
 
 ![Kết quả quét hiển thị đường dẫn và kích thước thư mục phụ thuộc của sáu dự án. Hai thư mục đã được chọn.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ Trong bản minh họa, chúng tôi quét `~/Projects` và chọn hai thư mục
 
 Cần có máy Mac dùng chip Apple chạy macOS 12.3 trở lên.
 
-1. Tải tệp có tên kết thúc bằng `_aarch64.dmg` từ [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) rồi mở tệp.
-2. Kéo **NodeClean** ở bên trái vào **Applications** (Ứng dụng) ở bên phải. Nếu dùng bàn phím, hãy chọn NodeClean, nhấn `Command+C` để sao chép, `Shift+Command+A` để mở Ứng dụng, rồi nhấn `Command+V` để dán.
-3. Sau khi sao chép xong, hãy mở NodeClean từ thư mục Ứng dụng.
+- Tải tệp DMG của bản ổn định từ [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
+- Để dùng thử bản phát triển, hãy đăng nhập vào GitHub và mở lần chạy thành công gần nhất của nhánh `main` trong [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). Tải tệp nén NodeModulesCleaner trong mục **Artifacts** rồi giải nén.
+
+1. Mở tệp có tên kết thúc bằng `_aarch64.dmg`.
+2. Kéo **NodeModulesCleaner** ở bên trái vào **Applications** (Ứng dụng) ở bên phải. Nếu dùng bàn phím, hãy chọn NodeModulesCleaner, nhấn `Command+C` để sao chép, `Shift+Command+A` để mở Ứng dụng, rồi nhấn `Command+V` để dán.
+3. Sau khi sao chép xong, hãy mở NodeModulesCleaner từ thư mục Ứng dụng.
 
 Ứng dụng dùng chữ ký ad hoc và chưa được Apple công chứng. Gatekeeper có thể hiển thị cảnh báo khi bạn mở ứng dụng lần đầu. [Hướng dẫn mở ứng dụng an toàn của Apple](https://support.apple.com/vi-vn/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## Cộng đồng
 
-Bạn có thể điền [biểu mẫu phản hồi](https://github.com/volunteer1024/NodeClean/issues/new/choose) bằng ngôn ngữ mình quen thuộc để báo lỗi, đề xuất tính năng, sửa bản dịch hoặc phản ánh vấn đề về trợ năng. Vui lòng [báo cáo riêng các lỗ hổng bảo mật](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+Bạn có thể điền [biểu mẫu phản hồi](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) bằng ngôn ngữ mình quen thuộc để báo lỗi, đề xuất tính năng, sửa bản dịch hoặc phản ánh vấn đề về trợ năng. Vui lòng [báo cáo riêng các lỗ hổng bảo mật](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[Lịch sử thay đổi](CHANGELOG.en.md) · [Đóng góp mã hoặc bản dịch](CONTRIBUTING.en.md) · [Chính sách bảo mật](SECURITY.en.md) · [Kiểm thử và bản dựng](https://github.com/volunteer1024/NodeClean/actions) · [Giấy phép MIT](../LICENSE)
+[Lịch sử thay đổi](CHANGELOG.en.md) · [Đóng góp mã hoặc bản dịch](CONTRIBUTING.en.md) · [Chính sách bảo mật](SECURITY.en.md) · [Kiểm thử và bản dựng](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [Giấy phép MIT](../LICENSE)

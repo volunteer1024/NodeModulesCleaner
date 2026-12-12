@@ -8,6 +8,7 @@ const read = path => readFile(path, "utf8");
 const placeholders = text => (text.match(/\{\w+\}/g) ?? []).sort();
 const keys = object => Object.keys(object).sort();
 const readme = code => code === "zh-CN" ? "README.md" : `docs/README.${code}.md`;
+const { productName } = JSON.parse(await read("src-tauri/tauri.conf.json"));
 
 for (const code of codes) {
   assert.equal(systemLanguage([code]), code);
@@ -35,6 +36,7 @@ async function checkCatalog(directory) {
       const where = `${directory}/${code}.json · ${key}`;
       assert.ok(typeof value === "string" && value.trim(), where);
       assert.deepEqual(placeholders(value), placeholders(reference[key]), where);
+      if (reference[key].includes(productName)) assert.ok(value.includes(productName), where);
     }
   }
   return reference;
@@ -49,6 +51,7 @@ const [scan, details, native, html, guide, plist] = await Promise.all([
   read("src-tauri/Info.plist"),
 ]);
 const ui = { ...scan, ...details };
+assert.ok(html.includes(`<title>${productName}</title>`), "Application title");
 assert.equal(keys(ui).length, keys(scan).length + keys(details).length, "Duplicate UI keys");
 assert.deepEqual(placeholders(scan.intro), ["{folder}"]);
 for (const [, key] of html.matchAll(/data-i18n(?:-aria-label|-title|-placeholder)?="([^"]+)"/g)) {
@@ -65,6 +68,8 @@ await Promise.all(codes.map(async code => {
   ]);
   const localized = [...strings.matchAll(/^"(NS\w+UsageDescription)"\s*=\s*"(.+)";/gm)];
   assert.deepEqual(localized.map(match => match[1]).sort(), permissions, folder);
+  assert.ok(localized.every(match => match[2].includes(productName)), `Permission prompts · ${folder}`);
+  assert.ok(doc.startsWith(`# ${productName}\n`), `Project name in ${file}`);
   for (const other of codes.filter(other => other !== code)) {
     const link = relative(dirname(file), readme(other));
     assert.ok(doc.includes(`](${link})`), `Missing link in ${file} to ${link}`);
@@ -78,6 +83,7 @@ await Promise.all(codes.map(async code => {
   }));
   const section = guide.match(new RegExp(`<section [^>]*lang="${code}"[^>]*>.*?</section>`, "s"))?.[0];
   assert.ok(section?.includes(`data-name="${languages[code]}"`), `Missing guide for ${code}`);
+  assert.ok(section.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].includes(productName), `Guide title · ${code}`);
   assert.ok(section.includes(`dir="${code === "ar" ? "rtl" : "ltr"}"`), `Guide direction · ${code}`);
   assert.ok(section.includes("Command+C") && section.includes("Command+V"), `Keyboard installation · ${code}`);
 }));

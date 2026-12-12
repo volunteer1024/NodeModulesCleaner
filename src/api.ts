@@ -72,7 +72,7 @@ export const revealInFinder = (path: string) => invoke<void>("reveal_in_finder",
 export const setLanguage = (language: string) => invoke<void>("set_language", { language });
 export const setAppearance = (theme: Appearance) => invoke<void>("set_appearance", { theme });
 export const observeMenu = (handle: (action: MenuAction) => void) =>
-  listen<MenuAction>("nodeclean-menu", ({ payload }) => handle(payload));
+  listen<MenuAction>("node-modules-cleaner-menu", ({ payload }) => handle(payload));
 
 export async function chooseFolders(title: string): Promise<string[]> {
   return await open({ directory: true, multiple: true, title }) ?? [];

@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · **Polski** · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
-NodeClean wyszukuje na Macu foldery `node_modules` i pokazuje, ile miejsca zajmuje każdy projekt. Ty wybierasz foldery zależności do usunięcia.
+NodeModulesCleaner wyszukuje na Macu foldery `node_modules` i pokazuje, ile miejsca zajmuje każdy projekt. Ty wybierasz foldery zależności do usunięcia.
 
-**[Pobierz na Maca (układ Apple, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Zobacz demonstrację (GIF)](assets/demo.en.gif)
+**[Pobierz stabilną wersję (układ Apple, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Wersje rozwojowe](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Zobacz demonstrację (GIF)](assets/demo.en.gif)
 
-Wersja v0.3.0 ma interfejs w języku chińskim uproszczonym. Zrzuty ekranu i demonstracja przedstawiają przykładowe projekty w wersji rozwojowej, która obsługuje 18 języków.
+Instalator i aplikacja w wersji v0.3.0 nadal noszą nazwę **NodeClean**. Interfejs jest w języku chińskim uproszczonym. Zrzuty ekranu i demonstracja przedstawiają przykładowe projekty w wersji rozwojowej **NodeModulesCleaner**, która obsługuje 18 języków.
 
 ![Wyniki skanowania zawierają ścieżki i rozmiary folderów zależności sześciu projektów. Zaznaczono dwa foldery.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ W demonstracji skanujemy `~/Projects` i zaznaczamy dwa foldery niezmieniane od c
 
 Wymagany jest Mac z układem Apple i systemem macOS 12.3 lub nowszym.
 
-1. Pobierz z [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) plik o nazwie kończącej się na `_aarch64.dmg` i otwórz go.
-2. Przeciągnij **NodeClean** z lewej strony do folderu **Applications** (Aplikacje) po prawej stronie. Aby użyć klawiatury, zaznacz NodeClean i naciśnij `Command+C`, aby skopiować aplikację, `Shift+Command+A`, aby otworzyć folder Aplikacje, a następnie `Command+V`, aby ją wkleić.
-3. Po zakończeniu kopiowania otwórz NodeClean z folderu Aplikacje.
+- Pobierz plik DMG stabilnej wersji z [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
+- Aby wypróbować wersję rozwojową, zaloguj się w serwisie GitHub i otwórz ostatnie udane uruchomienie procesu dla gałęzi `main` w [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). W sekcji **Artifacts** pobierz archiwum NodeModulesCleaner i rozpakuj je.
+
+1. Otwórz plik o nazwie kończącej się na `_aarch64.dmg`.
+2. Przeciągnij **NodeModulesCleaner** z lewej strony do folderu **Applications** (Aplikacje) po prawej stronie. Aby użyć klawiatury, zaznacz NodeModulesCleaner i naciśnij `Command+C`, aby skopiować aplikację, `Shift+Command+A`, aby otworzyć folder Aplikacje, a następnie `Command+V`, aby ją wkleić.
+3. Po zakończeniu kopiowania otwórz NodeModulesCleaner z folderu Aplikacje.
 
 Aplikacja ma podpis ad hoc i nie przeszła procesu notaryzacji przez Apple. Przy pierwszym uruchomieniu Gatekeeper może wyświetlić ostrzeżenie. [Poradnik Apple dotyczący bezpiecznego otwierania aplikacji](https://support.apple.com/pl-pl/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## Społeczność
 
-W [formularzach na GitHubie](https://github.com/volunteer1024/NodeClean/issues/new/choose) możesz w wybranym języku zgłosić błąd, zaproponować funkcję, poprawić tłumaczenie lub zgłosić problem z dostępnością. [Luki w zabezpieczeniach zgłaszaj prywatnie](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+W [formularzach na GitHubie](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) możesz w wybranym języku zgłosić błąd, zaproponować funkcję, poprawić tłumaczenie lub zgłosić problem z dostępnością. [Luki w zabezpieczeniach zgłaszaj prywatnie](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[Historia zmian](CHANGELOG.en.md) · [Pomóż w tworzeniu kodu lub tłumaczeń](CONTRIBUTING.en.md) · [Zasady bezpieczeństwa](SECURITY.en.md) · [Testy i kompilacje](https://github.com/volunteer1024/NodeClean/actions) · [Licencja MIT](../LICENSE)
+[Historia zmian](CHANGELOG.en.md) · [Pomóż w tworzeniu kodu lub tłumaczeń](CONTRIBUTING.en.md) · [Zasady bezpieczeństwa](SECURITY.en.md) · [Testy i kompilacje](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [Licencja MIT](../LICENSE)

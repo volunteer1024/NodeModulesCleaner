@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
-NodeClean 會在 Mac 上尋找 `node_modules`，依專案顯示使用的儲存空間，讓你選擇要清理的相依套件檔案夾。
+NodeModulesCleaner 會在 Mac 上尋找 `node_modules`，依專案顯示使用的儲存空間，讓你選擇要清理的相依套件檔案夾。
 
-**[下載 Mac 版（Apple 晶片，DMG）](https://github.com/volunteer1024/NodeClean/releases/latest)** · [觀看操作示範（GIF）](assets/demo.zh-CN.gif)
+**[下載正式版 DMG（Apple 晶片）](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [下載開發版](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [觀看操作示範（GIF）](assets/demo.zh-CN.gif)
 
-v0.3.0 正式版的介面為簡體中文。以下截圖與示範來自支援 18 種語言的開發版，使用的是範例專案。
+v0.3.0 正式版的安裝檔和 App 仍名為 **NodeClean**，介面為簡體中文。截圖與示範使用支援 18 種語言的 **NodeModulesCleaner** 開發版，展示的是範例專案。
 
 ![掃描結果依專案列出相依套件檔案夾的路徑和大小，6 個專案中已勾選 2 個。](assets/scan.zh-CN.png)
 
@@ -16,9 +16,12 @@ v0.3.0 正式版的介面為簡體中文。以下截圖與示範來自支援 18 
 
 需要搭載 Apple 晶片且執行 macOS 12.3 或更新版本的 Mac。
 
-1. 從 [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) 下載檔名以 `_aarch64.dmg` 結尾的磁碟映像檔並開啟。
-2. 將左側的 **NodeClean** 拖移到右側的 **Applications**（應用程式）。也可以使用鍵盤。選取 NodeClean，按 `Command+C` 拷貝，再按 `Shift+Command+A` 開啟「應用程式」，然後按 `Command+V` 貼上。
-3. 拷貝完成後，從「應用程式」開啟 NodeClean。
+- 從 [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) 下載正式版 DMG。
+- 若要試用開發版，請登入 GitHub，在 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) 開啟 `main` 分支最近一次成功的建置，從 **Artifacts** 下載並解壓縮 NodeModulesCleaner 封存檔。
+
+1. 開啟檔名以 `_aarch64.dmg` 結尾的磁碟映像檔。
+2. 將左側的 **NodeModulesCleaner** 拖移到右側的 **Applications**（應用程式）。也可以使用鍵盤。選取 NodeModulesCleaner，按 `Command+C` 拷貝，再按 `Shift+Command+A` 開啟「應用程式」，然後按 `Command+V` 貼上。
+3. 拷貝完成後，從「應用程式」開啟 NodeModulesCleaner。
 
 此 App 使用 ad hoc 簽署，尚未經過 Apple 公證。首次開啟時，Gatekeeper 可能會顯示警告。[Apple 的安全開啟 App 說明](https://support.apple.com/zh-tw/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## 參與專案
 
-你可以用自己習慣的語言填寫[意見回饋表單](https://github.com/volunteer1024/NodeClean/issues/new/choose)，回報錯誤、建議新功能、修正翻譯或反映輔助使用問題。請[私下通報安全漏洞](https://github.com/volunteer1024/NodeClean/security/advisories/new)。
+你可以用自己習慣的語言填寫[意見回饋表單](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose)，回報錯誤、建議新功能、修正翻譯或反映輔助使用問題。請[私下通報安全漏洞](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new)。
 
-[更新記錄](../CHANGELOG.md) · [貢獻程式碼和翻譯](../CONTRIBUTING.md) · [安全性政策](../SECURITY.md) · [測試與打包](https://github.com/volunteer1024/NodeClean/actions) · [MIT 授權條款](../LICENSE)
+[更新記錄](../CHANGELOG.md) · [貢獻程式碼和翻譯](../CONTRIBUTING.md) · [安全性政策](../SECURITY.md) · [測試與打包](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [MIT 授權條款](../LICENSE)

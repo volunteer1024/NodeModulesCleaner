@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · **Nederlands** · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
-NodeClean zoekt op je Mac naar `node_modules` en laat per project zien hoeveel ruimte de mappen innemen. Je kiest zelf welke mappen met afhankelijkheden je verwijdert.
+NodeModulesCleaner zoekt op je Mac naar `node_modules` en laat per project zien hoeveel ruimte de mappen innemen. Je kiest zelf welke mappen met afhankelijkheden je verwijdert.
 
-**[Download voor Mac (Apple silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Bekijk de demo (GIF)](assets/demo.en.gif)
+**[Stabiele versie downloaden (Apple silicon, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Ontwikkelversies](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Bekijk de demo (GIF)](assets/demo.en.gif)
 
-Versie v0.3.0 is in vereenvoudigd Chinees. De schermafbeeldingen en de demo tonen voorbeeldprojecten in de ontwikkelversie, die 18 talen ondersteunt.
+Het installatiebestand en de app heten in versie v0.3.0 nog **NodeClean**. De interface is in vereenvoudigd Chinees. De schermafbeeldingen en de demo tonen voorbeeldprojecten in de ontwikkelversie van **NodeModulesCleaner**, die 18 talen ondersteunt.
 
 ![De scan toont paden en groottes van de mappen met afhankelijkheden van zes projecten. Twee mappen zijn geselecteerd.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ In de demo scannen we `~/Projects` en selecteren we twee mappen die al minstens 
 
 Je hebt een Mac met Apple silicon en macOS 12.3 of nieuwer nodig.
 
-1. Download op [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) het bestand waarvan de naam eindigt op `_aarch64.dmg` en open het.
-2. Sleep **NodeClean** aan de linkerkant naar **Applications** (Apps) aan de rechterkant. Met het toetsenbord selecteer je NodeClean en druk je op `Command+C` om de app te kopiëren, op `Shift+Command+A` om Apps te openen en op `Command+V` om de app te plakken.
-3. Open NodeClean na het kopiëren vanuit de map Apps.
+- Download de DMG van de stabiele versie via [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
+- Voor de ontwikkelversie meld je je aan bij GitHub en open je in [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) de laatste geslaagde uitvoering voor `main`. Download het NodeModulesCleaner-archief onder **Artifacts** en pak het uit.
+
+1. Open het bestand waarvan de naam eindigt op `_aarch64.dmg`.
+2. Sleep **NodeModulesCleaner** aan de linkerkant naar **Applications** (Apps) aan de rechterkant. Met het toetsenbord selecteer je NodeModulesCleaner en druk je op `Command+C` om de app te kopiëren, op `Shift+Command+A` om Apps te openen en op `Command+V` om de app te plakken.
+3. Open NodeModulesCleaner na het kopiëren vanuit de map Apps.
 
 De app heeft een ad-hocondertekening en is niet door Apple genotariseerd. Bij het eerste gebruik kan Gatekeeper een waarschuwing tonen. [Apple over het veilig openen van apps](https://support.apple.com/nl-nl/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## Meedoen
 
-Gebruik de [GitHub-formulieren](https://github.com/volunteer1024/NodeClean/issues/new/choose) in je eigen taal om een fout te melden, een functie voor te stellen, een vertaling te verbeteren of een toegankelijkheidsprobleem te melden. [Meld beveiligingsproblemen vertrouwelijk](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+Gebruik de [GitHub-formulieren](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) in je eigen taal om een fout te melden, een functie voor te stellen, een vertaling te verbeteren of een toegankelijkheidsprobleem te melden. [Meld beveiligingsproblemen vertrouwelijk](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[Wijzigingen](CHANGELOG.en.md) · [Bijdragen aan code of vertalingen](CONTRIBUTING.en.md) · [Beveiligingsbeleid](SECURITY.en.md) · [Tests en builds](https://github.com/volunteer1024/NodeClean/actions) · [MIT-licentie](../LICENSE)
+[Wijzigingen](CHANGELOG.en.md) · [Bijdragen aan code of vertalingen](CONTRIBUTING.en.md) · [Beveiligingsbeleid](SECURITY.en.md) · [Tests en builds](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [MIT-licentie](../LICENSE)

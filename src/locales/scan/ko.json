@@ -44,7 +44,7 @@
   "deleteSelected": "선택 항목 삭제",
   "cleaning": "정리 중",
   "cleaned": "정리 종료",
-  "nativeOnly": "로컬 폴더에 접근하려면 macOS에서 NodeClean을 여세요.",
+  "nativeOnly": "로컬 폴더에 접근하려면 macOS에서 NodeModulesCleaner를 여세요.",
   "failure": "작업을 완료할 수 없습니다.",
   "unreadable": "읽을 수 없는 폴더 {count}개",
   "skippedHint": "건너뛴 폴더 보기",

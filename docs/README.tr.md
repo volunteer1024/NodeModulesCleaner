@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Türkçe** · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
-NodeClean, Mac’inizdeki `node_modules` klasörlerini bulur ve her projenin ne kadar yer kapladığını gösterir. Hangi bağımlılık klasörlerinin silineceğini siz seçersiniz.
+NodeModulesCleaner, Mac’inizdeki `node_modules` klasörlerini bulur ve her projenin ne kadar yer kapladığını gösterir. Hangi bağımlılık klasörlerinin silineceğini siz seçersiniz.
 
-**[Mac için indir (Apple çip, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Demoyu izle (GIF)](assets/demo.en.gif)
+**[Kararlı sürümü indir (Apple çip, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Geliştirme sürümleri](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Demoyu izle (GIF)](assets/demo.en.gif)
 
-v0.3.0 sürümünün arayüzü Basitleştirilmiş Çincedir. Ekran görüntüleri ve demo, 18 dili destekleyen geliştirme sürümündeki örnek projeleri gösterir.
+v0.3.0 sürümünde yükleyici ve uygulama hâlâ **NodeClean** adını taşıyor. Arayüz Basitleştirilmiş Çince. Ekran görüntüleri ve demo, **NodeModulesCleaner** uygulamasının 18 dili destekleyen geliştirme sürümündeki örnek projeleri gösteriyor.
 
 ![Tarama sonuçlarında altı projenin bağımlılık klasörlerinin yolları ve boyutları görünüyor. İki klasör seçili.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ Demoda `~/Projects` klasörünü tarayıp en az 30 gündür değişmeyen iki kla
 
 Apple çipli ve macOS 12.3 veya daha yeni bir sürümü çalıştıran bir Mac gerekir.
 
-1. [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) sayfasından adı `_aarch64.dmg` ile biten dosyayı indirip açın.
-2. Soldaki **NodeClean** simgesini sağdaki **Applications** (Uygulamalar) klasörüne sürükleyin. Klavyeyle yüklemek için NodeClean’i seçin. Kopyalamak için `Command+C`, Uygulamalar’ı açmak için `Shift+Command+A` ve yapıştırmak için `Command+V` tuşlarına basın.
-3. Kopyalama bitince NodeClean’i Uygulamalar klasöründen açın.
+- Kararlı sürümün DMG dosyasını [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) sayfasından indirin.
+- Geliştirme sürümünü denemek için GitHub’da oturum açın ve [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) sayfasında `main` dalı için başarıyla tamamlanan son çalıştırmayı açın. **Artifacts** bölümünden NodeModulesCleaner arşivini indirip ayıklayın.
+
+1. Adı `_aarch64.dmg` ile biten dosyayı açın.
+2. Soldaki **NodeModulesCleaner** simgesini sağdaki **Applications** (Uygulamalar) klasörüne sürükleyin. Klavyeyle yüklemek için NodeModulesCleaner uygulamasını seçin. Kopyalamak için `Command+C`, Uygulamalar’ı açmak için `Shift+Command+A` ve yapıştırmak için `Command+V` tuşlarına basın.
+3. Kopyalama bitince NodeModulesCleaner uygulamasını Uygulamalar klasöründen açın.
 
 Uygulama ad hoc imzalıdır ve Apple tarafından noter onayından geçirilmemiştir. İlk açılışta Gatekeeper bir uyarı gösterebilir. [Apple’ın uygulamaları güvenle açma kılavuzu](https://support.apple.com/tr-tr/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## Topluluk
 
-[Geri bildirim formlarını](https://github.com/volunteer1024/NodeClean/issues/new/choose) tercih ettiğiniz dilde doldurarak hata bildirebilir, özellik önerebilir, çevirileri düzeltebilir veya erişilebilirlik sorunlarını iletebilirsiniz. Lütfen [güvenlik açıklarını gizli olarak bildirin](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+[Geri bildirim formlarını](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) tercih ettiğiniz dilde doldurarak hata bildirebilir, özellik önerebilir, çevirileri düzeltebilir veya erişilebilirlik sorunlarını iletebilirsiniz. Lütfen [güvenlik açıklarını gizli olarak bildirin](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[Değişiklik geçmişi](CHANGELOG.en.md) · [Kod veya çeviri katkısı](CONTRIBUTING.en.md) · [Güvenlik politikası](SECURITY.en.md) · [Testler ve derlemeler](https://github.com/volunteer1024/NodeClean/actions) · [MIT Lisansı](../LICENSE)
+[Değişiklik geçmişi](CHANGELOG.en.md) · [Kod veya çeviri katkısı](CONTRIBUTING.en.md) · [Güvenlik politikası](SECURITY.en.md) · [Testler ve derlemeler](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [MIT Lisansı](../LICENSE)

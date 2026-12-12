@@ -44,7 +44,7 @@
   "deleteSelected": "Seçilenleri sil",
   "cleaning": "Temizleniyor",
   "cleaned": "Temizleme sona erdi",
-  "nativeOnly": "Yerel klasörlere erişmek için NodeClean’i macOS’te açın.",
+  "nativeOnly": "Yerel klasörlere erişmek için NodeModulesCleaner uygulamasını macOS’te açın.",
   "failure": "İşlem tamamlanamadı.",
   "unreadable": "Okunamayan klasörler · {count}",
   "skippedHint": "Atlanan klasörleri göster",

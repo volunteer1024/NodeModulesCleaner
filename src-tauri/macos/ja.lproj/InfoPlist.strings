@@ -1,5 +1,5 @@
-"NSDesktopFolderUsageDescription" = "NodeClean が node_modules フォルダを探すには、「デスクトップ」フォルダへのアクセスが必要です。";
-"NSDocumentsFolderUsageDescription" = "NodeClean が node_modules フォルダを探すには、「書類」フォルダへのアクセスが必要です。";
-"NSDownloadsFolderUsageDescription" = "NodeClean が node_modules フォルダを探すには、「ダウンロード」フォルダへのアクセスが必要です。";
-"NSRemovableVolumesUsageDescription" = "NodeClean が node_modules フォルダを探すには、選択したリムーバブルボリュームへのアクセスが必要です。";
-"NSNetworkVolumesUsageDescription" = "NodeClean が node_modules フォルダを探すには、選択したネットワークボリュームへのアクセスが必要です。";
+"NSDesktopFolderUsageDescription" = "NodeModulesCleaner が node_modules フォルダを探すには、「デスクトップ」フォルダへのアクセスが必要です。";
+"NSDocumentsFolderUsageDescription" = "NodeModulesCleaner が node_modules フォルダを探すには、「書類」フォルダへのアクセスが必要です。";
+"NSDownloadsFolderUsageDescription" = "NodeModulesCleaner が node_modules フォルダを探すには、「ダウンロード」フォルダへのアクセスが必要です。";
+"NSRemovableVolumesUsageDescription" = "NodeModulesCleaner が node_modules フォルダを探すには、選択したリムーバブルボリュームへのアクセスが必要です。";
+"NSNetworkVolumesUsageDescription" = "NodeModulesCleaner が node_modules フォルダを探すには、選択したネットワークボリュームへのアクセスが必要です。";

@@ -6,7 +6,7 @@ use tauri::{
 
 pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let text = t();
-    let application = SubmenuBuilder::new(app, "NodeClean")
+    let application = SubmenuBuilder::new(app, "NodeModulesCleaner")
         .about_with_text(&text.about, None)
         .separator()
         .item(&action(app, "settings", &text.settings, "CmdOrCtrl+Comma")?)
@@ -91,7 +91,7 @@ pub fn dispatch(app: &AppHandle, event: MenuEvent) {
                 let _ = window.unminimize();
                 let _ = window.set_focus();
             }
-            let _ = window.emit("nodeclean-menu", action);
+            let _ = window.emit("node-modules-cleaner-menu", action);
         }
     }
 }

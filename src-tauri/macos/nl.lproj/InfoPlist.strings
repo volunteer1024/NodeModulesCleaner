@@ -1,5 +1,5 @@
-"NSDesktopFolderUsageDescription" = "NodeClean heeft toegang nodig tot je bureaublad om mappen met de naam ‘node_modules’ te vinden.";
-"NSDocumentsFolderUsageDescription" = "NodeClean heeft toegang nodig tot de map ‘Documenten’ om mappen met de naam ‘node_modules’ te vinden.";
-"NSDownloadsFolderUsageDescription" = "NodeClean heeft toegang nodig tot de map ‘Downloads’ om mappen met de naam ‘node_modules’ te vinden.";
-"NSRemovableVolumesUsageDescription" = "NodeClean heeft toegang nodig tot het geselecteerde verwisselbare volume om mappen met de naam ‘node_modules’ te vinden.";
-"NSNetworkVolumesUsageDescription" = "NodeClean heeft toegang nodig tot het geselecteerde netwerkvolume om mappen met de naam ‘node_modules’ te vinden.";
+"NSDesktopFolderUsageDescription" = "NodeModulesCleaner heeft toegang nodig tot je bureaublad om mappen met de naam ‘node_modules’ te vinden.";
+"NSDocumentsFolderUsageDescription" = "NodeModulesCleaner heeft toegang nodig tot de map ‘Documenten’ om mappen met de naam ‘node_modules’ te vinden.";
+"NSDownloadsFolderUsageDescription" = "NodeModulesCleaner heeft toegang nodig tot de map ‘Downloads’ om mappen met de naam ‘node_modules’ te vinden.";
+"NSRemovableVolumesUsageDescription" = "NodeModulesCleaner heeft toegang nodig tot het geselecteerde verwisselbare volume om mappen met de naam ‘node_modules’ te vinden.";
+"NSNetworkVolumesUsageDescription" = "NodeModulesCleaner heeft toegang nodig tot het geselecteerde netwerkvolume om mappen met de naam ‘node_modules’ te vinden.";

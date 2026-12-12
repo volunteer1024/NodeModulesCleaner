@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        可以用你熟悉的语言填写。内容将公开，请隐去姓名、私人路径和密钥。[私下报告安全问题](https://github.com/volunteer1024/NodeClean/security/advisories/new)
+        可以用你熟悉的语言填写。内容将公开，请隐去姓名、私人路径和密钥。[私下报告安全问题](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new)
 
-        Use any language. This report is public. Omit names, private paths and secrets. [Report a security issue privately](https://github.com/volunteer1024/NodeClean/security/advisories/new)
+        Use any language. This report is public. Omit names, private paths and secrets. [Report a security issue privately](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new)
   - type: textarea
     id: barrier
     attributes:
@@ -27,4 +27,4 @@ body:
   - type: input
     id: versions
     attributes:
-      label: NodeClean 和 macOS 版本 / NodeClean and macOS versions
+      label: NodeModulesCleaner 和 macOS 版本 / NodeModulesCleaner and macOS versions

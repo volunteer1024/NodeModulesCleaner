@@ -1,5 +1,5 @@
-"NSDesktopFolderUsageDescription" = "NodeClean 需要访问桌面文件夹来查找 node_modules 文件夹。";
-"NSDocumentsFolderUsageDescription" = "NodeClean 需要访问文稿文件夹来查找 node_modules 文件夹。";
-"NSDownloadsFolderUsageDescription" = "NodeClean 需要访问下载文件夹来查找 node_modules 文件夹。";
-"NSRemovableVolumesUsageDescription" = "NodeClean 需要访问所选的可移除宗卷来查找 node_modules 文件夹。";
-"NSNetworkVolumesUsageDescription" = "NodeClean 需要访问所选的网络宗卷来查找 node_modules 文件夹。";
+"NSDesktopFolderUsageDescription" = "NodeModulesCleaner 需要访问桌面文件夹来查找 node_modules 文件夹。";
+"NSDocumentsFolderUsageDescription" = "NodeModulesCleaner 需要访问文稿文件夹来查找 node_modules 文件夹。";
+"NSDownloadsFolderUsageDescription" = "NodeModulesCleaner 需要访问下载文件夹来查找 node_modules 文件夹。";
+"NSRemovableVolumesUsageDescription" = "NodeModulesCleaner 需要访问所选的可移除宗卷来查找 node_modules 文件夹。";
+"NSNetworkVolumesUsageDescription" = "NodeModulesCleaner 需要访问所选的网络宗卷来查找 node_modules 文件夹。";

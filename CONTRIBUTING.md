@@ -1,10 +1,10 @@
-# 参与 NodeClean
+# 参与 NodeModulesCleaner
 
 简体中文 · [English](docs/CONTRIBUTING.en.md) · [项目介绍](README.md)
 
 ## 反馈问题
 
-在[反馈表单](https://github.com/volunteer1024/NodeClean/issues/new/choose)中选择错误报告、功能建议、翻译纠错或无障碍问题。可以用你熟悉的语言填写。反馈翻译时，写出所在页面、原文和建议译法就很有帮助，无需搭建开发环境。
+在[反馈表单](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose)中选择错误报告、功能建议、翻译纠错或无障碍问题。可以用你熟悉的语言填写。反馈翻译时，写出所在页面、原文和建议译法就很有帮助，无需搭建开发环境。
 
 公开提交前请隐去真实路径、项目名和账号。涉及越权访问、意外删除或信息泄露时，请按[安全问题反馈指南](SECURITY.md)私下报告。
 
@@ -54,6 +54,6 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 
 向 `main` 提交一组相关改动，说明用户遇到的问题、你的改动和验证结果。可以附上相关 Issue、脱敏截图或操作步骤。请保留 [MIT 许可声明](LICENSE)。
 
-[GitHub Actions](https://github.com/volunteer1024/NodeClean/actions/workflows/ci.yml) 对发往 `main` 的 PR 并行运行前端和 Rust 检查。推送到 `main`、推送 `v*` 标签或手动运行时，检查通过后会额外生成 Apple 芯片版 DMG。可在当次运行的 **Artifacts** 下载构建产物，保留 14 天。解压后，在包含 DMG 和校验文件的目录中运行 `shasum -a 256 -c *.dmg.sha256`。
+[GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) 对发往 `main` 的 PR 并行运行前端和 Rust 检查。推送到 `main`、推送 `v*` 标签或手动运行时，检查通过后会额外生成 Apple 芯片版 DMG。可在当次运行的 **Artifacts** 下载构建产物，保留 14 天。解压后，在包含 DMG 和校验文件的目录中运行 `shasum -a 256 -c *.dmg.sha256`。
 
-构建产物使用 ad hoc 签名，未经过 Apple 公证。工作流不会发布正式版本。手动打包命令见 [README](README.md)，正式安装包见 [Releases](https://github.com/volunteer1024/NodeClean/releases/latest)。
+构建产物使用 ad hoc 签名，未经过 Apple 公证。工作流不会发布正式版本。手动打包命令见 [README](README.md)，正式安装包见 [Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)。

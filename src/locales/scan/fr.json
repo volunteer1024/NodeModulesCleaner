@@ -44,7 +44,7 @@
   "deleteSelected": "Supprimer la sélection",
   "cleaning": "Nettoyage en cours",
   "cleaned": "Nettoyage terminé",
-  "nativeOnly": "Ouvrez NodeClean sous macOS pour accéder aux dossiers locaux.",
+  "nativeOnly": "Ouvrez NodeModulesCleaner sous macOS pour accéder aux dossiers locaux.",
   "failure": "L’opération n’a pas pu aboutir.",
   "unreadable": "Dossiers illisibles · {count}",
   "skippedHint": "Voir les dossiers ignorés",

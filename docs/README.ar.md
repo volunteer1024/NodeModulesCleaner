@@ -1,14 +1,14 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **العربية** · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
 <div dir="rtl" lang="ar">
 
-يعثر NodeClean على مجلدات `node_modules` في جهاز Mac ويعرض المساحة التي يشغلها كل مشروع. يمكنك اختيار مجلدات التبعيات التي تريد حذفها.
+يعثر NodeModulesCleaner على مجلدات `node_modules` في جهاز Mac ويعرض المساحة التي يشغلها كل مشروع. يمكنك اختيار مجلدات التبعيات التي تريد حذفها.
 
-**[تنزيل ملف DMG لأجهزة Mac المزوّدة بشريحة Apple](https://github.com/volunteer1024/NodeClean/releases/latest)** · [مشاهدة العرض التوضيحي (GIF)](assets/demo.en.gif)
+**[تنزيل الإصدار المستقر (DMG لشريحة Apple)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [إصدارات التطوير](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [مشاهدة العرض التوضيحي (GIF)](assets/demo.en.gif)
 
-واجهة الإصدار v0.3.0 بالصينية المبسّطة. تعرض اللقطات والعرض التوضيحي مشاريع تجريبية في النسخة قيد التطوير التي تدعم 18 لغة.
+ما زال ملف التثبيت والتطبيق في الإصدار v0.3.0 يحملان اسم **NodeClean**، والواجهة بالصينية المبسّطة. تعرض اللقطات والعرض التوضيحي مشاريع تجريبية في نسخة التطوير من **NodeModulesCleaner** التي تدعم 18 لغة.
 
 ![تُظهر نتائج الفحص مسارات مجلدات التبعيات وأحجامها لستة مشاريع، مع تحديد مجلدين.](assets/scan.en.png)
 
@@ -18,9 +18,12 @@
 
 يلزم جهاز Mac مزوّد بشريحة Apple ويعمل بنظام macOS 12.3 أو أحدث.
 
-1. نزّل الملف الذي ينتهي اسمه بـ `_aarch64.dmg` من [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) وافتحه.
-2. اسحب **NodeClean** من اليسار إلى مجلد **Applications** (التطبيقات) على اليمين. لاستخدام لوحة المفاتيح، حدّد NodeClean واضغط على `Command+C` لنسخه، ثم `Shift+Command+A` لفتح مجلد التطبيقات، ثم `Command+V` للصقه.
-3. بعد اكتمال النسخ، افتح NodeClean من مجلد التطبيقات.
+- نزّل ملف DMG للإصدار المستقر من [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
+- لتجربة نسخة التطوير، سجّل الدخول إلى GitHub وافتح أحدث تشغيل ناجح للفرع `main` في [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). نزّل أرشيف NodeModulesCleaner من قسم **Artifacts** وفكّ ضغطه.
+
+1. افتح الملف الذي ينتهي اسمه بـ `_aarch64.dmg`.
+2. اسحب **NodeModulesCleaner** من اليسار إلى مجلد **Applications** (التطبيقات) على اليمين. لاستخدام لوحة المفاتيح، حدّد NodeModulesCleaner واضغط على `Command+C` لنسخه، ثم `Shift+Command+A` لفتح مجلد التطبيقات، ثم `Command+V` للصقه.
+3. بعد اكتمال النسخ، افتح NodeModulesCleaner من مجلد التطبيقات.
 
 يحمل التطبيق توقيعًا محليًا من نوع ad hoc ولم يحصل على توثيق Apple. قد يعرض Gatekeeper تحذيرًا عند فتح التطبيق لأول مرة. [دليل Apple لفتح التطبيقات بأمان](https://support.apple.com/ar-sa/102445)
 
@@ -102,8 +105,8 @@ python3 -m venv .venv-dmg
 
 ## المجتمع
 
-يمكنك تعبئة [نماذج الملاحظات](https://github.com/volunteer1024/NodeClean/issues/new/choose) بلغتك المفضلة للإبلاغ عن خطأ أو اقتراح ميزة أو تصحيح ترجمة أو الإبلاغ عن مشكلة في تسهيلات الاستخدام. يُرجى [الإبلاغ عن الثغرات الأمنية بشكل خاص](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+يمكنك تعبئة [نماذج الملاحظات](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) بلغتك المفضلة للإبلاغ عن خطأ أو اقتراح ميزة أو تصحيح ترجمة أو الإبلاغ عن مشكلة في تسهيلات الاستخدام. يُرجى [الإبلاغ عن الثغرات الأمنية بشكل خاص](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[سجل التغييرات](CHANGELOG.en.md) · [المساهمة في البرمجة أو الترجمة](CONTRIBUTING.en.md) · [سياسة الأمان](SECURITY.en.md) · [الاختبارات والبناء](https://github.com/volunteer1024/NodeClean/actions) · [ترخيص MIT](../LICENSE)
+[سجل التغييرات](CHANGELOG.en.md) · [المساهمة في البرمجة أو الترجمة](CONTRIBUTING.en.md) · [سياسة الأمان](SECURITY.en.md) · [الاختبارات والبناء](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [ترخيص MIT](../LICENSE)
 
 </div>

@@ -1,10 +1,10 @@
-# Contributing to NodeClean
+# Contributing to NodeModulesCleaner
 
 [简体中文](../CONTRIBUTING.md) · English · [Project overview](README.en.md)
 
 ## Share feedback
 
-Choose a bug report, feature request, translation correction or accessibility issue in the [issue forms](https://github.com/volunteer1024/NodeClean/issues/new/choose). Write in any language. For a translation correction, the page, current text and your suggestion are enough. No development setup is needed.
+Choose a bug report, feature request, translation correction or accessibility issue in the [issue forms](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose). Write in any language. For a translation correction, the page, current text and your suggestion are enough. No development setup is needed.
 
 Remove real paths, project names and account details from public posts. For possible unauthorized access, unintended deletion or data exposure, follow the [private reporting instructions](SECURITY.en.md).
 
@@ -54,6 +54,6 @@ Browser tests use a mock Tauri interface and sample paths. For interface changes
 
 Keep related changes together and target `main`. Describe the problem, the change and how you tested it. Link related issues and add redacted screenshots or steps when useful. Retain the [MIT license notice](../LICENSE).
 
-[GitHub Actions](https://github.com/volunteer1024/NodeClean/actions/workflows/ci.yml) runs frontend and Rust checks in parallel on pull requests targeting `main`. Pushes to `main`, `v*` tags and manual runs also produce an Apple silicon DMG after both checks pass. Download it from **Artifacts** on the run page within 14 days. After extracting the archive, run `shasum -a 256 -c *.dmg.sha256` in the directory containing the DMG and checksum.
+[GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) runs frontend and Rust checks in parallel on pull requests targeting `main`. Pushes to `main`, `v*` tags and manual runs also produce an Apple silicon DMG after both checks pass. Download it from **Artifacts** on the run page within 14 days. After extracting the archive, run `shasum -a 256 -c *.dmg.sha256` in the directory containing the DMG and checksum.
 
-These builds use an ad hoc signature and have not been notarized by Apple. The workflow does not publish releases. See the [README](README.en.md) for local packaging steps and [Releases](https://github.com/volunteer1024/NodeClean/releases/latest) for published downloads.
+These builds use an ad hoc signature and have not been notarized by Apple. The workflow does not publish releases. See the [README](README.en.md) for local packaging steps and [Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) for published downloads.

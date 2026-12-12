@@ -1,3 +1,3 @@
 fn main() {
-    node_clean_lib::run();
+    node_modules_cleaner_lib::run();
 }

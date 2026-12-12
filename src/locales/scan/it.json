@@ -44,7 +44,7 @@
   "deleteSelected": "Elimina selezione",
   "cleaning": "Pulizia in corso",
   "cleaned": "Pulizia terminata",
-  "nativeOnly": "Apri NodeClean su macOS per accedere alle cartelle locali.",
+  "nativeOnly": "Apri NodeModulesCleaner su macOS per accedere alle cartelle locali.",
   "failure": "Impossibile completare l’operazione.",
   "unreadable": "Cartelle illeggibili · {count}",
   "skippedHint": "Mostra cartelle ignorate",

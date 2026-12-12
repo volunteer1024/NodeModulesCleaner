@@ -5,14 +5,14 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>NSDesktopFolderUsageDescription</key>
-  <string>NodeClean needs access to your Desktop folder to find node_modules folders.</string>
+  <string>NodeModulesCleaner needs access to your Desktop folder to find node_modules folders.</string>
   <key>NSDocumentsFolderUsageDescription</key>
-  <string>NodeClean needs access to your Documents folder to find node_modules folders.</string>
+  <string>NodeModulesCleaner needs access to your Documents folder to find node_modules folders.</string>
   <key>NSDownloadsFolderUsageDescription</key>
-  <string>NodeClean needs access to your Downloads folder to find node_modules folders.</string>
+  <string>NodeModulesCleaner needs access to your Downloads folder to find node_modules folders.</string>
   <key>NSRemovableVolumesUsageDescription</key>
-  <string>NodeClean needs access to the selected removable volume to find node_modules folders.</string>
+  <string>NodeModulesCleaner needs access to the selected removable volume to find node_modules folders.</string>
   <key>NSNetworkVolumesUsageDescription</key>
-  <string>NodeClean needs access to the selected network volume to find node_modules folders.</string>
+  <string>NodeModulesCleaner needs access to the selected network volume to find node_modules folders.</string>
 </dict>
 </plist>

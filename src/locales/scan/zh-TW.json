@@ -44,7 +44,7 @@
   "deleteSelected": "刪除所選項目",
   "cleaning": "正在清理",
   "cleaned": "清理已結束",
-  "nativeOnly": "請在 macOS 上開啟 NodeClean 以取用本機檔案夾。",
+  "nativeOnly": "請在 macOS 上開啟 NodeModulesCleaner 以取用本機檔案夾。",
   "failure": "無法完成操作。",
   "unreadable": "無法讀取 {count} 個檔案夾",
   "skippedHint": "檢視略過的檔案夾",

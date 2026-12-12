@@ -44,7 +44,7 @@
   "deleteSelected": "Delete selected",
   "cleaning": "Cleaning up",
   "cleaned": "Cleanup finished",
-  "nativeOnly": "Open NodeClean on macOS to access local folders.",
+  "nativeOnly": "Open NodeModulesCleaner on macOS to access local folders.",
   "failure": "The operation could not be completed.",
   "unreadable": "Unreadable folders · {count}",
   "skippedHint": "View skipped folders",

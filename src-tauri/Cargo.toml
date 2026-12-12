@@ -1,11 +1,11 @@
 [package]
-name = "node-clean"
+name = "node-modules-cleaner"
 version = "0.3.0"
 edition = "2021"
 license = "MIT"
 
 [lib]
-name = "node_clean_lib"
+name = "node_modules_cleaner_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

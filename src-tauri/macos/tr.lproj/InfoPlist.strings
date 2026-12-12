@@ -1,5 +1,5 @@
-"NSDesktopFolderUsageDescription" = "NodeClean’in node_modules klasörlerini bulabilmesi için Masaüstü klasörüne erişmesi gerekiyor.";
-"NSDocumentsFolderUsageDescription" = "NodeClean’in node_modules klasörlerini bulabilmesi için Belgeler klasörüne erişmesi gerekiyor.";
-"NSDownloadsFolderUsageDescription" = "NodeClean’in node_modules klasörlerini bulabilmesi için İndirilenler klasörüne erişmesi gerekiyor.";
-"NSRemovableVolumesUsageDescription" = "NodeClean’in node_modules klasörlerini bulabilmesi için seçili çıkarılabilir disk bölümüne erişmesi gerekiyor.";
-"NSNetworkVolumesUsageDescription" = "NodeClean’in node_modules klasörlerini bulabilmesi için seçili ağ disk bölümüne erişmesi gerekiyor.";
+"NSDesktopFolderUsageDescription" = "NodeModulesCleaner uygulamasının node_modules klasörlerini bulabilmesi için Masaüstü klasörüne erişmesi gerekiyor.";
+"NSDocumentsFolderUsageDescription" = "NodeModulesCleaner uygulamasının node_modules klasörlerini bulabilmesi için Belgeler klasörüne erişmesi gerekiyor.";
+"NSDownloadsFolderUsageDescription" = "NodeModulesCleaner uygulamasının node_modules klasörlerini bulabilmesi için İndirilenler klasörüne erişmesi gerekiyor.";
+"NSRemovableVolumesUsageDescription" = "NodeModulesCleaner uygulamasının node_modules klasörlerini bulabilmesi için seçili çıkarılabilir disk bölümüne erişmesi gerekiyor.";
+"NSNetworkVolumesUsageDescription" = "NodeModulesCleaner uygulamasının node_modules klasörlerini bulabilmesi için seçili ağ disk bölümüne erişmesi gerekiyor.";

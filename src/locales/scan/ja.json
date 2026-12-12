@@ -44,7 +44,7 @@
   "deleteSelected": "選択項目を削除",
   "cleaning": "整理中",
   "cleaned": "整理終了",
-  "nativeOnly": "ローカルフォルダにアクセスするには macOS で NodeClean を開いてください。",
+  "nativeOnly": "ローカルフォルダにアクセスするには macOS で NodeModulesCleaner を開いてください。",
   "failure": "操作を完了できませんでした。",
   "unreadable": "読み込めないフォルダ：{count} 件",
   "skippedHint": "スキップしたフォルダを表示",

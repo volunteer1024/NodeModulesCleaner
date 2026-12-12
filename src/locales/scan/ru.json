@@ -44,7 +44,7 @@
   "deleteSelected": "Удалить выбранное",
   "cleaning": "Очистка",
   "cleaned": "Очистка завершена",
-  "nativeOnly": "Для доступа к локальным папкам откройте NodeClean в macOS.",
+  "nativeOnly": "Для доступа к локальным папкам откройте NodeModulesCleaner в macOS.",
   "failure": "Не удалось завершить операцию.",
   "unreadable": "Недоступно для чтения · {count}",
   "skippedHint": "Показать пропущенные папки",

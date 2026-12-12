@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 **简体中文** · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Deutsch](docs/README.de.md) · [Italiano](docs/README.it.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Русский](docs/README.ru.md) · [Nederlands](docs/README.nl.md) · [Polski](docs/README.pl.md) · [Türkçe](docs/README.tr.md) · [العربية](docs/README.ar.md) · [हिन्दी](docs/README.hi.md) · [Bahasa Indonesia](docs/README.id.md) · [Tiếng Việt](docs/README.vi.md)
 
-NodeClean 在 Mac 上查找 `node_modules`，按项目显示占用空间，让你选择要清理的依赖目录。
+NodeModulesCleaner 在 Mac 上查找 `node_modules`，按项目显示占用空间，让你选择要清理的依赖目录。
 
-**[下载 Mac 版（Apple 芯片，DMG）](https://github.com/volunteer1024/NodeClean/releases/latest)** · [查看操作演示（GIF）](docs/assets/demo.zh-CN.gif)
+**[下载正式版 DMG（Apple 芯片）](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [开发版构建](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [查看操作演示（GIF）](docs/assets/demo.zh-CN.gif)
 
-v0.3.0 正式版的界面为简体中文。以下截图和演示来自支持 18 种语言的开发版，使用的是示例项目。
+v0.3.0 正式版的安装包和应用仍叫 **NodeClean**，界面为简体中文。截图和演示使用支持 18 种语言的 **NodeModulesCleaner** 开发版，展示的是示例项目。
 
 ![扫描结果按项目列出依赖目录的路径和大小，6 个项目中已勾选 2 个。](docs/assets/scan.zh-CN.png)
 
@@ -16,9 +16,12 @@ v0.3.0 正式版的界面为简体中文。以下截图和演示来自支持 18 
 
 需要搭载 Apple 芯片、运行 macOS 12.3 或更新版本的 Mac。
 
-1. 在 [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) 下载文件名以 `_aarch64.dmg` 结尾的安装包并打开。
-2. 将左侧的 **NodeClean** 拖到右侧的 **Applications**（应用程序）。也可以用键盘安装。选中 NodeClean，按 `Command+C` 复制，再按 `Shift+Command+A` 打开「应用程序」，然后按 `Command+V` 粘贴。
-3. 复制完成后，从「应用程序」中打开 NodeClean。
+- 从 [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest) 下载正式版 DMG。
+- 如需开发版，请登录 GitHub，在 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) 中打开 `main` 分支最近一次成功的构建，从 **Artifacts** 下载并解压 NodeModulesCleaner 压缩包。
+
+1. 打开文件名以 `_aarch64.dmg` 结尾的磁盘映像。
+2. 将左侧的 **NodeModulesCleaner** 拖到右侧的 **Applications**（应用程序）。也可以用键盘安装。选中 NodeModulesCleaner，按 `Command+C` 复制，再按 `Shift+Command+A` 打开「应用程序」，然后按 `Command+V` 粘贴。
+3. 复制完成后，从「应用程序」中打开 NodeModulesCleaner。
 
 应用采用 ad hoc 签名，尚未经过 Apple 公证。首次打开时，Gatekeeper 可能会显示警告。[Apple 的应用安全说明](https://support.apple.com/zh-cn/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## 参与项目
 
-你可以用自己习惯的语言填写[反馈表单](https://github.com/volunteer1024/NodeClean/issues/new/choose)，报告错误、建议新功能、纠正翻译或反馈无障碍问题。请[私下报告安全漏洞](https://github.com/volunteer1024/NodeClean/security/advisories/new)。
+你可以用自己习惯的语言填写[反馈表单](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose)，报告错误、建议新功能、纠正翻译或反馈无障碍问题。请[私下报告安全漏洞](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new)。
 
-[更新记录](CHANGELOG.md) · [贡献代码和翻译](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [测试与打包](https://github.com/volunteer1024/NodeClean/actions) · [MIT 许可证](LICENSE)
+[更新记录](CHANGELOG.md) · [贡献代码和翻译](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [测试与打包](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [MIT 许可证](LICENSE)

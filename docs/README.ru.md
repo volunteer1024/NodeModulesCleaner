@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · **Русский** · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
-NodeClean находит папки `node_modules` на Mac и показывает, сколько места занимает каждый проект. Вы сами выбираете, какие папки с зависимостями удалить.
+NodeModulesCleaner находит папки `node_modules` на Mac и показывает, сколько места занимает каждый проект. Вы сами выбираете, какие папки с зависимостями удалить.
 
-**[Скачать для Mac (чип Apple, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Посмотреть демонстрацию (GIF)](assets/demo.en.gif)
+**[Скачать стабильную версию (чип Apple, DMG)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [Сборки для разработки](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [Посмотреть демонстрацию (GIF)](assets/demo.en.gif)
 
-Интерфейс версии v0.3.0 доступен на упрощённом китайском языке. На снимках экрана и в демонстрации показаны тестовые проекты в сборке для разработчиков с поддержкой 18 языков.
+Установщик и приложение версии v0.3.0 по-прежнему называются **NodeClean**. Язык интерфейса — упрощённый китайский. На снимках экрана и в демонстрации показаны примеры проектов в предварительной сборке **NodeModulesCleaner**, которая поддерживает 18 языков.
 
 ![В результатах поиска видны пути и размеры папок зависимостей шести проектов. Выбраны две папки.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ NodeClean находит папки `node_modules` на Mac и показыва�
 
 Требуется Mac с чипом Apple и macOS 12.3 или новее.
 
-1. Скачайте из раздела [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) файл, имя которого заканчивается на `_aarch64.dmg`, и откройте его.
-2. Перетащите **NodeClean** слева в папку **Applications** («Программы») справа. Для установки с клавиатуры выберите NodeClean, нажмите `Command+C`, чтобы скопировать приложение, затем `Shift+Command+A`, чтобы открыть папку «Программы», и `Command+V`, чтобы вставить его.
-3. Когда копирование завершится, откройте NodeClean из папки «Программы».
+- Скачайте DMG стабильной версии из раздела [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest).
+- Чтобы попробовать версию в разработке, войдите в GitHub и откройте последний успешный запуск для ветки `main` в [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml). Скачайте архив NodeModulesCleaner из раздела **Artifacts** и распакуйте его.
+
+1. Откройте файл, имя которого заканчивается на `_aarch64.dmg`.
+2. Перетащите **NodeModulesCleaner** слева в папку **Applications** («Программы») справа. Для установки с клавиатуры выберите NodeModulesCleaner, нажмите `Command+C`, чтобы скопировать приложение, затем `Shift+Command+A`, чтобы открыть папку «Программы», и `Command+V`, чтобы вставить его.
+3. Когда копирование завершится, откройте NodeModulesCleaner из папки «Программы».
 
 У приложения подпись ad hoc. Оно не прошло нотариальное заверение Apple. При первом запуске Gatekeeper может вывести предупреждение. [Рекомендации Apple по безопасному открытию приложений](https://support.apple.com/ru-ru/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## Сообщество
 
-В [формах обратной связи](https://github.com/volunteer1024/NodeClean/issues/new/choose) можно на удобном вам языке сообщить об ошибке, предложить функцию, исправить перевод или указать на проблему с доступностью. [Об уязвимостях сообщайте конфиденциально](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+В [формах обратной связи](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose) можно на удобном вам языке сообщить об ошибке, предложить функцию, исправить перевод или указать на проблему с доступностью. [Об уязвимостях сообщайте конфиденциально](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[История изменений](CHANGELOG.en.md) · [Помочь с кодом или переводом](CONTRIBUTING.en.md) · [Политика безопасности](SECURITY.en.md) · [Тесты и сборки](https://github.com/volunteer1024/NodeClean/actions) · [Лицензия MIT](../LICENSE)
+[История изменений](CHANGELOG.en.md) · [Помочь с кодом или переводом](CONTRIBUTING.en.md) · [Политика безопасности](SECURITY.en.md) · [Тесты и сборки](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [Лицензия MIT](../LICENSE)

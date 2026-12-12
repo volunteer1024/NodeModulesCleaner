@@ -44,7 +44,7 @@
   "deleteSelected": "Usuń zaznaczone",
   "cleaning": "Porządkowanie",
   "cleaned": "Zakończono porządkowanie",
-  "nativeOnly": "Otwórz NodeClean w macOS, aby uzyskać dostęp do folderów lokalnych.",
+  "nativeOnly": "Otwórz NodeModulesCleaner w macOS, aby uzyskać dostęp do folderów lokalnych.",
   "failure": "Nie udało się ukończyć operacji.",
   "unreadable": "Nie można odczytać · {count}",
   "skippedHint": "Pokaż pominięte foldery",

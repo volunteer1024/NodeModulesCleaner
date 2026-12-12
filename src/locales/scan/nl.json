@@ -44,7 +44,7 @@
   "deleteSelected": "Verwijder selectie",
   "cleaning": "Bezig met opruimen",
   "cleaned": "Opruimen voltooid",
-  "nativeOnly": "Open NodeClean op macOS voor toegang tot lokale mappen.",
+  "nativeOnly": "Open NodeModulesCleaner op macOS voor toegang tot lokale mappen.",
   "failure": "De bewerking kon niet worden voltooid.",
   "unreadable": "Onleesbare mappen · {count}",
   "skippedHint": "Toon overgeslagen mappen",

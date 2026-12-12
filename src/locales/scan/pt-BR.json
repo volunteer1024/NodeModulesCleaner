@@ -44,7 +44,7 @@
   "deleteSelected": "Apagar seleção",
   "cleaning": "Limpando",
   "cleaned": "Limpeza encerrada",
-  "nativeOnly": "Abra o NodeClean no macOS para acessar as pastas locais.",
+  "nativeOnly": "Abra o NodeModulesCleaner no macOS para acessar as pastas locais.",
   "failure": "Não foi possível concluir a operação.",
   "unreadable": "Pastas ilegíveis · {count}",
   "skippedHint": "Ver pastas ignoradas",

@@ -44,7 +44,7 @@
   "deleteSelected": "删除所选",
   "cleaning": "正在清理",
   "cleaned": "清理已结束",
-  "nativeOnly": "请在 macOS 上打开 NodeClean 以访问本地文件夹。",
+  "nativeOnly": "请在 macOS 上打开 NodeModulesCleaner 以访问本地文件夹。",
   "failure": "操作未完成。",
   "unreadable": "{count} 个目录无法读取",
   "skippedHint": "查看跳过统计",

@@ -1,12 +1,12 @@
-# NodeClean
+# NodeModulesCleaner
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
-NodeClean은 Mac에서 `node_modules` 폴더를 찾아 프로젝트별 사용 공간을 보여 줍니다. 삭제할 의존성 폴더는 직접 선택할 수 있습니다.
+NodeModulesCleaner는 Mac에서 `node_modules` 폴더를 찾아 프로젝트별 사용 공간을 보여 줍니다. 삭제할 의존성 폴더는 직접 선택할 수 있습니다.
 
-**[Mac용 다운로드(Apple Silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [사용 예시 보기(GIF)](assets/demo.en.gif)
+**[정식 버전 DMG 다운로드(Apple Silicon)](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)** · [개발 빌드](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml) · [사용 예시 보기(GIF)](assets/demo.en.gif)
 
-정식 버전 v0.3.0은 중국어 간체로 표시됩니다. 스크린샷과 데모에서는 18개 언어를 지원하는 개발 버전으로 예제 프로젝트를 스캔합니다.
+정식 버전 v0.3.0의 설치 파일과 앱 이름은 여전히 **NodeClean**이며 인터페이스는 중국어 간체입니다. 스크린샷과 데모에서는 18개 언어를 지원하는 **NodeModulesCleaner** 개발 버전으로 예제 프로젝트를 스캔합니다.
 
 ![프로젝트 6개의 의존성 폴더 경로와 크기가 표시된 스캔 결과에서 2개가 선택되어 있습니다.](assets/scan.en.png)
 
@@ -16,9 +16,12 @@ NodeClean은 Mac에서 `node_modules` 폴더를 찾아 프로젝트별 사용 �
 
 Apple Silicon이 탑재되고 macOS 12.3 이상이 설치된 Mac이 필요합니다.
 
-1. [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest)에서 이름이 `_aarch64.dmg`로 끝나는 파일을 다운로드하여 엽니다.
-2. 왼쪽의 **NodeClean**을 오른쪽의 **Applications**(응용 프로그램)로 드래그합니다. 키보드를 사용하려면 NodeClean을 선택하고 `Command+C`로 복사한 다음 `Shift+Command+A`로 응용 프로그램 폴더를 열고 `Command+V`로 붙여넣습니다.
-3. 복사가 끝나면 응용 프로그램에서 NodeClean을 엽니다.
+- [GitHub Releases](https://github.com/volunteer1024/NodeModulesCleaner/releases/latest)에서 정식 버전 DMG를 다운로드합니다.
+- 개발 버전은 GitHub에 로그인한 후 [GitHub Actions](https://github.com/volunteer1024/NodeModulesCleaner/actions/workflows/ci.yml)에서 `main` 브랜치의 최근 실행 중 성공한 최신 항목을 엽니다. **Artifacts**에서 NodeModulesCleaner 파일을 다운로드하고 압축을 풉니다.
+
+1. 이름이 `_aarch64.dmg`로 끝나는 디스크 이미지를 엽니다.
+2. 왼쪽의 **NodeModulesCleaner**를 오른쪽의 **Applications**(응용 프로그램)로 드래그합니다. 키보드를 사용하려면 NodeModulesCleaner를 선택하고 `Command+C`로 복사한 다음 `Shift+Command+A`로 응용 프로그램 폴더를 열고 `Command+V`로 붙여넣습니다.
+3. 복사가 끝나면 응용 프로그램에서 NodeModulesCleaner를 엽니다.
 
 이 앱은 ad hoc 방식으로 서명되었으며 Apple의 공증을 받지 않았습니다. 처음 열 때 Gatekeeper가 경고를 표시할 수 있습니다. [앱을 안전하게 여는 방법에 관한 Apple 안내](https://support.apple.com/ko-kr/102445)
 
@@ -84,6 +87,6 @@ python3 -m venv .venv-dmg
 
 ## 커뮤니티
 
-[피드백 양식](https://github.com/volunteer1024/NodeClean/issues/new/choose)에 버그, 기능 제안, 번역 오류 또는 손쉬운 사용 관련 문제를 편한 언어로 작성해 주세요. [보안 취약점은 비공개로 신고해 주세요](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+[피드백 양식](https://github.com/volunteer1024/NodeModulesCleaner/issues/new/choose)에 버그, 기능 제안, 번역 오류 또는 손쉬운 사용 관련 문제를 편한 언어로 작성해 주세요. [보안 취약점은 비공개로 신고해 주세요](https://github.com/volunteer1024/NodeModulesCleaner/security/advisories/new).
 
-[변경 이력](CHANGELOG.en.md) · [코드 및 번역 기여](CONTRIBUTING.en.md) · [보안 정책](SECURITY.en.md) · [테스트 및 빌드](https://github.com/volunteer1024/NodeClean/actions) · [MIT 라이선스](../LICENSE)
+[변경 이력](CHANGELOG.en.md) · [코드 및 번역 기여](CONTRIBUTING.en.md) · [보안 정책](SECURITY.en.md) · [테스트 및 빌드](https://github.com/volunteer1024/NodeModulesCleaner/actions) · [MIT 라이선스](../LICENSE)

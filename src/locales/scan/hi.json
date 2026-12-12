@@ -44,7 +44,7 @@
   "deleteSelected": "चुने हुए हटाएँ",
   "cleaning": "सफ़ाई जारी है",
   "cleaned": "सफ़ाई समाप्त",
-  "nativeOnly": "स्थानीय फ़ोल्डर ऐक्सेस करने के लिए macOS पर NodeClean खोलें।",
+  "nativeOnly": "स्थानीय फ़ोल्डर ऐक्सेस करने के लिए macOS पर NodeModulesCleaner खोलें।",
   "failure": "कार्रवाई पूरी नहीं हो सकी।",
   "unreadable": "पढ़े नहीं जा सके फ़ोल्डर · {count}",
   "skippedHint": "छोड़े गए फ़ोल्डर देखें",

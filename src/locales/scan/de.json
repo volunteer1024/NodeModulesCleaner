@@ -44,7 +44,7 @@
   "deleteSelected": "Auswahl löschen",
   "cleaning": "Wird aufgeräumt",
   "cleaned": "Aufräumen beendet",
-  "nativeOnly": "Öffne NodeClean unter macOS, um auf lokale Ordner zuzugreifen.",
+  "nativeOnly": "Öffne NodeModulesCleaner unter macOS, um auf lokale Ordner zuzugreifen.",
   "failure": "Der Vorgang konnte nicht abgeschlossen werden.",
   "unreadable": "Nicht lesbare Ordner · {count}",
   "skippedHint": "Übersprungene Ordner anzeigen",

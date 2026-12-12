@@ -44,7 +44,7 @@
   "deleteSelected": "Hapus pilihan",
   "cleaning": "Membersihkan",
   "cleaned": "Pembersihan selesai",
-  "nativeOnly": "Buka NodeClean di macOS untuk mengakses folder lokal.",
+  "nativeOnly": "Buka NodeModulesCleaner di macOS untuk mengakses folder lokal.",
   "failure": "Operasi tidak dapat diselesaikan.",
   "unreadable": "Folder tidak terbaca · {count}",
   "skippedHint": "Lihat folder yang dilewati",

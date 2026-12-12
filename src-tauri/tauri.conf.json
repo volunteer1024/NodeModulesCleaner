@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "NodeClean",
+  "productName": "NodeModulesCleaner",
   "version": "0.3.0",
   "identifier": "com.guxiao.nodeclean",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "NodeClean",
+        "title": "NodeModulesCleaner",
         "width": 960,
         "height": 680,
         "minWidth": 780,
