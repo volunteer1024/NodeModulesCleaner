@@ -4,6 +4,14 @@
 
 NodeClean, Mac’inizdeki `node_modules` klasörlerini bulur ve her projenin ne kadar yer kapladığını gösterir. Hangi bağımlılık klasörlerinin silineceğini siz seçersiniz.
 
+**[Mac için indir (Apple çip, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Demoyu izle (GIF)](assets/demo.en.gif)
+
+v0.3.0 sürümünün arayüzü Basitleştirilmiş Çincedir. Ekran görüntüleri ve demo, 18 dili destekleyen geliştirme sürümündeki örnek projeleri gösterir.
+
+![Tarama sonuçlarında altı projenin bağımlılık klasörlerinin yolları ve boyutları görünüyor. İki klasör seçili.](assets/scan.en.png)
+
+Demoda `~/Projects` klasörünü tarayıp en az 30 gündür değişmeyen iki klasörü seçiyoruz. Onay penceresinde varsayılan seçenek “Çöp Sepeti’ne taşı”. Son adımda “Vazgeç” düğmesine basıyoruz ve tüm dosyalar yerinde kalıyor.
+
 ## Kurulum
 
 Apple çipli ve macOS 12.3 veya daha yeni bir sürümü çalıştıran bir Mac gerekir.
@@ -24,6 +32,13 @@ Uygulama ad hoc imzalıdır ve Apple tarafından noter onayından geçirilmemiş
 
 Bu depodan derlenen uygulama 18 dili destekler. Sistemin dil tercihlerini izler ve eşleşme yoksa İngilizce kullanır. Ayarlar’da dili değiştirebilir, açık veya koyu görünümü seçebilir, kontrastı artırabilir, hareketi azaltabilir ve tarama dışında tutulacak öğeleri ayarlayabilirsiniz. DMG içindeki [Install Guide](../src-tauri/dmg/install-guide.html) dosyasını çevrimdışı okuyabilirsiniz.
 
+<details>
+<summary>Koyu modda ayarları göster</summary>
+
+![Koyu moddaki ayarlarda dil, görünüm, kontrastı artırma ve hareketi azaltma seçenekleri yer alıyor.](assets/settings.en.png)
+
+</details>
+
 Tab ile sonuçlara odaklanın. Yukarı ve aşağı oklarla gezinin, Home ve End ile ilk ve son satıra gidin. Boşluk tuşu seçimi değiştirir, Return klasörü Finder’da gösterir.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Tab ile sonuçlara odaklanın. Yukarı ve aşağı oklarla gezinin, Home ve End 
 
 ## Yerel geliştirme
 
-Xcode Command Line Tools’u, Rust’ın kararlı sürümünü, Node.js 22 veya daha yeni bir sürümü ve [`package.json`](../package.json) içinde belirtilen [pnpm](https://pnpm.io/installation) sürümünü yükleyin. [Tauri](https://v2.tauri.app/start/prerequisites/) ön koşullarını inceleyin.
+Xcode Command Line Tools’u, Rust’ın kararlı sürümünü, Node.js 24’ü (CI ile aynı sürüm) ve [`package.json`](../package.json) içinde belirtilen [pnpm](https://pnpm.io/installation) sürümünü yükleyin. [Tauri](https://v2.tauri.app/start/prerequisites/) ön koşullarını inceleyin.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Topluluk
+
+[Geri bildirim formlarını](https://github.com/volunteer1024/NodeClean/issues/new/choose) tercih ettiğiniz dilde doldurarak hata bildirebilir, özellik önerebilir, çevirileri düzeltebilir veya erişilebilirlik sorunlarını iletebilirsiniz. Lütfen [güvenlik açıklarını gizli olarak bildirin](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Değişiklik geçmişi](CHANGELOG.en.md) · [Kod veya çeviri katkısı](CONTRIBUTING.en.md) · [Güvenlik politikası](SECURITY.en.md) · [Testler ve derlemeler](https://github.com/volunteer1024/NodeClean/actions) · [MIT Lisansı](../LICENSE)

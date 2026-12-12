@@ -62,6 +62,14 @@ def main():
                 raise RuntimeError("The installation guide failed verification.")
             if (root / "Applications").readlink() != Path("/Applications"):
                 raise RuntimeError("The Applications shortcut is invalid.")
+            bundled = root / app.name / "Contents" / "Resources"
+            if (bundled / "LICENSE").read_bytes() != (resources.parents[1] / "LICENSE").read_bytes():
+                raise RuntimeError("The app license failed verification.")
+            locales = resources.parent / "macos"
+            for source in locales.glob("*.lproj/InfoPlist.strings"):
+                relative = source.relative_to(locales)
+                if (bundled / relative).read_bytes() != source.read_bytes():
+                    raise RuntimeError(f"The bundled {relative} failed verification.")
             subprocess.run([
                 "/usr/bin/codesign", "--verify", "--deep", "--strict",
                 root / app.name,

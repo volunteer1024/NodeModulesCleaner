@@ -4,6 +4,14 @@
 
 NodeClean 在 Mac 上查找 `node_modules`，按项目显示占用空间，让你选择要清理的依赖目录。
 
+**[下载 Mac 版（Apple 芯片，DMG）](https://github.com/volunteer1024/NodeClean/releases/latest)** · [查看操作演示（GIF）](docs/assets/demo.zh-CN.gif)
+
+v0.3.0 正式版的界面为简体中文。以下截图和演示来自支持 18 种语言的开发版，使用的是示例项目。
+
+![扫描结果按项目列出依赖目录的路径和大小，6 个项目中已勾选 2 个。](docs/assets/scan.zh-CN.png)
+
+演示中先选择 `~/Projects` 并扫描，再用「选择 30 天未修改」勾选两个目录。查看默认选项「移到废纸篓」后，按「取消」保留所有文件。
+
 ## 安装
 
 需要搭载 Apple 芯片、运行 macOS 12.3 或更新版本的 Mac。
@@ -24,6 +32,13 @@ NodeClean 在 Mac 上查找 `node_modules`，按项目显示占用空间，让�
 
 从本仓库构建的应用支持 18 种语言。默认跟随系统语言，没有匹配项时使用英语。按 `⌘ ,` 打开「设置」，可切换语言、选择浅色或深色外观、提高对比度、减少动态效果，还能设置扫描时要跳过的目录。安装包内的 [Install Guide](src-tauri/dmg/install-guide.html) 提供离线安装说明。
 
+<details>
+<summary>查看深色模式下的设置</summary>
+
+![深色模式下的设置页。语言和外观均跟随系统，可开启「提高对比度」和「减少动态效果」。](docs/assets/settings.zh-CN.png)
+
+</details>
+
 按 Tab 将焦点移到结果列表。用上下方向键移动，按 Home 或 End 跳到首尾，按空格切换选中状态，按回车在 Finder 中显示目录。
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ NodeClean 在 Mac 上查找 `node_modules`，按项目显示占用空间，让�
 
 ## 本地开发
 
-安装 Xcode Command Line Tools、Rust 稳定版、Node.js 22 或更新版本，以及 [`package.json`](package.json) 指定版本的 [pnpm](https://pnpm.io/installation)。参阅 [Tauri](https://v2.tauri.app/start/prerequisites/)。
+安装 Xcode Command Line Tools、Rust 稳定版、Node.js 24（与 CI 一致），以及 [`package.json`](package.json) 指定版本的 [pnpm](https://pnpm.io/installation)。参阅 [Tauri](https://v2.tauri.app/start/prerequisites/)。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## 参与项目
+
+你可以用自己习惯的语言填写[反馈表单](https://github.com/volunteer1024/NodeClean/issues/new/choose)，报告错误、建议新功能、纠正翻译或反馈无障碍问题。请[私下报告安全漏洞](https://github.com/volunteer1024/NodeClean/security/advisories/new)。
+
+[更新记录](CHANGELOG.md) · [贡献代码和翻译](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [测试与打包](https://github.com/volunteer1024/NodeClean/actions) · [MIT 许可证](LICENSE)

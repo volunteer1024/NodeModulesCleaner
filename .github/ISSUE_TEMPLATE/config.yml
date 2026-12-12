@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私下报告安全问题 / Report a security issue privately
+    url: https://github.com/volunteer1024/NodeClean/security/advisories/new
+    about: 请在此私下提交漏洞详情。 Send vulnerability details privately here.

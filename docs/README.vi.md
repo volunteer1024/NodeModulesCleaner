@@ -4,6 +4,14 @@
 
 NodeClean tìm các thư mục `node_modules` trên máy Mac và hiển thị dung lượng từng dự án sử dụng. Bạn chọn những thư mục chứa gói phụ thuộc cần xóa.
 
+**[Tải về cho Mac (chip Apple, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Xem bản minh họa (GIF)](assets/demo.en.gif)
+
+Giao diện của v0.3.0 dùng tiếng Trung giản thể. Ảnh chụp màn hình và bản minh họa sử dụng các dự án mẫu trong phiên bản đang phát triển có hỗ trợ 18 ngôn ngữ.
+
+![Kết quả quét hiển thị đường dẫn và kích thước thư mục phụ thuộc của sáu dự án. Hai thư mục đã được chọn.](assets/scan.en.png)
+
+Trong bản minh họa, chúng tôi quét `~/Projects` và chọn hai thư mục không thay đổi trong ít nhất 30 ngày. Hộp thoại xác nhận mặc định chọn **Chuyển vào Thùng rác**. Cuối cùng, chúng tôi chọn **Hủy** để giữ nguyên tất cả các tệp.
+
 ## Cài đặt
 
 Cần có máy Mac dùng chip Apple chạy macOS 12.3 trở lên.
@@ -24,6 +32,13 @@ Cần có máy Mac dùng chip Apple chạy macOS 12.3 trở lên.
 
 Ứng dụng được biên dịch từ kho mã này hỗ trợ 18 ngôn ngữ. Ứng dụng dùng ngôn ngữ ưu tiên của hệ thống và chuyển sang tiếng Anh nếu không có ngôn ngữ phù hợp. Trong phần Cài đặt, bạn có thể đổi ngôn ngữ, chọn giao diện sáng hoặc tối, tăng độ tương phản, giảm chuyển động và điều chỉnh các mục loại trừ khi quét. Bạn có thể đọc tệp [Install Guide](../src-tauri/dmg/install-guide.html) trong DMG khi ngoại tuyến.
 
+<details>
+<summary>Xem phần cài đặt ở chế độ tối</summary>
+
+![Màn hình cài đặt ở chế độ tối với các tùy chọn ngôn ngữ, giao diện, tăng độ tương phản và giảm chuyển động.](assets/settings.en.png)
+
+</details>
+
 Nhấn Tab để chuyển tiêu điểm đến danh sách kết quả. Dùng phím mũi tên lên và xuống để di chuyển, Home và End để đến dòng đầu và cuối, phím cách để thay đổi lựa chọn và Return để hiển thị thư mục trong Finder.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Nhấn Tab để chuyển tiêu điểm đến danh sách kết quả. Dùng ph�
 
 ## Phát triển cục bộ
 
-Cài đặt Xcode Command Line Tools, Rust bản ổn định, Node.js 22 trở lên và phiên bản [pnpm](https://pnpm.io/installation) ghi trong [`package.json`](../package.json). Xem yêu cầu của [Tauri](https://v2.tauri.app/start/prerequisites/).
+Cài đặt Xcode Command Line Tools, Rust bản ổn định, Node.js 24 (như trong CI) và phiên bản [pnpm](https://pnpm.io/installation) ghi trong [`package.json`](../package.json). Xem yêu cầu của [Tauri](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Cộng đồng
+
+Bạn có thể điền [biểu mẫu phản hồi](https://github.com/volunteer1024/NodeClean/issues/new/choose) bằng ngôn ngữ mình quen thuộc để báo lỗi, đề xuất tính năng, sửa bản dịch hoặc phản ánh vấn đề về trợ năng. Vui lòng [báo cáo riêng các lỗ hổng bảo mật](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Lịch sử thay đổi](CHANGELOG.en.md) · [Đóng góp mã hoặc bản dịch](CONTRIBUTING.en.md) · [Chính sách bảo mật](SECURITY.en.md) · [Kiểm thử và bản dựng](https://github.com/volunteer1024/NodeClean/actions) · [Giấy phép MIT](../LICENSE)

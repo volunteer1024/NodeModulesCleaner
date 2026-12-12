@@ -4,6 +4,14 @@
 
 NodeClean は Mac 上の `node_modules` を検索し、使用容量をプロジェクトごとに表示します。不要な依存パッケージのフォルダを選んで削除できます。
 
+**[Mac 版をダウンロード（Apple シリコン、DMG）](https://github.com/volunteer1024/NodeClean/releases/latest)** · [操作デモを見る（GIF）](assets/demo.en.gif)
+
+正式版 v0.3.0 の表示言語は簡体字中国語です。スクリーンショットとデモでは、18 言語に対応した開発版でサンプルプロジェクトを使用しています。
+
+![6 件のプロジェクトの依存関係フォルダのパスとサイズが並ぶスキャン結果。2 件が選択されています。](assets/scan.en.png)
+
+デモでは `~/Projects` をスキャンし、30 日以上変更のないフォルダを 2 件選択します。確認画面で既定の「ゴミ箱に入れる」を確認した後、「キャンセル」を選んですべてのファイルを残します。
+
 ## インストール
 
 Apple シリコン搭載の Mac と macOS 12.3 以降が必要です。
@@ -24,6 +32,13 @@ Apple シリコン搭載の Mac と macOS 12.3 以降が必要です。
 
 このリポジトリからビルドしたアプリは 18 言語に対応します。システムの優先言語に従い、一致しない場合は英語で表示します。「設定」では言語やライト／ダークの外観を変更し、コントラストを上げたり、動きを減らしたり、スキャンの除外項目を設定したりできます。DMG 内の [Install Guide](../src-tauri/dmg/install-guide.html) はオフラインで読めます。
 
+<details>
+<summary>ダークモードの設定画面を表示</summary>
+
+![言語、外観、コントラストを上げる設定、視差効果を減らす設定が並ぶダークモードの画面。](assets/settings.en.png)
+
+</details>
+
 Tab で結果リストに移動します。上下の矢印キーで行を移動し、Home と End で先頭と末尾にジャンプします。スペースで選択を切り替え、Return で Finder に表示します。
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Tab で結果リストに移動します。上下の矢印キーで行を移動�
 
 ## ローカルでの開発
 
-Xcode Command Line Tools、Rust の安定版、Node.js 22 以降、[`package.json`](../package.json) で指定されたバージョンの [pnpm](https://pnpm.io/installation) をインストールします。[Tauri](https://v2.tauri.app/start/prerequisites/) の前提条件を参照してください。
+Xcode Command Line Tools、Rust の安定版、Node.js 24（CI と同じバージョン）、[`package.json`](../package.json) で指定されたバージョンの [pnpm](https://pnpm.io/installation) をインストールします。[Tauri](https://v2.tauri.app/start/prerequisites/) の前提条件を参照してください。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## コミュニティ
+
+不具合の報告、機能の提案、翻訳の修正、アクセシビリティに関するご意見は、使い慣れた言語で[フィードバックフォーム](https://github.com/volunteer1024/NodeClean/issues/new/choose)にご記入ください。脆弱性の報告には[非公開フォーム](https://github.com/volunteer1024/NodeClean/security/advisories/new)をご利用ください。
+
+[変更履歴](CHANGELOG.en.md) · [コードや翻訳で貢献する](CONTRIBUTING.en.md) · [セキュリティポリシー](SECURITY.en.md) · [テストとビルド](https://github.com/volunteer1024/NodeClean/actions) · [MIT ライセンス](../LICENSE)

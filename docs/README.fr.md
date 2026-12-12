@@ -4,6 +4,14 @@
 
 NodeClean repère les dossiers `node_modules` sur votre Mac et affiche l’espace occupé par chaque projet. Vous choisissez les dossiers de dépendances à supprimer.
 
+**[Télécharger pour Mac (puce Apple, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Voir la démo (GIF)](assets/demo.en.gif)
+
+La version v0.3.0 est en chinois simplifié. Les captures et la démo présentent des projets fictifs dans la version de développement, disponible en 18 langues.
+
+![Les résultats affichent le chemin et la taille des dossiers de dépendances de six projets. Deux dossiers sont sélectionnés.](assets/scan.en.png)
+
+Dans la démo, nous analysons `~/Projects` puis sélectionnons deux dossiers inchangés depuis au moins 30 jours. La fenêtre de confirmation propose par défaut **Placer dans la corbeille**. Un clic sur **Annuler** conserve tous les fichiers.
+
 ## Installation
 
 Un Mac avec puce Apple sous macOS 12.3 ou version ultérieure est requis.
@@ -24,6 +32,13 @@ L’app porte une signature ad hoc et n’a pas été notariée par Apple. Gatek
 
 L’app compilée depuis ce dépôt prend en charge 18 langues. Elle suit les préférences du système et utilise l’anglais si aucune langue ne correspond. Dans Réglages, changez de langue, choisissez l’apparence claire ou sombre, augmentez le contraste, réduisez les animations et réglez les exclusions de l’analyse. Le fichier [Install Guide](../src-tauri/dmg/install-guide.html) du DMG est consultable hors ligne.
 
+<details>
+<summary>Afficher les réglages en mode sombre</summary>
+
+![Réglages en mode sombre avec choix de la langue et de l’apparence, augmentation du contraste et réduction des animations.](assets/settings.en.png)
+
+</details>
+
 Appuyez sur Tab pour atteindre les résultats. Utilisez les flèches haut et bas pour vous déplacer, Début et Fin pour atteindre la première ou la dernière ligne, Espace pour changer la sélection et Retour pour afficher le dossier dans le Finder.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Appuyez sur Tab pour atteindre les résultats. Utilisez les flèches haut et bas
 
 ## Développement local
 
-Installez Xcode Command Line Tools, Rust stable, Node.js 22 ou version ultérieure et la version de [pnpm](https://pnpm.io/installation) indiquée dans [`package.json`](../package.json). Consultez les prérequis de [Tauri](https://v2.tauri.app/start/prerequisites/).
+Installez Xcode Command Line Tools, Rust stable, Node.js 24 (comme dans l’intégration continue) et la version de [pnpm](https://pnpm.io/installation) indiquée dans [`package.json`](../package.json). Consultez les prérequis de [Tauri](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Communauté
+
+Remplissez les [formulaires de signalement](https://github.com/volunteer1024/NodeClean/issues/new/choose) dans la langue de votre choix pour signaler un bug, proposer une fonctionnalité, corriger une traduction ou signaler un problème d’accessibilité. Merci de [signaler les failles de sécurité en privé](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Historique des modifications](CHANGELOG.en.md) · [Contribuer au code ou aux traductions](CONTRIBUTING.en.md) · [Politique de sécurité](SECURITY.en.md) · [Tests et compilations](https://github.com/volunteer1024/NodeClean/actions) · [Licence MIT](../LICENSE)

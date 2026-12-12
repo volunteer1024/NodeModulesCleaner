@@ -4,6 +4,14 @@
 
 NodeClean zoekt op je Mac naar `node_modules` en laat per project zien hoeveel ruimte de mappen innemen. Je kiest zelf welke mappen met afhankelijkheden je verwijdert.
 
+**[Download voor Mac (Apple silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Bekijk de demo (GIF)](assets/demo.en.gif)
+
+Versie v0.3.0 is in vereenvoudigd Chinees. De schermafbeeldingen en de demo tonen voorbeeldprojecten in de ontwikkelversie, die 18 talen ondersteunt.
+
+![De scan toont paden en groottes van de mappen met afhankelijkheden van zes projecten. Twee mappen zijn geselecteerd.](assets/scan.en.png)
+
+In de demo scannen we `~/Projects` en selecteren we twee mappen die al minstens 30 dagen ongewijzigd zijn. De standaardoptie in het bevestigingsvenster is ‘Verplaats naar prullenmand’. We klikken op ‘Annuleer’ zodat alle bestanden blijven staan.
+
 ## Installatie
 
 Je hebt een Mac met Apple silicon en macOS 12.3 of nieuwer nodig.
@@ -24,6 +32,13 @@ De app heeft een ad-hocondertekening en is niet door Apple genotariseerd. Bij he
 
 De app die je uit deze repository bouwt, ondersteunt 18 talen. De app volgt je taalvoorkeuren en gebruikt Engels als er geen overeenkomst is. In Instellingen kun je de taal aanpassen, een licht of donker uiterlijk kiezen, het contrast verhogen, beweging verminderen en mappen uitsluiten van scans. In het DMG-bestand vind je de offline handleiding [Install Guide](../src-tauri/dmg/install-guide.html).
 
+<details>
+<summary>Bekijk de instellingen in de donkere modus</summary>
+
+![Instellingen in de donkere modus met opties voor taal, weergave, meer contrast en minder beweging.](assets/settings.en.png)
+
+</details>
+
 Ga met Tab naar de resultaten. Gebruik de pijlen omhoog en omlaag om te navigeren, Home en End voor de eerste en laatste rij, de spatiebalk om de selectie te wijzigen en Return om een map in de Finder te tonen.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Ga met Tab naar de resultaten. Gebruik de pijlen omhoog en omlaag om te navigere
 
 ## Lokale ontwikkeling
 
-Installeer Xcode Command Line Tools, de stabiele versie van Rust, Node.js 22 of nieuwer en de versie van [pnpm](https://pnpm.io/installation) die in [`package.json`](../package.json) staat. Bekijk de vereisten voor [Tauri](https://v2.tauri.app/start/prerequisites/).
+Installeer Xcode Command Line Tools, de stabiele versie van Rust, Node.js 24 (net als in CI) en de versie van [pnpm](https://pnpm.io/installation) die in [`package.json`](../package.json) staat. Bekijk de vereisten voor [Tauri](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Meedoen
+
+Gebruik de [GitHub-formulieren](https://github.com/volunteer1024/NodeClean/issues/new/choose) in je eigen taal om een fout te melden, een functie voor te stellen, een vertaling te verbeteren of een toegankelijkheidsprobleem te melden. [Meld beveiligingsproblemen vertrouwelijk](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Wijzigingen](CHANGELOG.en.md) · [Bijdragen aan code of vertalingen](CONTRIBUTING.en.md) · [Beveiligingsbeleid](SECURITY.en.md) · [Tests en builds](https://github.com/volunteer1024/NodeClean/actions) · [MIT-licentie](../LICENSE)

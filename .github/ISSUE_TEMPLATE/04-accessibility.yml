@@ -1,0 +1,30 @@
+name: 无障碍问题 / Accessibility issue
+description: 反馈键盘、旁白、对比度或其他使用障碍。 Report a keyboard, VoiceOver, contrast or other barrier.
+labels: [accessibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以用你熟悉的语言填写。内容将公开，请隐去姓名、私人路径和密钥。[私下报告安全问题](https://github.com/volunteer1024/NodeClean/security/advisories/new)
+
+        Use any language. This report is public. Omit names, private paths and secrets. [Report a security issue privately](https://github.com/volunteer1024/NodeClean/security/advisories/new)
+  - type: textarea
+    id: barrier
+    attributes:
+      label: 在哪一步遇到了障碍？ / Where did you encounter a barrier?
+      description: 请说明想完成的操作和遇到的困难。文字描述即可。 Describe the task and what got in the way. A text description is enough.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: 操作方式或相关设置 / Input method or settings
+      description: 例如键盘、旁白、缩放或减少动态效果。 Examples include keyboard, VoiceOver, Zoom or Reduce Motion.
+  - type: textarea
+    id: expected
+    attributes:
+      label: 怎样能让操作更方便？ / What would make the task easier?
+  - type: input
+    id: versions
+    attributes:
+      label: NodeClean 和 macOS 版本 / NodeClean and macOS versions

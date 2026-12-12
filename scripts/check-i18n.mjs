@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
-import { dirname, relative } from "node:path";
+import { access, readFile, readdir } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
 import { isLanguage, languages, systemLanguage } from "../src/languages.js";
 
 const codes = Object.keys(languages);
@@ -69,6 +69,13 @@ await Promise.all(codes.map(async code => {
     const link = relative(dirname(file), readme(other));
     assert.ok(doc.includes(`](${link})`), `Missing link in ${file} to ${link}`);
   }
+  const links = [...doc.matchAll(/(!?)\[([^\]]*)\]\(([^)]+)\)/g)];
+  await Promise.all(links.map(async ([, image, label, target]) => {
+    if (image) assert.ok(label.trim(), `Missing image description in ${file} for ${target}`);
+    if (!/^(?:[a-z]+:|#|\/)/i.test(target)) {
+      await access(join(dirname(file), target.split("#")[0]));
+    }
+  }));
   const section = guide.match(new RegExp(`<section [^>]*lang="${code}"[^>]*>.*?</section>`, "s"))?.[0];
   assert.ok(section?.includes(`data-name="${languages[code]}"`), `Missing guide for ${code}`);
   assert.ok(section.includes(`dir="${code === "ar" ? "rtl" : "ltr"}"`), `Guide direction · ${code}`);

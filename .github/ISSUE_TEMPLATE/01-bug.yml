@@ -1,0 +1,30 @@
+name: 错误报告 / Bug report
+description: 报告安装、扫描或清理中遇到的问题。 Report an installation, scan or cleanup problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以用你熟悉的语言填写。内容将公开，请隐去姓名、私人路径和密钥。[私下报告安全问题](https://github.com/volunteer1024/NodeClean/security/advisories/new)
+
+        Use any language. This report is public. Omit names, private paths and secrets. [Report a security issue privately](https://github.com/volunteer1024/NodeClean/security/advisories/new)
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到了什么问题？ / What went wrong?
+      description: 请说明当时的操作和实际结果。 Describe what you were doing and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 之前的操作步骤 / Steps leading up to the problem
+      description: 凭记忆描述即可，请勿为复现问题再次删除文件。 Use what you remember. Please don’t repeat a deletion to reproduce the problem.
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果 / Expected result
+  - type: input
+    id: versions
+    attributes:
+      label: NodeClean 和 macOS 版本 / NodeClean and macOS versions

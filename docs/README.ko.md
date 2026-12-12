@@ -4,6 +4,14 @@
 
 NodeClean은 Mac에서 `node_modules` 폴더를 찾아 프로젝트별 사용 공간을 보여 줍니다. 삭제할 의존성 폴더는 직접 선택할 수 있습니다.
 
+**[Mac용 다운로드(Apple Silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [사용 예시 보기(GIF)](assets/demo.en.gif)
+
+정식 버전 v0.3.0은 중국어 간체로 표시됩니다. 스크린샷과 데모에서는 18개 언어를 지원하는 개발 버전으로 예제 프로젝트를 스캔합니다.
+
+![프로젝트 6개의 의존성 폴더 경로와 크기가 표시된 스캔 결과에서 2개가 선택되어 있습니다.](assets/scan.en.png)
+
+데모에서는 `~/Projects`를 스캔한 후 30일 이상 수정되지 않은 폴더 2개를 선택합니다. 확인 창에서 기본 옵션인 ‘휴지통으로 이동’을 확인한 후 ‘취소’를 눌러 모든 파일을 그대로 둡니다.
+
 ## 설치
 
 Apple Silicon이 탑재되고 macOS 12.3 이상이 설치된 Mac이 필요합니다.
@@ -24,6 +32,13 @@ Apple Silicon이 탑재되고 macOS 12.3 이상이 설치된 Mac이 필요합니
 
 이 저장소에서 빌드한 앱은 18개 언어를 지원합니다. 시스템의 선호 언어를 따르며 지원하는 언어가 없으면 영어로 표시합니다. 설정에서 언어, 라이트 또는 다크 모드, 대비 증가, 동작 줄이기 및 스캔 제외 항목을 조정할 수 있습니다. DMG의 [Install Guide](../src-tauri/dmg/install-guide.html)는 오프라인에서 읽을 수 있습니다.
 
+<details>
+<summary>다크 모드의 설정 화면 보기</summary>
+
+![언어, 화면 모드, 대비 증가 및 동작 줄이기 옵션이 표시된 다크 모드 설정 화면입니다.](assets/settings.en.png)
+
+</details>
+
 Tab으로 결과 목록에 초점을 맞춥니다. 위아래 화살표로 이동하고 Home과 End로 첫 행과 마지막 행으로 이동합니다. 스페이스 바로 선택을 전환하고 Return으로 Finder에서 폴더를 봅니다.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Tab으로 결과 목록에 초점을 맞춥니다. 위아래 화살표로 이동
 
 ## 로컬 개발
 
-Xcode Command Line Tools, Rust 안정 버전, Node.js 22 이상 및 [`package.json`](../package.json)에서 지정한 버전의 [pnpm](https://pnpm.io/installation)을 설치합니다. [Tauri](https://v2.tauri.app/start/prerequisites/) 사전 요구 사항을 참조하세요.
+Xcode Command Line Tools, Rust 안정 버전, Node.js 24(CI와 동일한 버전) 및 [`package.json`](../package.json)에서 지정한 버전의 [pnpm](https://pnpm.io/installation)을 설치합니다. [Tauri](https://v2.tauri.app/start/prerequisites/) 사전 요구 사항을 참조하세요.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## 커뮤니티
+
+[피드백 양식](https://github.com/volunteer1024/NodeClean/issues/new/choose)에 버그, 기능 제안, 번역 오류 또는 손쉬운 사용 관련 문제를 편한 언어로 작성해 주세요. [보안 취약점은 비공개로 신고해 주세요](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[변경 이력](CHANGELOG.en.md) · [코드 및 번역 기여](CONTRIBUTING.en.md) · [보안 정책](SECURITY.en.md) · [테스트 및 빌드](https://github.com/volunteer1024/NodeClean/actions) · [MIT 라이선스](../LICENSE)

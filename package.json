@@ -2,12 +2,14 @@
   "name": "node-clean",
   "version": "0.3.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.11.0",
   "scripts": {
     "dev": "vite",
     "build": "pnpm check:i18n && tsc --noEmit && vite build",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "test:ui": "node --test tests/ui.test.mjs",
     "tauri": "tauri"
   },
   "dependencies": {
@@ -16,6 +18,8 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.5.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.6"
   }

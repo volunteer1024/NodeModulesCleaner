@@ -4,6 +4,14 @@
 
 NodeClean finds `node_modules` on your Mac and shows how much space each project uses. You choose which dependency folders to remove.
 
+**[Download for Mac (Apple silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Watch the demo (GIF)](assets/demo.en.gif)
+
+The v0.3.0 release uses Simplified Chinese. The screenshots and demo show sample projects in the development build, which supports 18 languages.
+
+![Scan results show dependency folder paths and sizes for six projects. Two are selected.](assets/scan.en.png)
+
+In the demo, we scan `~/Projects` and choose **Select unchanged for 30+ days**. Two folders match. The confirmation dialog defaults to **Move to Trash**. We choose **Cancel** to keep all files in place.
+
 ## Installation
 
 Requires a Mac with Apple silicon running macOS 12.3 or later.
@@ -24,6 +32,13 @@ The app has an ad hoc signature and has not been notarized by Apple. Gatekeeper 
 
 Builds from this repository support 18 languages. The app follows your system preferences and falls back to English. In Settings you can switch languages, choose light or dark mode, increase contrast, reduce motion, and adjust scan exclusions. The DMG includes an offline [Install Guide](../src-tauri/dmg/install-guide.html).
 
+<details>
+<summary>View Settings in dark mode</summary>
+
+![Settings in dark mode, with language, appearance, increased contrast and reduced motion options.](assets/settings.en.png)
+
+</details>
+
 Press Tab to focus the results. Use the up and down arrows to move, Home or End to jump to the first or last row, Space to toggle selection, and Return to reveal a folder in Finder.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Press Tab to focus the results. Use the up and down arrows to move, Home or End 
 
 ## Local development
 
-Install Xcode Command Line Tools, stable Rust, Node.js 22 or later, and the version of [pnpm](https://pnpm.io/installation) specified in [`package.json`](../package.json). See the [Tauri](https://v2.tauri.app/start/prerequisites/) prerequisites.
+Install Xcode Command Line Tools, stable Rust, Node.js 24 (as used in CI), and the version of [pnpm](https://pnpm.io/installation) specified in [`package.json`](../package.json). See the [Tauri](https://v2.tauri.app/start/prerequisites/) prerequisites.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Community
+
+Use the [issue forms](https://github.com/volunteer1024/NodeClean/issues/new/choose) in your preferred language to report a bug, suggest a feature, correct a translation, or flag an accessibility issue. Please [report security vulnerabilities privately](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Changelog](CHANGELOG.en.md) · [Contribute code or translations](CONTRIBUTING.en.md) · [Security policy](SECURITY.en.md) · [Tests and builds](https://github.com/volunteer1024/NodeClean/actions) · [MIT License](../LICENSE)

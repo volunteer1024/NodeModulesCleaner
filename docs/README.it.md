@@ -4,6 +4,14 @@
 
 NodeClean trova le cartelle `node_modules` sul Mac e mostra lo spazio occupato da ogni progetto. Scegli tu quali cartelle di dipendenze eliminare.
 
+**[Scarica per Mac (chip Apple, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Guarda la demo (GIF)](assets/demo.en.gif)
+
+La versione v0.3.0 è in cinese semplificato. Le schermate e la demo mostrano progetti di esempio nella versione di sviluppo, disponibile in 18 lingue.
+
+![I risultati mostrano i percorsi e le dimensioni delle cartelle delle dipendenze di sei progetti. Due cartelle sono selezionate.](assets/scan.en.png)
+
+Nella demo analizziamo `~/Projects` e selezioniamo due cartelle non modificate da almeno 30 giorni. Nella finestra di conferma l’opzione predefinita è **Sposta nel Cestino**. Un clic su **Annulla** lascia tutti i file al loro posto.
+
 ## Installazione
 
 È necessario un Mac con chip Apple e macOS 12.3 o versioni successive.
@@ -24,6 +32,13 @@ L’app ha una firma ad hoc e non è stata autenticata da Apple. Al primo avvio 
 
 L’app compilata da questo repository supporta 18 lingue. Segue le preferenze di sistema e usa l’inglese se nessuna lingua corrisponde. In Impostazioni puoi cambiare lingua, scegliere l’aspetto chiaro o scuro, aumentare il contrasto, ridurre il movimento e impostare le esclusioni dalla scansione. Il file [Install Guide](../src-tauri/dmg/install-guide.html) nel DMG è consultabile offline.
 
+<details>
+<summary>Mostra le impostazioni in modalità scura</summary>
+
+![Impostazioni in modalità scura con opzioni per lingua, aspetto, aumento del contrasto e riduzione del movimento.](assets/settings.en.png)
+
+</details>
+
 Premi Tab per passare ai risultati. Usa le frecce su e giù per spostarti, Inizio e Fine per raggiungere la prima e l’ultima riga, la barra spaziatrice per cambiare la selezione e Invio per visualizzare la cartella nel Finder.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Premi Tab per passare ai risultati. Usa le frecce su e giù per spostarti, Inizi
 
 ## Sviluppo locale
 
-Installa Xcode Command Line Tools, Rust stabile, Node.js 22 o versioni successive e la versione di [pnpm](https://pnpm.io/installation) indicata in [`package.json`](../package.json). Consulta i requisiti di [Tauri](https://v2.tauri.app/start/prerequisites/).
+Installa Xcode Command Line Tools, Rust stabile, Node.js 24 (come nell’integrazione continua) e la versione di [pnpm](https://pnpm.io/installation) indicata in [`package.json`](../package.json). Consulta i requisiti di [Tauri](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Community
+
+Usa i [moduli di GitHub](https://github.com/volunteer1024/NodeClean/issues/new/choose) nella lingua che preferisci per segnalare un bug, proporre una funzionalità, correggere una traduzione o segnalare un problema di accessibilità. Per le vulnerabilità di sicurezza, [invia una segnalazione privata](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Cronologia delle modifiche](CHANGELOG.en.md) · [Contribuisci con codice o traduzioni](CONTRIBUTING.en.md) · [Politica di sicurezza](SECURITY.en.md) · [Test e build](https://github.com/volunteer1024/NodeClean/actions) · [Licenza MIT](../LICENSE)

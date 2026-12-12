@@ -4,6 +4,14 @@
 
 NodeClean menemukan folder `node_modules` di Mac dan menampilkan ruang yang digunakan setiap proyek. Anda memilih sendiri folder dependensi yang akan dihapus.
 
+**[Unduh untuk Mac (Apple silicon, DMG)](https://github.com/volunteer1024/NodeClean/releases/latest)** · [Lihat demo (GIF)](assets/demo.en.gif)
+
+Antarmuka v0.3.0 menggunakan bahasa Tionghoa Sederhana. Tangkapan layar dan demo menampilkan proyek contoh di versi pengembangan yang mendukung 18 bahasa.
+
+![Hasil pemindaian menampilkan jalur dan ukuran folder dependensi dari enam proyek. Dua folder dipilih.](assets/scan.en.png)
+
+Dalam demo, kami memindai `~/Projects` dan memilih dua folder yang tidak berubah selama setidaknya 30 hari. Opsi bawaan dalam dialog konfirmasi adalah **Pindahkan ke Tong Sampah**. Kami memilih **Batalkan** agar semua file tetap di tempatnya.
+
 ## Instalasi
 
 Memerlukan Mac dengan Apple silicon yang menjalankan macOS 12.3 atau lebih baru.
@@ -24,6 +32,13 @@ App ini menggunakan tanda tangan ad hoc dan belum dinotarisasi oleh Apple. Gatek
 
 App yang dibuat dari repositori ini mendukung 18 bahasa. App mengikuti preferensi sistem dan menggunakan bahasa Inggris jika tidak ada bahasa yang cocok. Di Pengaturan, Anda dapat mengubah bahasa, memilih tampilan terang atau gelap, meningkatkan kontras, mengurangi gerakan, dan mengatur pengecualian pemindaian. File [Install Guide](../src-tauri/dmg/install-guide.html) di DMG dapat dibaca secara luring.
 
+<details>
+<summary>Lihat pengaturan dalam mode gelap</summary>
+
+![Pengaturan dalam mode gelap dengan pilihan bahasa, tampilan, peningkatan kontras, dan pengurangan gerakan.](assets/settings.en.png)
+
+</details>
+
 Tekan Tab untuk memindahkan fokus ke hasil. Gunakan panah atas dan bawah untuk berpindah, Home dan End untuk menuju baris pertama dan terakhir, Spasi untuk mengubah pilihan, dan Return untuk menampilkan folder di Finder.
 
 `⌘` Command · `⇧` Shift · `⌫` Delete
@@ -43,7 +58,7 @@ Tekan Tab untuk memindahkan fokus ke hasil. Gunakan panah atas dan bawah untuk b
 
 ## Pengembangan lokal
 
-Instal Xcode Command Line Tools, Rust versi stabil, Node.js 22 atau lebih baru, dan versi [pnpm](https://pnpm.io/installation) yang ditentukan di [`package.json`](../package.json). Lihat prasyarat [Tauri](https://v2.tauri.app/start/prerequisites/).
+Instal Xcode Command Line Tools, Rust versi stabil, Node.js 24 (seperti di CI), dan versi [pnpm](https://pnpm.io/installation) yang ditentukan di [`package.json`](../package.json). Lihat prasyarat [Tauri](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,3 +81,9 @@ python3 -m venv .venv-dmg
 .venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
 .venv-dmg/bin/python src-tauri/dmg/build.py
 ```
+
+## Komunitas
+
+Isi [formulir masukan](https://github.com/volunteer1024/NodeClean/issues/new/choose) dalam bahasa yang Anda sukai untuk melaporkan bug, mengusulkan fitur, memperbaiki terjemahan, atau melaporkan masalah aksesibilitas. Harap [laporkan kerentanan keamanan secara privat](https://github.com/volunteer1024/NodeClean/security/advisories/new).
+
+[Riwayat perubahan](CHANGELOG.en.md) · [Kontribusi kode atau terjemahan](CONTRIBUTING.en.md) · [Kebijakan keamanan](SECURITY.en.md) · [Pengujian dan build](https://github.com/volunteer1024/NodeClean/actions) · [Lisensi MIT](../LICENSE)
