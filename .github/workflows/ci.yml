@@ -34,6 +34,8 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           cache: true
+      - name: Test the development release without GitHub credentials
+        run: node --test tests/publish-continuous.test.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
@@ -61,6 +63,8 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: macos-15
     timeout-minutes: 45
+    outputs:
+      artifact-id: ${{ steps.bundle.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,12 +99,48 @@ jobs:
             echo
             printf '    %s\n' "$(cat "$dmg.sha256")"
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - id: bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: NodeModulesCleaner-macOS-arm64-${{ github.sha }}
+          name: NodeModulesCleaner-macOS-arm64-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             artifacts/*.dmg
             artifacts/*.dmg.sha256
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+
+  publish:
+    name: Update the public development DMG
+    needs: package
+    if: >-
+      github.repository == 'volunteer1024/NodeModulesCleaner' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-continuous
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/publish-continuous.cjs
+            /package.json
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact-id }}
+          path: artifacts
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Verify and publish the tested package
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const publish = require('./scripts/publish-continuous.cjs')
+            await publish({ github, context, core })
