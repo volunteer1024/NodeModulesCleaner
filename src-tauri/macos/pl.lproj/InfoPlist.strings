@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Aby znaleźć foldery node_modules, NodeClean potrzebuje dostępu do folderu Biurko.";
+"NSDocumentsFolderUsageDescription" = "Aby znaleźć foldery node_modules, NodeClean potrzebuje dostępu do folderu Dokumenty.";
+"NSDownloadsFolderUsageDescription" = "Aby znaleźć foldery node_modules, NodeClean potrzebuje dostępu do folderu Pobrane.";
+"NSRemovableVolumesUsageDescription" = "Aby znaleźć foldery node_modules, NodeClean potrzebuje dostępu do wybranego woluminu wymiennego.";
+"NSNetworkVolumesUsageDescription" = "Aby znaleźć foldery node_modules, NodeClean potrzebuje dostępu do wybranego woluminu sieciowego.";

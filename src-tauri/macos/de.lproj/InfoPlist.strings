@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean benötigt Zugriff auf deinen Schreibtisch, um Ordner namens „node_modules“ zu finden.";
+"NSDocumentsFolderUsageDescription" = "NodeClean benötigt Zugriff auf den Ordner „Dokumente“, um Ordner namens „node_modules“ zu finden.";
+"NSDownloadsFolderUsageDescription" = "NodeClean benötigt Zugriff auf den Ordner „Downloads“, um Ordner namens „node_modules“ zu finden.";
+"NSRemovableVolumesUsageDescription" = "NodeClean benötigt Zugriff auf das ausgewählte Wechselmedium, um Ordner namens „node_modules“ zu finden.";
+"NSNetworkVolumesUsageDescription" = "NodeClean benötigt Zugriff auf das ausgewählte Netzwerkvolume, um Ordner namens „node_modules“ zu finden.";

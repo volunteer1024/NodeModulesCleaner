@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "node_modules फ़ोल्डर खोजने के लिए NodeClean को डेस्कटॉप फ़ोल्डर तक पहुँच चाहिए।";
+"NSDocumentsFolderUsageDescription" = "node_modules फ़ोल्डर खोजने के लिए NodeClean को दस्तावेज़ फ़ोल्डर तक पहुँच चाहिए।";
+"NSDownloadsFolderUsageDescription" = "node_modules फ़ोल्डर खोजने के लिए NodeClean को डाउनलोड फ़ोल्डर तक पहुँच चाहिए।";
+"NSRemovableVolumesUsageDescription" = "node_modules फ़ोल्डर खोजने के लिए NodeClean को चुने गए हटाने योग्य वॉल्यूम तक पहुँच चाहिए।";
+"NSNetworkVolumesUsageDescription" = "node_modules फ़ोल्डर खोजने के लिए NodeClean को चुने गए नेटवर्क वॉल्यूम तक पहुँच चाहिए।";

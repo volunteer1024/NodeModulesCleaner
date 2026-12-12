@@ -1,3 +1,4 @@
+use crate::i18n::Reason;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
@@ -39,6 +40,14 @@ pub struct NodeModulesEntry {
     pub modified_ms: u64,
 }
 
+// Preserve the reason key so the webview can translate old results after a language change.
+#[derive(Serialize)]
+pub struct SkippedSample {
+    pub path: String,
+    pub reason: Reason,
+    pub code: Option<i32>,
+}
+
 #[derive(Serialize)]
 #[serde(tag = "type")]
 pub enum ScanEvent {
@@ -61,7 +70,7 @@ pub enum ScanEvent {
         scanned_dirs: u64,
         skipped_dirs: u64,
         unreadable_dirs: u64,
-        skipped_samples: Vec<String>,
+        skipped_samples: Vec<SkippedSample>,
         duration_ms: u64,
         cancelled: bool,
     },

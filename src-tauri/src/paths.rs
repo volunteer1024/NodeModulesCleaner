@@ -1,3 +1,4 @@
+use crate::i18n::{io_message, Reason};
 use crate::models::{InvalidPath, PathValidation};
 use std::ffi::{CStr, CString, OsStr};
 use std::io;
@@ -17,13 +18,13 @@ pub fn home_dir() -> Option<PathBuf> {
 
 pub fn absolute_path(path: &Path) -> io::Result<PathBuf> {
     if !path.is_absolute() {
-        return Err(invalid("请输入绝对路径，或以 ~ 开头。"));
+        return Err(Reason::AbsolutePath.invalid());
     }
 
     let mut normalized = PathBuf::from("/");
     for part in path.components().skip(1) {
         let Component::Normal(name) = part else {
-            return Err(invalid("路径不能包含上级目录（..）。"));
+            return Err(Reason::ParentPath.invalid());
         };
         // Translate macOS's three fixed short names without traversing links.
         #[cfg(target_os = "macos")]
@@ -33,10 +34,6 @@ pub fn absolute_path(path: &Path) -> io::Result<PathBuf> {
         normalized.push(name);
     }
     Ok(normalized)
-}
-
-fn invalid(message: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidInput, message)
 }
 
 pub fn open_dir_at(parent: BorrowedFd<'_>, name: &CStr) -> io::Result<OwnedFd> {
@@ -57,7 +54,8 @@ pub fn open_absolute_dir(path: &Path) -> io::Result<OwnedFd> {
     let path = absolute_path(path)?;
     let mut directory = owned_fd(unsafe { libc::open(c"/".as_ptr(), DIRECTORY_FLAGS) })?;
     for part in path.components().skip(1) {
-        let name = CString::new(part.as_os_str().as_bytes())?;
+        let name = CString::new(part.as_os_str().as_bytes())
+            .map_err(|_| Reason::InvalidCharacters.invalid())?;
         directory = open_dir_at(directory.as_fd(), &name)?;
     }
     Ok(directory)
@@ -145,7 +143,7 @@ pub fn real_path(fd: BorrowedFd<'_>, _original: &Path) -> io::Result<PathBuf> {
     let name = CStr::from_bytes_until_nul(&buffer).map_err(io::Error::other)?;
     let path = PathBuf::from(OsStr::from_bytes(name.to_bytes()));
     if !path.is_absolute() {
-        return Err(invalid("无法获取目录的完整路径。"));
+        return Err(Reason::ResolvePath.invalid());
     }
     Ok(path)
 }
@@ -180,7 +178,7 @@ pub(crate) fn is_private_directory(name: &OsStr) -> bool {
 
 fn expand(path: &str, home: Option<&Path>) -> io::Result<PathBuf> {
     if path == "~" || path.starts_with("~/") {
-        let home = home.ok_or_else(|| invalid("无法找到当前用户主目录。"))?;
+        let home = home.ok_or_else(|| Reason::NoHome.invalid())?;
         let tail = path.get(2..).unwrap_or_default().trim_start_matches('/');
         return absolute_path(&home.join(tail));
     }
@@ -190,7 +188,7 @@ fn expand(path: &str, home: Option<&Path>) -> io::Result<PathBuf> {
 pub(crate) fn scan_root(path: &str, home: Option<&Path>) -> io::Result<PathBuf> {
     let input = expand(path, home)?;
     if is_system_path(&input) {
-        return Err(invalid("此目录受系统保护。"));
+        return Err(Reason::SystemPath.invalid());
     }
     let fd = open_absolute_dir(&input)?;
     let resolved = real_path(fd.as_fd(), &input)?;
@@ -199,17 +197,17 @@ pub(crate) fn scan_root(path: &str, home: Option<&Path>) -> io::Result<PathBuf> 
             .components()
             .any(|component| is_private_directory(component.as_os_str()))
     {
-        return Err(invalid("此目录属于系统、版本控制或废纸篓。"));
+        return Err(Reason::ExcludedPath.invalid());
     }
     if resolved.parent().is_some_and(|parent| {
         parent
             .components()
             .any(|part| part.as_os_str() == "node_modules")
     }) {
-        return Err(invalid("请选择项目目录或最外层的 node_modules。"));
+        return Err(Reason::NestedPath.invalid());
     }
     if resolved.to_str().is_none() {
-        return Err(invalid("目录路径包含无法显示的字符。"));
+        return Err(Reason::InvalidCharacters.invalid());
     }
     Ok(resolved)
 }
@@ -231,7 +229,7 @@ pub fn validate_paths(paths: Vec<String>) -> PathValidation {
             }
             Err(error) => invalid.push(InvalidPath {
                 path,
-                error: error.to_string(),
+                error: io_message(&error),
             }),
         }
     }

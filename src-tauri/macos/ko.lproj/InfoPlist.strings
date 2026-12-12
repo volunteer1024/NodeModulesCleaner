@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean이 node_modules 폴더를 찾으려면 데스크탑 폴더에 접근해야 합니다.";
+"NSDocumentsFolderUsageDescription" = "NodeClean이 node_modules 폴더를 찾으려면 문서 폴더에 접근해야 합니다.";
+"NSDownloadsFolderUsageDescription" = "NodeClean이 node_modules 폴더를 찾으려면 다운로드 폴더에 접근해야 합니다.";
+"NSRemovableVolumesUsageDescription" = "NodeClean이 node_modules 폴더를 찾으려면 선택한 이동식 볼륨에 접근해야 합니다.";
+"NSNetworkVolumesUsageDescription" = "NodeClean이 node_modules 폴더를 찾으려면 선택한 네트워크 볼륨에 접근해야 합니다.";

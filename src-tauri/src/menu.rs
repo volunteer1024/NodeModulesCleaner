@@ -1,56 +1,63 @@
+use crate::i18n::t;
 use tauri::{
     menu::{Menu, MenuBuilder, MenuEvent, MenuItem, MenuItemBuilder, SubmenuBuilder},
     AppHandle, Emitter, Manager, Wry,
 };
 
 pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
+    let text = t();
     let application = SubmenuBuilder::new(app, "NodeClean")
-        .about_with_text("关于 NodeClean", None)
+        .about_with_text(&text.about, None)
         .separator()
-        .item(&action(app, "settings", "设置…", "CmdOrCtrl+Comma")?)
+        .item(&action(app, "settings", &text.settings, "CmdOrCtrl+Comma")?)
         .separator()
-        .services()
+        .services_with_text(&text.services)
         .separator()
-        .hide_with_text("隐藏 NodeClean")
-        .hide_others_with_text("隐藏其他")
-        .show_all_with_text("全部显示")
+        .hide_with_text(&text.hide)
+        .hide_others_with_text(&text.hide_others)
+        .show_all_with_text(&text.show_all)
         .separator()
-        .quit_with_text("退出 NodeClean")
+        .quit_with_text(&text.quit)
         .build()?;
-    let file = SubmenuBuilder::new(app, "文件")
-        .item(&action(app, "choose", "选择文件夹…", "CmdOrCtrl+O")?)
-        .item(&action(app, "path", "输入路径", "CmdOrCtrl+L")?)
+    let file = SubmenuBuilder::new(app, &text.file)
+        .item(&action(app, "choose", &text.choose, "CmdOrCtrl+O")?)
+        .item(&action(app, "path", &text.path, "CmdOrCtrl+L")?)
         .separator()
-        .close_window_with_text("关闭窗口")
+        .close_window_with_text(&text.close)
         .build()?;
-    let edit = SubmenuBuilder::new(app, "编辑")
-        .undo_with_text("撤销")
-        .redo_with_text("重做")
+    let edit = SubmenuBuilder::new(app, &text.edit)
+        .undo_with_text(&text.undo)
+        .redo_with_text(&text.redo)
         .separator()
-        .cut_with_text("剪切")
-        .copy_with_text("复制")
-        .paste_with_text("粘贴")
-        .item(&action(app, "select-all", "全选", "CmdOrCtrl+A")?)
+        .cut_with_text(&text.cut)
+        .copy_with_text(&text.copy)
+        .paste_with_text(&text.paste)
+        .item(&action(app, "select-all", &text.select_all, "CmdOrCtrl+A")?)
         .separator()
-        .item(&action(app, "find", "查找项目", "CmdOrCtrl+F")?)
+        .item(&action(app, "find", &text.find, "CmdOrCtrl+F")?)
         .build()?;
-    let scan = SubmenuBuilder::new(app, "扫描")
-        .item(&action(app, "scan-view", "显示扫描页面", "CmdOrCtrl+1")?)
+    let scan = SubmenuBuilder::new(app, &text.scan)
+        .item(&action(app, "scan-view", &text.scan_view, "CmdOrCtrl+1")?)
         .separator()
-        .item(&action(app, "scan-targets", "扫描目标列表", "CmdOrCtrl+R")?)
+        .item(&action(
+            app,
+            "scan-targets",
+            &text.scan_targets,
+            "CmdOrCtrl+R",
+        )?)
         .item(&action(
             app,
             "scan-home",
-            "扫描主目录",
+            &text.scan_home,
             "CmdOrCtrl+Shift+R",
         )?)
         .build()?;
-    let window = SubmenuBuilder::new(app, "窗口")
-        .minimize_with_text("最小化")
-        .maximize_with_text("缩放")
-        .fullscreen_with_text("进入全屏幕")
+    let window = SubmenuBuilder::new(app, &text.window)
+        .minimize_with_text(&text.minimize)
+        .maximize_with_text(&text.zoom)
+        .fullscreen_with_text(&text.full_screen)
         .separator()
-        .bring_all_to_front_with_text("前置全部窗口")
+        .bring_all_to_front_with_text(&text.bring_to_front)
         .build()?;
     let menu = MenuBuilder::new(app)
         .items(&[&application, &file, &edit, &scan, &window])

@@ -1,5 +1,6 @@
 import { iconButton } from "../dom";
 import { formatBytes, formatDate, formatInteger, homeRelative } from "../format";
+import { t } from "../i18n";
 import type { NodeModulesEntry } from "../api";
 
 const ROW_HEIGHT = 52;
@@ -17,6 +18,8 @@ interface Row {
   project: HTMLElement;
   path: HTMLSpanElement;
   size: HTMLSpanElement;
+  status: HTMLSpanElement;
+  sizeHint: HTMLSpanElement;
   date: HTMLTimeElement;
   reveal: HTMLButtonElement;
   remove: HTMLButtonElement;
@@ -54,6 +57,10 @@ export class VirtualList {
 
   setHome(home: string) {
     this.home = home;
+    this.refreshLanguage();
+  }
+
+  refreshLanguage() {
     this.first = -1;
     this.schedule();
   }
@@ -141,9 +148,7 @@ export class VirtualList {
     row.element.classList.toggle("is-selected", checked);
     row.checkbox.disabled = this.inaccessible;
     row.remove.disabled = this.inaccessible;
-    if (row.entry) {
-      row.element.setAttribute("aria-label", `${row.entry.project_name}，${row.path.textContent}，${row.size.textContent}，${checked ? "已选" : "未选"}`);
-    }
+    row.status.textContent = t(checked ? "rowSelected" : "rowUnselected");
   }
 
   private createRow(): Row {
@@ -157,22 +162,37 @@ export class VirtualList {
     projectInfo.className = "project-info";
     const project = document.createElement("strong");
     const path = document.createElement("span");
-    path.id = `result-path-${this.rows.length}`;
-    checkbox.setAttribute("aria-describedby", path.id);
+    project.dir = "auto";
+    path.dir = "ltr";
+    const id = `result-${this.rows.length}`;
+    project.id = `${id}-project`;
+    path.id = `${id}-path`;
     projectInfo.append(project, path);
     const size = document.createElement("span");
     size.className = "row-size";
+    size.dir = "ltr";
+    size.id = `${id}-size`;
+    const sizeHint = document.createElement("span");
+    sizeHint.id = `${id}-size-hint`;
+    sizeHint.hidden = true;
+    checkbox.setAttribute("aria-describedby", [path.id, size.id, sizeHint.id].join(" "));
+    element.setAttribute("aria-describedby", sizeHint.id);
     const date = document.createElement("time");
     date.className = "row-date modified-column";
+    date.id = `${id}-date`;
+    const status = document.createElement("span");
+    status.className = "sr-only";
+    status.id = `${id}-status`;
+    element.setAttribute("aria-labelledby", [project.id, path.id, size.id, date.id, status.id].join(" "));
     const actions = document.createElement("div");
     actions.className = "row-actions";
-    const reveal = iconButton("reveal", "在 Finder 中显示");
-    const remove = iconButton("trash", "删除");
+    const reveal = iconButton("reveal", "");
+    const remove = iconButton("trash", "");
     reveal.setAttribute("aria-describedby", path.id);
     remove.setAttribute("aria-describedby", path.id);
     actions.append(reveal, remove);
-    element.append(checkbox, projectInfo, size, date, actions);
-    const row: Row = { element, checkbox, project, path, size, date, reveal, remove, index: -1 };
+    element.append(checkbox, projectInfo, size, date, actions, status, sizeHint);
+    const row: Row = { element, checkbox, project, path, size, date, reveal, remove, status, sizeHint, index: -1 };
     checkbox.addEventListener("change", () => {
       if (row.entry) this.handlers.select(row.entry.path, checkbox.checked);
     });
@@ -217,11 +237,17 @@ export class VirtualList {
       row.path.textContent = homeRelative(item.path, this.home);
       row.path.title = item.path;
       row.size.textContent = `${item.size_incomplete ? "≥ " : ""}${formatBytes(item.size_bytes)}`;
-      row.size.title = item.size_incomplete ? "部分内容无法读取，体积为下限" : `${formatInteger(item.file_count)} 个文件`;
+      row.size.title = item.size_incomplete
+        ? t("rowIncomplete")
+        : t("rowFiles", { count: formatInteger(item.file_count) });
+      row.sizeHint.textContent = row.size.title;
       row.date.textContent = formatDate(item.modified_ms);
-      row.checkbox.setAttribute("aria-label", `选择 ${item.project_name}`);
-      row.reveal.setAttribute("aria-label", `在 Finder 中显示 ${item.project_name}`);
-      row.remove.setAttribute("aria-label", `删除 ${item.project_name}`);
+      const project = item.project_name;
+      row.checkbox.setAttribute("aria-label", t("rowSelect", { project }));
+      row.reveal.title = t("rowReveal", { project });
+      row.remove.title = t("rowDelete", { project });
+      row.reveal.setAttribute("aria-label", row.reveal.title);
+      row.remove.setAttribute("aria-label", row.remove.title);
       this.updateSelection(row);
     }
 

@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean doit accéder au dossier Bureau pour rechercher les dossiers node_modules.";
+"NSDocumentsFolderUsageDescription" = "NodeClean doit accéder au dossier Documents pour rechercher les dossiers node_modules.";
+"NSDownloadsFolderUsageDescription" = "NodeClean doit accéder au dossier Téléchargements pour rechercher les dossiers node_modules.";
+"NSRemovableVolumesUsageDescription" = "NodeClean doit accéder au volume amovible sélectionné pour rechercher les dossiers node_modules.";
+"NSNetworkVolumesUsageDescription" = "NodeClean doit accéder au volume réseau sélectionné pour rechercher les dossiers node_modules.";

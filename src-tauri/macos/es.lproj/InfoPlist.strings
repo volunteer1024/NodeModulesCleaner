@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean necesita acceder a la carpeta Escritorio para buscar carpetas node_modules.";
+"NSDocumentsFolderUsageDescription" = "NodeClean necesita acceder a la carpeta Documentos para buscar carpetas node_modules.";
+"NSDownloadsFolderUsageDescription" = "NodeClean necesita acceder a la carpeta Descargas para buscar carpetas node_modules.";
+"NSRemovableVolumesUsageDescription" = "NodeClean necesita acceder a el volumen extraíble seleccionado para buscar carpetas node_modules.";
+"NSNetworkVolumesUsageDescription" = "NodeClean necesita acceder a el volumen de red seleccionado para buscar carpetas node_modules.";

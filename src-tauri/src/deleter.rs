@@ -1,3 +1,4 @@
+use crate::i18n::{io_message, Reason};
 use crate::models::{DeleteEvent, DeleteRequest};
 use crate::paths::{
     absolute_path, is_system_path, open_absolute_dir, open_dir_at, real_path, DirEntries,
@@ -56,7 +57,7 @@ pub fn delete(request: DeleteRequest, mut emit: impl FnMut(DeleteEvent)) {
         emit(DeleteEvent::ItemResult {
             path,
             success: result.is_ok(),
-            error: result.err().map(|error| error.to_string()),
+            error: result.err().map(|error| io_message(&error)),
         });
     }
     emit(DeleteEvent::Finished {
@@ -82,7 +83,7 @@ impl Target {
         check_same(&descriptor_stat(parent.as_fd())?, &self.parent_stat)?;
         check_same(&entry_stat(parent.as_fd(), TARGET_NAME)?, &self.stat)?;
         if real_path(self.directory.as_fd(), &self.path)? != self.path {
-            return Err(invalid("清理目标的位置已变化，请重新扫描。"));
+            return Err(Reason::TargetChanged.invalid());
         }
         Ok(())
     }
@@ -92,17 +93,17 @@ fn validate_delete_target(path: &Path) -> io::Result<Target> {
     let path = absolute_path(path)?;
     check_protected(&path)?;
     check_target_name(&path)?;
-    let parent_path = path.parent().ok_or_else(|| invalid("缺少项目目录。"))?;
+    let parent_path = path.parent().ok_or_else(|| Reason::NoParent.invalid())?;
     let parent = open_absolute_dir(parent_path)?;
     let parent_real_path = real_path(parent.as_fd(), parent_path)?;
     check_protected(&parent_real_path)?;
     let parent_stat = descriptor_stat(parent.as_fd())?;
     let stat = entry_stat(parent.as_fd(), TARGET_NAME)?;
     if !is_directory(&stat) {
-        return Err(invalid("清理目标必须是真实目录，且不能是符号链接。"));
+        return Err(Reason::TargetLink.invalid());
     }
     if stat.st_dev != parent_stat.st_dev {
-        return Err(invalid("清理目标是另一个卷的挂载点。"));
+        return Err(Reason::TargetMount.invalid());
     }
 
     let directory = open_dir_at(parent.as_fd(), TARGET_NAME)?;
@@ -111,7 +112,7 @@ fn validate_delete_target(path: &Path) -> io::Result<Target> {
     check_protected(&path)?;
     check_target_name(&path)?;
     if path.parent() != Some(parent_real_path.as_path()) {
-        return Err(invalid("清理目标的位置已变化，请重新扫描。"));
+        return Err(Reason::TargetChanged.invalid());
     }
     Ok(Target {
         path,
@@ -125,7 +126,7 @@ fn validate_delete_target(path: &Path) -> io::Result<Target> {
 
 fn check_target_name(path: &Path) -> io::Result<()> {
     if path.file_name() != Some(OsStr::new("node_modules")) {
-        return Err(invalid("清理目标的目录名必须为 node_modules。"));
+        return Err(Reason::TargetName.invalid());
     }
     Ok(())
 }
@@ -135,18 +136,14 @@ fn check_protected(path: &Path) -> io::Result<()> {
     for component in path.components() {
         let name = component.as_os_str().as_bytes();
         if after_app && name.eq_ignore_ascii_case(b"Contents") {
-            return Err(invalid("应用包 Contents 内的目录受保护。"));
+            return Err(Reason::BundlePath.invalid());
         }
         after_app = name[name.len().saturating_sub(4)..].eq_ignore_ascii_case(b".app");
     }
     if is_system_path(path) {
-        return Err(invalid("系统目录受保护。"));
+        return Err(Reason::SystemPath.invalid());
     }
     Ok(())
-}
-
-fn invalid(message: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidInput, message)
 }
 
 fn check_same(observed: &libc::stat, expected: &libc::stat) -> io::Result<()> {
@@ -154,7 +151,7 @@ fn check_same(observed: &libc::stat, expected: &libc::stat) -> io::Result<()> {
         || observed.st_ino != expected.st_ino
         || observed.st_mode & libc::S_IFMT != expected.st_mode & libc::S_IFMT
     {
-        return Err(invalid("清理目标已发生变化，请重新扫描。"));
+        return Err(Reason::TargetChanged.invalid());
     }
     Ok(())
 }
@@ -226,7 +223,7 @@ fn purge(target: Target, freed_bytes: &mut u64) -> io::Result<()> {
                 Err(error) => return Err(error),
             };
             if stat.st_dev != device {
-                return Err(invalid("清理目录内存在另一个卷的挂载点。"));
+                return Err(Reason::NestedMount.invalid());
             }
 
             if is_directory(&stat) {

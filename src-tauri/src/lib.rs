@@ -1,4 +1,5 @@
 mod deleter;
+mod i18n;
 mod menu;
 mod models;
 mod paths;
@@ -13,6 +14,7 @@ use std::{
     },
 };
 
+use i18n::{io_message, t};
 use models::{DefaultInfo, DeleteEvent, DeleteRequest, PathValidation, ScanEvent, ScanOptions};
 use tauri::{async_runtime::spawn_blocking, ipc::Channel, AppHandle, State, Theme};
 
@@ -41,10 +43,10 @@ impl Operations {
                 cancel.store(true, Ordering::Relaxed);
             }
             (Some(Operation::Scan(_)), Operation::Delete) => {
-                return Err("请等待扫描结束后再清理。".into());
+                return Err(t().wait_scan.clone());
             }
             (Some(Operation::Delete), _) => {
-                return Err("正在清理，请等待本次操作完成。".into());
+                return Err(t().wait_cleanup.clone());
             }
             (None, _) => {}
         }
@@ -96,7 +98,7 @@ impl Drop for OperationGuard {
 fn get_default_info() -> Result<DefaultInfo, String> {
     let home_dir = paths::home_dir()
         .and_then(|home| home.into_os_string().into_string().ok())
-        .ok_or("无法读取用户主目录。")?;
+        .ok_or_else(|| t().no_home.clone())?;
     Ok(DefaultInfo {
         home_dir,
         default_root: "~",
@@ -107,7 +109,7 @@ fn get_default_info() -> Result<DefaultInfo, String> {
 async fn validate_paths(paths: Vec<String>) -> Result<PathValidation, String> {
     spawn_blocking(move || paths::validate_paths(paths))
         .await
-        .map_err(|error| format!("目录校验中断：{error}"))
+        .map_err(|_| t().validation_failed.clone())
 }
 
 #[tauri::command]
@@ -128,7 +130,7 @@ async fn start_scan(
         })
     })
     .await
-    .map_err(|error| format!("扫描任务中断：{error}"))?
+    .map_err(|_| t().scan_failed.clone())?
 }
 
 #[tauri::command]
@@ -142,6 +144,15 @@ enum Appearance {
     System,
     Light,
     Dark,
+}
+
+#[tauri::command]
+fn set_language(app: AppHandle, language: String) -> Result<(), String> {
+    i18n::select(&language);
+    menu::build(&app)
+        .and_then(|menu| app.set_menu(menu))
+        .map(|_| ())
+        .map_err(|_| t().menu_failed.clone())
 }
 
 #[tauri::command]
@@ -168,28 +179,27 @@ async fn delete_node_modules(
         })
     })
     .await
-    .map_err(|error| format!("清理任务中断：{error}"))
+    .map_err(|_| t().cleanup_failed.clone())
 }
 
 #[tauri::command]
 async fn reveal_in_finder(path: String) -> Result<(), String> {
     spawn_blocking(move || {
-        let path = paths::absolute_path(Path::new(&path)).map_err(|error| error.to_string())?;
-        let _directory =
-            paths::open_absolute_dir(&path).map_err(|error| format!("无法定位目录：{error}"))?;
+        let path = paths::absolute_path(Path::new(&path)).map_err(|error| io_message(&error))?;
+        let _directory = paths::open_absolute_dir(&path).map_err(|error| io_message(&error))?;
         let opened = Command::new("/usr/bin/open")
             .arg("-R")
             .arg(&path)
             .status()
-            .map_err(|error| format!("无法打开 Finder：{error}"))?;
+            .map_err(|_| t().reveal_failed.clone())?;
         if opened.success() {
             Ok(())
         } else {
-            Err("Finder 无法显示该目录。".into())
+            Err(t().reveal_failed.clone())
         }
     })
     .await
-    .map_err(|error| format!("定位任务中断：{error}"))?
+    .map_err(|_| t().reveal_failed.clone())?
 }
 
 pub fn run() {
@@ -204,6 +214,7 @@ pub fn run() {
             start_scan,
             cancel_scan,
             set_appearance,
+            set_language,
             delete_node_modules,
             reveal_in_finder
         ])

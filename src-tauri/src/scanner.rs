@@ -1,4 +1,5 @@
-use crate::models::{NodeModulesEntry, ScanEvent, ScanOptions};
+use crate::i18n::{t, Reason};
+use crate::models::{NodeModulesEntry, ScanEvent, ScanOptions, SkippedSample};
 use crate::paths::{
     self, home_dir, is_private_directory, is_system_path, open_absolute_dir, open_dir_at,
     DirEntries,
@@ -68,7 +69,8 @@ fn scan_with_home(
             .unwrap()
             .into_iter()
             .next()
-            .unwrap_or_else(|| "请先添加要扫描的文件夹。".to_owned()));
+            .map(|sample| format!("{} — {}", sample.path, sample.reason.message(sample.code)))
+            .unwrap_or_else(|| t().no_folders.clone()));
     }
     let roots = deduplicate(&mut rules, roots);
     let worker_count = thread::available_parallelism()
@@ -278,7 +280,7 @@ struct Counters {
     skipped: AtomicU64,
     unreadable: AtomicU64,
     current: Mutex<String>,
-    samples: Mutex<Vec<String>>,
+    samples: Mutex<Vec<SkippedSample>>,
 }
 
 impl Counters {
@@ -293,10 +295,11 @@ impl Counters {
         self.skipped.fetch_add(1, Relaxed);
         if let Some(error) = error {
             if self.unreadable.fetch_add(1, Relaxed) < SAMPLE_LIMIT {
-                self.samples
-                    .lock()
-                    .unwrap()
-                    .push(format!("{}：{error}", path.display()));
+                self.samples.lock().unwrap().push(SkippedSample {
+                    path: path.to_string_lossy().into_owned(),
+                    reason: Reason::from_io(error),
+                    code: error.raw_os_error(),
+                });
             }
         }
     }
@@ -420,13 +423,8 @@ impl Walker<'_> {
 
     fn report_item(&self, path: &mut PathBuf, fd: OwnedFd) {
         let Some(display_path) = path.to_str().map(str::to_owned) else {
-            self.counters.skip(
-                path,
-                Some(&io::Error::new(
-                    io::ErrorKind::InvalidData,
-                    "目录路径包含无法显示的字符。",
-                )),
-            );
+            self.counters
+                .skip(path, Some(&Reason::InvalidCharacters.invalid()));
             return;
         };
         let stat = match fd_stat(fd.as_fd()) {
@@ -644,6 +642,24 @@ mod tests {
     use super::*;
     use std::fs;
     use std::os::unix::fs::{symlink, MetadataExt};
+
+    #[test]
+    fn skipped_samples_keep_localizable_reasons_and_original_paths() {
+        let counters = Counters::default();
+        counters.skip(
+            Path::new("/project"),
+            Some(&io::Error::from_raw_os_error(libc::EACCES)),
+        );
+        counters.skip(Path::new("a — b"), Some(&Reason::AbsolutePath.invalid()));
+        let samples = counters.samples.into_inner().unwrap();
+        assert_eq!(
+            serde_json::to_value(samples).unwrap(),
+            serde_json::json!([
+                { "path": "/project", "reason": "permission_denied", "code": libc::EACCES },
+                { "path": "a — b", "reason": "absolute_path", "code": null }
+            ])
+        );
+    }
 
     fn collect(roots: &[&Path], home: Option<&Path>, flags: (bool, bool)) -> Vec<ScanEvent> {
         let mut events = Vec::new();

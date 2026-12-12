@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "يحتاج NodeClean إلى الوصول إلى مجلد سطح المكتب للعثور على مجلدات node_modules.";
+"NSDocumentsFolderUsageDescription" = "يحتاج NodeClean إلى الوصول إلى مجلد المستندات للعثور على مجلدات node_modules.";
+"NSDownloadsFolderUsageDescription" = "يحتاج NodeClean إلى الوصول إلى مجلد التنزيلات للعثور على مجلدات node_modules.";
+"NSRemovableVolumesUsageDescription" = "يحتاج NodeClean إلى الوصول إلى وحدة التخزين المحددة القابلة للإزالة للعثور على مجلدات node_modules.";
+"NSNetworkVolumesUsageDescription" = "يحتاج NodeClean إلى الوصول إلى وحدة التخزين الشبكية المحددة للعثور على مجلدات node_modules.";

@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean 需要取用「桌面」檔案夾來尋找 node_modules 檔案夾。";
+"NSDocumentsFolderUsageDescription" = "NodeClean 需要取用「文件」檔案夾來尋找 node_modules 檔案夾。";
+"NSDownloadsFolderUsageDescription" = "NodeClean 需要取用「下載項目」檔案夾來尋找 node_modules 檔案夾。";
+"NSRemovableVolumesUsageDescription" = "NodeClean 需要取用所選的卸除式卷宗來尋找 node_modules 檔案夾。";
+"NSNetworkVolumesUsageDescription" = "NodeClean 需要取用所選的網路卷宗來尋找 node_modules 檔案夾。";

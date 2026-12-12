@@ -1,0 +1,88 @@
+# NodeClean
+
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · **العربية** · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
+
+<div dir="rtl" lang="ar">
+
+يعثر NodeClean على مجلدات `node_modules` في جهاز Mac ويعرض المساحة التي يشغلها كل مشروع. يمكنك اختيار مجلدات التبعيات التي تريد حذفها.
+
+## التثبيت
+
+يلزم جهاز Mac مزوّد بشريحة Apple ويعمل بنظام macOS 12.3 أو أحدث.
+
+1. نزّل الملف الذي ينتهي اسمه بـ `_aarch64.dmg` من [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) وافتحه.
+2. اسحب **NodeClean** من اليسار إلى مجلد **Applications** (التطبيقات) على اليمين. لاستخدام لوحة المفاتيح، حدّد NodeClean واضغط على `Command+C` لنسخه، ثم `Shift+Command+A` لفتح مجلد التطبيقات، ثم `Command+V` للصقه.
+3. بعد اكتمال النسخ، افتح NodeClean من مجلد التطبيقات.
+
+يحمل التطبيق توقيعًا محليًا من نوع ad hoc ولم يحصل على توثيق Apple. قد يعرض Gatekeeper تحذيرًا عند فتح التطبيق لأول مرة. [دليل Apple لفتح التطبيقات بأمان](https://support.apple.com/ar-sa/102445)
+
+## طريقة الاستخدام
+
+1. اختر مجلدات المشاريع وابدأ الفحص، أو اسحب مجلدًا واحدًا أو عدة مجلدات من Finder. يمكنك أيضًا فحص مجلدك الرئيسي.
+2. ابحث باسم المشروع أو مساره ورتّب النتائج حسب الحجم أو تاريخ التعديل أو المسار. يمكنك إظهار أي مجلد في Finder.
+3. حدّد المجلدات وراجع مساراتها في نافذة التأكيد. تنتقل المجلدات إلى سلة المهملات تلقائيًا. يمكنك استعادتها حتى تُفرغ السلة لتحرير المساحة. **لا يمكن التراجع عن الحذف النهائي.**
+
+## اللغة وتسهيلات الاستخدام
+
+يدعم التطبيق المبني من هذا المستودع 18 لغة. يتبع تفضيلات النظام ويستخدم الإنجليزية إذا لم يجد لغة مطابقة. من الإعدادات يمكنك تغيير اللغة واختيار المظهر الفاتح أو الداكن وزيادة التباين وتقليل الحركة وتحديد ما يُستثنى من الفحص. يتضمن ملف DMG دليل التثبيت [Install Guide](../src-tauri/dmg/install-guide.html) الذي يمكنك قراءته دون اتصال.
+
+اضغط على Tab لنقل التركيز إلى قائمة النتائج. تنقّل بالسهمين لأعلى ولأسفل، وانتقل إلى أول صف أو آخر صف بمفتاحي Home وEnd. اضغط على مفتاح المسافة لتبديل التحديد أو Return لإظهار المجلد في Finder.
+
+<div dir="ltr">
+
+`⌘` Command · `⇧` Shift · `⌫` Delete
+
+</div>
+
+| الاختصار | الإجراء |
+| --- | --- |
+| `⌘ ,` | فتح الإعدادات |
+| `⌘ 1` | العودة إلى شاشة الفحص |
+| `⌘ O` | اختيار المجلدات |
+| `⌘ L` | نقل التركيز إلى حقل المسار |
+| `⌘ F` | البحث في النتائج |
+| `⌘ R` | فحص المجلدات المحددة |
+| `⇧ ⌘ R` | فحص المجلد الرئيسي |
+| `⌘ A` | تحديد كل النتائج بعد التصفية |
+| `⌘ ⌫` | فتح نافذة تأكيد الحذف |
+| `Esc` | إيقاف الفحص أو إغلاق مربع الحوار |
+
+## التطوير المحلي
+
+ثبّت Xcode Command Line Tools والإصدار المستقر من Rust وإصدار Node.js 22 أو أحدث وإصدار [pnpm](https://pnpm.io/installation) المحدد في [`package.json`](../package.json). راجع متطلبات [Tauri](https://v2.tauri.app/start/prerequisites/).
+
+<div dir="ltr">
+
+```sh
+pnpm install --frozen-lockfile
+pnpm tauri dev
+```
+
+</div>
+
+تحقق من الترجمات وابنِ الواجهة وشغّل اختبارات Rust.
+
+<div dir="ltr">
+
+```sh
+pnpm check:i18n
+pnpm build
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+```
+
+</div>
+
+ابنِ التطبيق وأنشئ ملف DMG على جهاز Mac مزوّد بشريحة Apple. يُحفظ التطبيق في `src-tauri/target/release/bundle/macos/` وملف DMG في `src-tauri/target/release/bundle/dmg/`.
+
+<div dir="ltr">
+
+```sh
+pnpm tauri build --bundles app
+python3 -m venv .venv-dmg
+.venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
+.venv-dmg/bin/python src-tauri/dmg/build.py
+```
+
+</div>
+
+</div>

@@ -1,3 +1,4 @@
+import type nativeMessages from "../src-tauri/locales/en.json";
 import { Channel, invoke, isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -36,6 +37,8 @@ export interface NodeModulesEntry {
 
 interface ScanCounts { scanned_dirs: number; skipped_dirs: number; unreadable_dirs: number }
 
+export interface SkippedSample { path: string; reason: keyof typeof nativeMessages; code: number | null }
+
 export type ScanEvent =
   | { type: "Started" }
   | ({ type: "Batch"; items: NodeModulesEntry[] } & ScanCounts)
@@ -44,7 +47,7 @@ export type ScanEvent =
     type: "Finished";
     total_items: number;
     total_bytes: number;
-    skipped_samples: string[];
+    skipped_samples: SkippedSample[];
     duration_ms: number;
     cancelled: boolean;
   } & ScanCounts);
@@ -66,12 +69,13 @@ export const getDefaultInfo = () => invoke<DefaultInfo>("get_default_info");
 export const validatePaths = (paths: string[]) => invoke<PathValidation>("validate_paths", { paths });
 export const cancelScan = () => invoke<void>("cancel_scan");
 export const revealInFinder = (path: string) => invoke<void>("reveal_in_finder", { path });
+export const setLanguage = (language: string) => invoke<void>("set_language", { language });
 export const setAppearance = (theme: Appearance) => invoke<void>("set_appearance", { theme });
 export const observeMenu = (handle: (action: MenuAction) => void) =>
   listen<MenuAction>("nodeclean-menu", ({ payload }) => handle(payload));
 
-export async function chooseFolders(): Promise<string[]> {
-  return await open({ directory: true, multiple: true, title: "选择扫描文件夹" }) ?? [];
+export async function chooseFolders(title: string): Promise<string[]> {
+  return await open({ directory: true, multiple: true, title }) ?? [];
 }
 
 export function observeDragDrop(callback: Parameters<ReturnType<typeof getCurrentWebviewWindow>["onDragDropEvent"]>[0]) {

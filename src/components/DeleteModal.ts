@@ -2,6 +2,9 @@ import { deleteNodeModules } from "../api";
 import type { DeleteEvent, NodeModulesEntry } from "../api";
 import { get } from "../dom";
 import { errorText, formatBytes, formatInteger } from "../format";
+import { t } from "../i18n";
+
+type Outcome = Extract<DeleteEvent, { type: "Finished" }> | { type: "Interrupted"; error: unknown };
 
 const MAX_PATHS = 5;
 const MAX_FAILURES = 8;
@@ -22,7 +25,8 @@ export class DeleteModal {
   private confirmButton = get<HTMLButtonElement>("delete-confirm");
   private entries: readonly NodeModulesEntry[] = [];
   private working = false;
-  private finished = false;
+  private outcome?: Outcome;
+  private failureMessages: { label: HTMLElement; error: string | null }[] = [];
   private failureCount = 0;
   private returnFocus: HTMLElement | null = null;
   private returnPath: string | undefined;
@@ -35,7 +39,7 @@ export class DeleteModal {
     this.trash.addEventListener("change", () => this.updateMode());
     this.cancelButton.addEventListener("click", () => this.dialog.close());
     this.confirmButton.addEventListener("click", () => {
-      if (this.finished) this.dialog.close();
+      if (this.outcome) this.dialog.close();
       else void this.run();
     });
     this.dialog.addEventListener("cancel", event => {
@@ -55,6 +59,8 @@ export class DeleteModal {
       this.returnFocus = null;
       this.returnPath = undefined;
       this.entries = [];
+      this.outcome = undefined;
+      this.failureMessages = [];
     });
   }
 
@@ -63,9 +69,9 @@ export class DeleteModal {
     this.returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.returnPath = this.returnFocus?.closest<HTMLElement>(".result-row")?.dataset.path;
     this.entries = entries;
-    this.finished = false;
+    this.outcome = undefined;
+    this.failureMessages = [];
     this.failureCount = 0;
-    this.title.textContent = "确认清理";
     this.trash.checked = true;
     this.cancelButton.hidden = false;
     this.confirmButton.disabled = false;
@@ -80,41 +86,69 @@ export class DeleteModal {
     this.currentPath.textContent = "";
     for (const entry of entries.slice(0, MAX_PATHS)) {
       const item = document.createElement("li");
+      item.dir = "ltr";
       item.title = entry.path;
       item.textContent = entry.path;
       this.paths.append(item);
     }
     if (entries.length > MAX_PATHS) {
-      const extra = document.createElement("li");
-      extra.textContent = `另有 ${formatInteger(entries.length - MAX_PATHS)} 个目录`;
-      this.paths.append(extra);
+      this.paths.append(document.createElement("li"));
     }
-    this.updateMode();
+    this.refreshLanguage();
     this.dialog.showModal();
+  }
+
+  refreshLanguage() {
+    if (!this.entries.length) return;
+    for (const { label, error } of this.failureMessages) {
+      label.textContent = error ? errorText(error) : t("dialogFailed");
+    }
+    if (this.outcome) {
+      this.renderOutcome(this.outcome);
+    } else if (this.working) {
+      this.title.textContent = t(this.permanent.checked ? "dialogDeleting" : "dialogTrashing");
+      this.confirmButton.textContent = t("dialogWorking");
+      this.renderProgress();
+    } else {
+      this.title.textContent = t("dialogConfirm");
+      if (this.entries.length > MAX_PATHS && this.paths.lastElementChild) {
+        this.paths.lastElementChild.textContent = t("dialogMore", {
+          count: formatInteger(this.entries.length - MAX_PATHS),
+        });
+      }
+      this.updateMode();
+    }
   }
 
   private updateMode() {
     const estimated = formatBytes(this.entries.reduce((bytes, entry) => bytes + entry.size_bytes, 0));
-    const lowerBound = this.entries.some(entry => entry.size_incomplete) ? "至少 " : "约 ";
-    this.summary.textContent = this.permanent.checked
-      ? `${formatInteger(this.entries.length)} 个目录，预计释放 ${lowerBound}${estimated}。`
-      : `${formatInteger(this.entries.length)} 个目录，估算占用 ${lowerBound}${estimated}。`;
-    this.confirmButton.textContent = this.permanent.checked ? "确认直接永久删除" : "移到废纸篓";
+    const lowerBound = this.entries.some(entry => entry.size_incomplete);
+    this.summary.textContent = t(this.permanent.checked ? "dialogPermanentSummary" : "dialogTrashSummary", {
+      count: formatInteger(this.entries.length),
+      size: t(lowerBound ? "dialogMinimum" : "dialogApprox", { size: estimated }),
+    });
+    this.confirmButton.textContent = t(this.permanent.checked ? "dialogDeleteNow" : "dialogTrash");
     this.confirmButton.classList.toggle("button-danger", this.permanent.checked);
   }
 
+  private renderProgress() {
+    this.summary.textContent = t("dialogProcessed", {
+      done: formatInteger(this.progress.value),
+      total: formatInteger(this.progress.max),
+    });
+  }
+
   private async run() {
-    if (this.working || this.finished) return;
+    if (this.working || this.outcome) return;
     this.working = true;
     this.onWork(true);
     const permanent = this.permanent.checked;
-    this.title.textContent = permanent ? "正在永久删除" : "正在移到废纸篓";
-    this.summary.textContent = `0 / ${formatInteger(this.entries.length)} 个目录`;
+    this.refreshLanguage();
     this.confirmation.hidden = true;
     this.progressArea.hidden = false;
     this.cancelButton.hidden = true;
     this.confirmButton.disabled = true;
-    this.confirmButton.textContent = "处理中…";
+    this.currentPath.dir = "ltr";
     this.title.tabIndex = -1;
     this.title.focus({ preventScroll: true });
 
@@ -122,9 +156,7 @@ export class DeleteModal {
       await deleteNodeModules({ paths: this.entries.map(entry => entry.path), permanent }, event => this.handle(event));
     } catch (error) {
       if (!this.working) return;
-      this.title.textContent = "清理中断";
-      this.summary.textContent = errorText(error);
-      this.finish();
+      this.finish({ type: "Interrupted", error });
     }
   }
 
@@ -133,45 +165,62 @@ export class DeleteModal {
     switch (event.type) {
       case "Progress":
         this.progress.value = event.completed;
-        this.summary.textContent = `${formatInteger(event.completed)} / ${formatInteger(event.total)} 个目录`;
+        this.renderProgress();
         this.currentPath.textContent = event.current_path;
         this.currentPath.title = event.current_path;
         break;
       case "ItemResult":
         if (event.success) this.onRemove(event.path);
-        else this.recordFailure(event.path, event.error ?? "清理失败");
+        else this.recordFailure(event.path, event.error);
         break;
-      case "Finished": {
+      case "Finished":
         this.progress.value = this.progress.max;
-        this.title.textContent = event.failed ? "清理已结束" : "清理完成";
-        const succeeded = event.permanent
-          ? `已永久删除 ${formatInteger(event.succeeded)} 个目录，释放空间估算为 ${formatBytes(event.freed_bytes)}`
-          : `已移到废纸篓 ${formatInteger(event.succeeded)} 个目录`;
-        this.summary.textContent = `${succeeded}${event.failed ? `，失败 ${formatInteger(event.failed)} 个` : ""}。`;
-        this.finish();
+        this.finish(event);
         break;
-      }
     }
   }
 
-  private recordFailure(path: string, error: string) {
+  private recordFailure(path: string, error: string | null) {
     this.failureCount += 1;
     if (this.failureCount > MAX_FAILURES) return;
     const item = document.createElement("li");
-    item.title = path;
-    item.textContent = `${path}　${error}`;
+    const directory = document.createElement("bdi");
+    directory.dir = "ltr";
+    directory.textContent = path;
+    const label = document.createElement("span");
+    label.textContent = error ? errorText(error) : t("dialogFailed");
+    this.failureMessages.push({ label, error });
+    item.append(directory, " · ", label);
     this.failures.hidden = false;
     this.failures.append(item);
   }
 
-  private finish() {
-    this.working = false;
-    this.finished = true;
+  private renderOutcome(result: Outcome) {
+    if (result.type === "Interrupted") {
+      this.title.textContent = t("dialogInterrupted");
+      this.summary.textContent = errorText(result.error);
+    } else {
+      this.title.textContent = t(result.failed ? "dialogFinished" : "dialogComplete");
+      const count = formatInteger(result.succeeded);
+      const succeeded = result.permanent
+        ? t("dialogDeleted", { count, size: formatBytes(result.freed_bytes) })
+        : t("dialogTrashed", { count });
+      this.summary.textContent = result.failed
+        ? [succeeded, t("dialogFailedCount", { count: formatInteger(result.failed) })].join(" · ")
+        : succeeded;
+    }
+    this.currentPath.removeAttribute("dir");
     this.currentPath.textContent = this.failureCount > MAX_FAILURES
-      ? `另有 ${formatInteger(this.failureCount - MAX_FAILURES)} 项失败`
+      ? t("dialogMoreFailures", { count: formatInteger(this.failureCount - MAX_FAILURES) })
       : "";
     this.currentPath.title = "";
-    this.confirmButton.textContent = "完成";
+    this.confirmButton.textContent = t("dialogDone");
+  }
+
+  private finish(result: Outcome) {
+    this.working = false;
+    this.outcome = result;
+    this.renderOutcome(result);
     this.confirmButton.disabled = false;
     this.confirmButton.classList.remove("button-danger");
     this.confirmButton.focus();

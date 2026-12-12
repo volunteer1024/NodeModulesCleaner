@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean cần truy cập thư mục Màn hình nền để tìm các thư mục node_modules.";
+"NSDocumentsFolderUsageDescription" = "NodeClean cần truy cập thư mục Tài liệu để tìm các thư mục node_modules.";
+"NSDownloadsFolderUsageDescription" = "NodeClean cần truy cập thư mục Tải về để tìm các thư mục node_modules.";
+"NSRemovableVolumesUsageDescription" = "NodeClean cần truy cập ổ đĩa di động đã chọn để tìm các thư mục node_modules.";
+"NSNetworkVolumesUsageDescription" = "NodeClean cần truy cập ổ đĩa mạng đã chọn để tìm các thư mục node_modules.";

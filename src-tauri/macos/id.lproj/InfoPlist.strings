@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "NodeClean memerlukan akses ke folder Desktop untuk mencari folder node_modules.";
+"NSDocumentsFolderUsageDescription" = "NodeClean memerlukan akses ke folder Dokumen untuk mencari folder node_modules.";
+"NSDownloadsFolderUsageDescription" = "NodeClean memerlukan akses ke folder Unduhan untuk mencari folder node_modules.";
+"NSRemovableVolumesUsageDescription" = "NodeClean memerlukan akses ke volume lepasan yang dipilih untuk mencari folder node_modules.";
+"NSNetworkVolumesUsageDescription" = "NodeClean memerlukan akses ke volume jaringan yang dipilih untuk mencari folder node_modules.";

@@ -1,9 +1,12 @@
 import type { Appearance } from "./api";
+import { isLanguage, languages } from "./languages";
+import type { LanguageSetting } from "./i18n";
 import { get } from "./dom";
 
 const STORAGE_KEY = "nodeclean.preferences.v1";
 
 interface Preferences {
+  language: LanguageSetting;
   appearance: Appearance;
   contrast: boolean;
   reduceMotion: boolean;
@@ -25,6 +28,7 @@ function loadPreferences(): Preferences {
     // The controls still work for the session if storage is unavailable.
   }
   return {
+    language: isLanguage(saved.language) ? saved.language : "system",
     appearance: isAppearance(saved.appearance) ? saved.appearance : "system",
     contrast: saved.contrast === true,
     reduceMotion: saved.reduceMotion === true,
@@ -34,7 +38,10 @@ function loadPreferences(): Preferences {
   };
 }
 
-export function initPreferences(onAppearance: (theme: Appearance) => void) {
+export function initPreferences(
+  onAppearance: (theme: Appearance) => void,
+  onLanguage: (setting: LanguageSetting) => void,
+) {
   const settings = loadPreferences();
   const appearanceChoices = document.querySelectorAll<HTMLInputElement>('input[name="appearance"]');
   const checkboxes = {
@@ -66,6 +73,24 @@ export function initPreferences(onAppearance: (theme: Appearance) => void) {
     }
   }
 
+  const picker = get<HTMLSelectElement>("language");
+  picker.add(new Option("", "system"));
+  for (const [code, name] of Object.entries(languages)) {
+    const option = new Option(name, code);
+    option.lang = code;
+    option.dir = code === "ar" ? "rtl" : "ltr";
+    picker.add(option);
+  }
+  picker.value = settings.language;
+  picker.addEventListener("change", () => {
+    settings.language = isLanguage(picker.value) ? picker.value : "system";
+    onLanguage(settings.language);
+    save();
+  });
+  window.addEventListener("languagechange", () => {
+    if (settings.language === "system") onLanguage("system");
+  });
+
   for (const choice of appearanceChoices) {
     choice.checked = choice.value === settings.appearance;
     choice.addEventListener("change", () => {
@@ -85,6 +110,7 @@ export function initPreferences(onAppearance: (theme: Appearance) => void) {
     });
   }
 
+  onLanguage(settings.language);
   applyAccessibility();
   applyAppearance();
 }

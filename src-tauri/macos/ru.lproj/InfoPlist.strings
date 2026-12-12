@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Для поиска папок node_modules приложению NodeClean нужен доступ к папке «Рабочий стол».";
+"NSDocumentsFolderUsageDescription" = "Для поиска папок node_modules приложению NodeClean нужен доступ к папке «Документы».";
+"NSDownloadsFolderUsageDescription" = "Для поиска папок node_modules приложению NodeClean нужен доступ к папке «Загрузки».";
+"NSRemovableVolumesUsageDescription" = "Для поиска папок node_modules приложению NodeClean нужен доступ к выбранному съемному тому.";
+"NSNetworkVolumesUsageDescription" = "Для поиска папок node_modules приложению NodeClean нужен доступ к выбранному сетевому тому.";

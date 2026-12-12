@@ -1,0 +1,68 @@
+# NodeClean
+
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · **Türkçe** · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
+
+NodeClean, Mac’inizdeki `node_modules` klasörlerini bulur ve her projenin ne kadar yer kapladığını gösterir. Hangi bağımlılık klasörlerinin silineceğini siz seçersiniz.
+
+## Kurulum
+
+Apple çipli ve macOS 12.3 veya daha yeni bir sürümü çalıştıran bir Mac gerekir.
+
+1. [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest) sayfasından adı `_aarch64.dmg` ile biten dosyayı indirip açın.
+2. Soldaki **NodeClean** simgesini sağdaki **Applications** (Uygulamalar) klasörüne sürükleyin. Klavyeyle yüklemek için NodeClean’i seçin. Kopyalamak için `Command+C`, Uygulamalar’ı açmak için `Shift+Command+A` ve yapıştırmak için `Command+V` tuşlarına basın.
+3. Kopyalama bitince NodeClean’i Uygulamalar klasöründen açın.
+
+Uygulama ad hoc imzalıdır ve Apple tarafından noter onayından geçirilmemiştir. İlk açılışta Gatekeeper bir uyarı gösterebilir. [Apple’ın uygulamaları güvenle açma kılavuzu](https://support.apple.com/tr-tr/102445)
+
+## Kullanım
+
+1. Proje klasörlerini seçip taramayı başlatın veya Finder’dan bir ya da daha fazla klasör sürükleyin. Ana klasörünüzü de tarayabilirsiniz.
+2. Proje adına veya yola göre arayın. Boyuta, değiştirme tarihine veya yola göre sıralayın. Her klasörü Finder’da gösterebilirsiniz.
+3. Klasörleri seçin ve onay penceresinde yollarını denetleyin. Klasörler varsayılan olarak Çöp Sepeti’ne taşınır. Yer açmak için Çöp Sepeti’ni boşaltana kadar klasörleri geri alabilirsiniz. **Kalıcı silme işlemi geri alınamaz.**
+
+## Dil ve erişilebilirlik
+
+Bu depodan derlenen uygulama 18 dili destekler. Sistemin dil tercihlerini izler ve eşleşme yoksa İngilizce kullanır. Ayarlar’da dili değiştirebilir, açık veya koyu görünümü seçebilir, kontrastı artırabilir, hareketi azaltabilir ve tarama dışında tutulacak öğeleri ayarlayabilirsiniz. DMG içindeki [Install Guide](../src-tauri/dmg/install-guide.html) dosyasını çevrimdışı okuyabilirsiniz.
+
+Tab ile sonuçlara odaklanın. Yukarı ve aşağı oklarla gezinin, Home ve End ile ilk ve son satıra gidin. Boşluk tuşu seçimi değiştirir, Return klasörü Finder’da gösterir.
+
+`⌘` Command · `⇧` Shift · `⌫` Delete
+
+| Kestirme | İşlem |
+| --- | --- |
+| `⌘ ,` | Ayarlar’ı aç |
+| `⌘ 1` | Tarama ekranına dön |
+| `⌘ O` | Klasör seç |
+| `⌘ L` | Yol alanına odaklan |
+| `⌘ F` | Sonuçlarda ara |
+| `⌘ R` | Geçerli hedefleri tara |
+| `⇧ ⌘ R` | Ana klasörü tara |
+| `⌘ A` | Filtrelenen tüm sonuçları seç |
+| `⌘ ⌫` | Silme onayı penceresini aç |
+| `Esc` | Taramayı durdur veya iletişim kutusunu kapat |
+
+## Yerel geliştirme
+
+Xcode Command Line Tools’u, Rust’ın kararlı sürümünü, Node.js 22 veya daha yeni bir sürümü ve [`package.json`](../package.json) içinde belirtilen [pnpm](https://pnpm.io/installation) sürümünü yükleyin. [Tauri](https://v2.tauri.app/start/prerequisites/) ön koşullarını inceleyin.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm tauri dev
+```
+
+Çevirileri denetleyin, arayüzü derleyin ve Rust testlerini çalıştırın.
+
+```sh
+pnpm check:i18n
+pnpm build
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+```
+
+Uygulamayı ve DMG dosyasını Apple çipli bir Mac’te oluşturun. Çıktı klasörleri sırasıyla `src-tauri/target/release/bundle/macos/` ve `src-tauri/target/release/bundle/dmg/` olacaktır.
+
+```sh
+pnpm tauri build --bundles app
+python3 -m venv .venv-dmg
+.venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
+.venv-dmg/bin/python src-tauri/dmg/build.py
+```

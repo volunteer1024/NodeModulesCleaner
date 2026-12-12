@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "O NodeClean precisa acessar a pasta Mesa para encontrar pastas node_modules.";
+"NSDocumentsFolderUsageDescription" = "O NodeClean precisa acessar a pasta Documentos para encontrar pastas node_modules.";
+"NSDownloadsFolderUsageDescription" = "O NodeClean precisa acessar a pasta Downloads para encontrar pastas node_modules.";
+"NSRemovableVolumesUsageDescription" = "O NodeClean precisa acessar o volume removível selecionado para encontrar pastas node_modules.";
+"NSNetworkVolumesUsageDescription" = "O NodeClean precisa acessar o volume de rede selecionado para encontrar pastas node_modules.";

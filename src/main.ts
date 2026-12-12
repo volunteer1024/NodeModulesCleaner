@@ -1,14 +1,16 @@
 import "./styles.css";
 import * as api from "./api";
-import type { InvalidPath, MenuAction, NodeModulesEntry, ScanEvent } from "./api";
+import type { InvalidPath, MenuAction, NodeModulesEntry, ScanEvent, SkippedSample } from "./api";
 import { DeleteModal } from "./components/DeleteModal";
 import { VirtualList } from "./components/VirtualList";
 import { get, icon, iconButton } from "./dom";
-import { errorText, formatBytes, formatInteger, homeRelative } from "./format";
+import { errorText, formatBytes, formatInteger, formats, homeRelative, refreshFormats } from "./format";
+import { applyLanguage, locale, skippedReason, t, type MessageKey } from "./i18n";
 import { initPreferences } from "./preferences";
 
 const openScan = get<HTMLButtonElement>("open-scan");
 const openSettings = get<HTMLButtonElement>("open-settings");
+const mainContent = get("main-content");
 const scanPage = get("scan-page");
 const settingsPage = get("settings-page");
 const scanHeading = get("scan-heading");
@@ -59,7 +61,8 @@ const toast = get("toast");
 
 const entries = new Map<string, NodeModulesEntry>();
 const selected = new Set<string>();
-const collator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
+let activityKey: MessageKey = "ready";
+let durationMs: number | undefined;
 const native = api.isTauri();
 const month = 30 * 24 * 60 * 60 * 1000;
 const menuShortcuts: Partial<Record<string, MenuAction>> = {
@@ -93,10 +96,11 @@ let incomplete = 0;
 let scannedDirs = 0;
 let skippedDirs = 0;
 let unreadableDirs = 0;
-let skippedSamples: string[] = [];
+let skippedSamples: SkippedSample[] = [];
 let currentDir = "";
 let visible: NodeModulesEntry[] = [];
 let scanFocus: HTMLElement | null = null;
+let scanScrollTop = 0;
 let menuListening = false;
 
 const virtualList = new VirtualList(resultsScroll, get("rows"), {
@@ -117,23 +121,25 @@ function showPage(page: "scan" | "settings", restore = false) {
   if (document.querySelector("dialog[open]")) return;
   const settings = page === "settings";
   if (settings === !settingsPage.hidden) {
-    if (settings) settingsHeading.focus({ preventScroll: true });
+    if (settings) settingsHeading.focus();
     return;
   }
   const active = document.activeElement;
   if (settings) {
+    scanScrollTop = mainContent.scrollTop;
     if (active instanceof HTMLElement) scanFocus = scopeOptions.contains(active) ? scopeSummary : active;
     scopeOptions.open = false;
   }
   scanPage.hidden = settings;
   settingsPage.hidden = !settings;
+  mainContent.scrollTop = !settings && restore ? scanScrollTop : 0;
   (settings ? openScan : openSettings).removeAttribute("aria-current");
   (settings ? openSettings : openScan).setAttribute("aria-current", "page");
   if (settings) settingsHeading.focus({ preventScroll: true });
   else {
     if (restore && scanFocus?.isConnected) scanFocus.focus({ preventScroll: true });
     if (document.activeElement === settingsHeading || document.activeElement === document.body || !restore) {
-      scanHeading.focus({ preventScroll: true });
+      scanHeading.focus();
     }
     scanFocus = null;
   }
@@ -142,7 +148,7 @@ function showPage(page: "scan" | "settings", restore = false) {
 const modal = new DeleteModal(
   working => {
     deleting = working;
-    setActivity(working ? "busy" : "done", working ? "正在清理" : "清理已结束");
+    setActivity(working ? "busy" : "done", working ? "cleaning" : "cleaned");
     syncControls();
   },
   path => {
@@ -164,14 +170,21 @@ function showToast(message: string) {
 }
 
 function requireNative() {
-  if (!native) showToast("请在 macOS 上打开 NodeClean 以访问本地文件夹。");
+  if (!native) showToast(t("nativeOnly"));
   return native;
 }
 
-function setActivity(state: "idle" | "busy" | "done" | "error", message: string) {
-  activity.dataset.state = state;
+function renderActivity() {
+  const message = t(activityKey);
   if (activityText.textContent !== message) activityText.textContent = message;
-  activity.title = "";
+  activity.title = durationMs == null ? "" : t("duration", { seconds: formats.decimal.format(durationMs / 1000) });
+}
+
+function setActivity(state: "busy" | "done" | "error", key: MessageKey, duration?: number) {
+  activity.dataset.state = state;
+  activityKey = key;
+  durationMs = duration;
+  renderActivity();
 }
 
 function syncControls() {
@@ -185,13 +198,13 @@ function syncControls() {
   homeScan.disabled = !scanning && busyTargets;
   if (stopping) homeScan.setAttribute("aria-disabled", "true");
   else homeScan.removeAttribute("aria-disabled");
-  homeScanLabel.textContent = stopping ? "正在停止…" : scanning ? "停止扫描" : "扫描主目录";
+  homeScanLabel.textContent = t(stopping ? "stopping" : scanning ? "stop" : "scanHome");
   homeScanIcon.setAttribute("href", scanning ? "#icon-stop" : "#icon-scan");
   choose.disabled = busyTargets;
   pathInput.disabled = busyTargets;
   homeAdd.disabled = busyTargets || targets.some(isHome);
   targetScan.disabled = busyTargets || targets.length === 0 || scanning;
-  if (targetScanLabel) targetScanLabel.textContent = homeOnly ? "扫描主目录" : "开始扫描";
+  if (targetScanLabel) targetScanLabel.textContent = t(homeOnly ? "scanHome" : "start");
   resultsScroll.setAttribute("aria-busy", String(scanning));
   if (!scanPage.hidden && stage !== previousStage) {
     if (stage === "scanning" && active === targetScan) homeScan.focus({ preventScroll: true });
@@ -215,8 +228,9 @@ function renderTargets() {
     item.title = isHome(path) ? home || defaultRoot : path;
     const label = document.createElement("span");
     label.className = "target-chip-label";
-    label.textContent = isHome(path) ? "~ · 主目录" : homeRelative(path, home);
-    const remove = iconButton("close", `移除 ${label.textContent}`);
+    if (!isHome(path)) label.dir = "ltr";
+    label.textContent = isHome(path) ? t("home") : homeRelative(path, home);
+    const remove = iconButton("close", t("remove", { path: label.textContent }));
     remove.addEventListener("click", () => {
       replacePlaceholder = false;
       targets = targets.filter(target => target !== path);
@@ -239,8 +253,8 @@ function addHome() {
 
 function showPathErrors(invalid: InvalidPath[]) {
   targetNote.hidden = invalid.length === 0;
-  const messages = invalid.map(({ path, error }) => `${path}：${error}`);
-  targetNote.textContent = messages.join("；");
+  const messages = invalid.map(({ path, error }) => `\u2066${path}\u2069 — ${errorText(error)}`);
+  targetNote.textContent = messages.join("\n");
   targetNote.title = targetNote.textContent;
 }
 
@@ -275,7 +289,7 @@ function updateMetrics() {
   metricSize.textContent = `${incomplete ? "≥ " : ""}${formatBytes(Math.max(0, bytes))}`;
   metricSkipped.textContent = formatInteger(skippedDirs);
   skippedButton.disabled = skippedDirs === 0;
-  skippedButton.title = unreadableDirs ? `${formatInteger(unreadableDirs)} 个目录无法读取` : "查看跳过统计";
+  skippedButton.title = unreadableDirs ? t("unreadable", { count: formatInteger(unreadableDirs) }) : t("skippedHint");
 }
 
 function updateSelection() {
@@ -289,49 +303,53 @@ function updateSelection() {
   selectOld.disabled = blocked || !visible.some(entry => entry.modified_ms > 0 && entry.modified_ms <= old && !selected.has(entry.path));
   deleteSelected.disabled = blocked || selected.size === 0;
   const hiddenCount = selected.size - selectedVisible;
-  selectionCount.textContent = `已选 ${formatInteger(selected.size)} 项${hiddenCount ? `（隐藏 ${formatInteger(hiddenCount)} 项）` : ""}`;
-  selectionCount.title = selectionCount.textContent;
+  const summary = t(hiddenCount ? "selectedHidden" : "selected", {
+    count: formatInteger(selected.size),
+    hidden: formatInteger(hiddenCount),
+  });
+  if (selectionCount.textContent !== summary) selectionCount.textContent = summary;
+  selectionCount.title = summary;
   virtualList.setSelection(selected, blocked);
 }
 
 function refreshResults(fromStart = false) {
-  const query = resultSearch.value.trim().toLocaleLowerCase();
+  const query = resultSearch.value.trim().toLocaleLowerCase(locale);
   visible = [...entries.values()].filter(entry => !query
-    || entry.project_name.toLocaleLowerCase().includes(query)
-    || entry.path.toLocaleLowerCase().includes(query)
-    || (query.startsWith("~") && homeRelative(entry.path, home).toLocaleLowerCase().includes(query)));
-  const byPath = (left: NodeModulesEntry, right: NodeModulesEntry) => collator.compare(left.path, right.path);
+    || entry.project_name.toLocaleLowerCase(locale).includes(query)
+    || entry.path.toLocaleLowerCase(locale).includes(query)
+    || (query.startsWith("~") && homeRelative(entry.path, home).toLocaleLowerCase(locale).includes(query)));
+  const byPath = (left: NodeModulesEntry, right: NodeModulesEntry) => formats.collator.compare(left.path, right.path);
   if (resultSort.value === "path") visible.sort(byPath);
   else if (resultSort.value === "modified") visible.sort((left, right) => right.modified_ms - left.modified_ms || byPath(left, right));
   else visible.sort((left, right) => right.size_bytes - left.size_bytes || byPath(left, right));
   virtualList.setItems(visible, fromStart);
   updateSelection();
   viewCount.textContent = query
-    ? `${formatInteger(visible.length)} / ${formatInteger(entries.size)} 项`
+    ? `${formatInteger(visible.length)} / ${formatInteger(entries.size)}`
     : currentDir && scanning ? homeRelative(currentDir, home) : "";
   viewCount.title = scanning ? currentDir : "";
   empty.hidden = visible.length > 0;
   if (visible.length > 0) return;
   if (query && entries.size) {
     emptyIcon.setAttribute("href", "#icon-search");
-    emptyTitle.textContent = "没有匹配的目录";
-    emptyDescription.textContent = "试试其他项目名或路径。";
+    emptyTitle.textContent = t("noMatch");
+    emptyDescription.textContent = t("noMatchHint");
   } else if (scanning) {
     emptyIcon.setAttribute("href", "#icon-scan");
-    emptyTitle.textContent = "正在查找依赖目录";
-    emptyDescription.textContent = "找到结果后会立即显示。";
+    emptyTitle.textContent = t("finding");
+    emptyDescription.textContent = t("findingHint");
   } else if (scanFailed) {
     emptyIcon.setAttribute("href", "#icon-info");
-    emptyTitle.textContent = "扫描未完成";
-    emptyDescription.textContent = "请检查目标路径和文件夹访问权限。";
+    emptyTitle.textContent = t("incomplete");
+    emptyDescription.textContent = t("checkAccess");
   } else if (scanned) {
     emptyIcon.setAttribute("href", "#icon-folder-open");
-    emptyTitle.textContent = cancelled ? "扫描已停止" : "没有可清理的目录";
-    emptyDescription.textContent = cancelled ? "可以重新扫描或选择其他文件夹。" : "可以添加其他文件夹继续扫描。";
+    emptyTitle.textContent = cancelled ? t("stopped") : t("noFolders");
+    emptyDescription.textContent = cancelled ? t("retry") : t("tryOther");
   } else {
     emptyIcon.setAttribute("href", "#icon-scan");
-    emptyTitle.textContent = "等待扫描";
-    emptyDescription.textContent = "扫描主目录，或从 Finder 拖入文件夹。";
+    emptyTitle.textContent = t("waiting");
+    emptyDescription.textContent = t("waitingHint");
   }
 }
 
@@ -375,10 +393,9 @@ function scanEvent(event: ScanEvent) {
       skippedSamples = event.skipped_samples;
       scanning = false;
       stopping = false;
-      setActivity("done", cancelled ? "扫描已停止" : "扫描完成");
-      activity.title = `耗时 ${(event.duration_ms / 1000).toFixed(1)} 秒`;
+      setActivity("done", cancelled ? "stopped" : "complete", event.duration_ms);
       syncControls();
-      announceResults(`${cancelled ? "扫描已停止" : "扫描完成"}，找到 ${formatInteger(entries.size)} 个目录。`);
+      announceResults(t("foundCount", { count: formatInteger(entries.size) }));
       break;
   }
   scheduleResults();
@@ -407,7 +424,7 @@ async function scan(roots: string[]) {
   selected.clear();
   resultSearch.value = "";
   announceResults("");
-  setActivity("busy", "正在扫描");
+  setActivity("busy", "scanning");
   refreshResults(true);
   updateMetrics();
   syncControls();
@@ -428,7 +445,7 @@ async function scan(roots: string[]) {
     scanning = false;
     stopping = false;
     scanFailed = true;
-    setActivity("error", "扫描失败");
+    setActivity("error", "scanError");
     showToast(errorText(error));
     syncControls();
     scheduleResults();
@@ -469,7 +486,6 @@ function selectVisible() {
   if (!settingsPage.hidden || all.disabled) return;
   for (const entry of visible) selected.add(entry.path);
   updateSelection();
-  announceResults(selectionCount.textContent ?? "");
 }
 
 function dispatchMenu(action: MenuAction) {
@@ -503,7 +519,7 @@ function dispatchMenu(action: MenuAction) {
     case "find":
       showPage("scan");
       if (entries.size === 0) {
-        showToast(scanned ? "暂无可搜索的扫描结果。" : "扫描完成后可搜索结果。");
+        showToast(scanned ? t("nothingToSearch") : t("searchAfter"));
         return;
       }
       resultSearch.focus();
@@ -585,7 +601,7 @@ choose.addEventListener("click", async () => {
   choosing = true;
   syncControls();
   try {
-    const folders = await api.chooseFolders();
+    const folders = await api.chooseFolders(t("pickerTitle"));
     await addTargets(folders, false);
   } catch (error) {
     showToast(errorText(error));
@@ -604,7 +620,7 @@ choose.addEventListener("click", async () => {
 
 resultSearch.addEventListener("input", () => {
   refreshResults(true);
-  announceResults(`显示 ${formatInteger(visible.length)} 个目录。`, 180);
+  announceResults(t("visibleCount", { count: formatInteger(visible.length) }), 180);
 });
 resultSort.addEventListener("change", () => refreshResults(true));
 all.addEventListener("change", () => {
@@ -627,23 +643,50 @@ deleteSelected.addEventListener("click", () => {
 });
 
 get("close-skipped").addEventListener("click", () => skippedDialog.close());
-skippedButton.addEventListener("click", () => {
-  skippedDescription.textContent = `已跳过 ${formatInteger(skippedDirs)} 个目录，其中 ${formatInteger(unreadableDirs)} 个无法读取。`
-    + (skippedSamples.length ? "以下是部分路径。" : "");
-  const nodes = skippedSamples.map(sample => {
+function renderSkipped() {
+  skippedDescription.textContent = t("skippedSummary", {
+    count: formatInteger(skippedDirs),
+    unreadable: formatInteger(unreadableDirs),
+  }) + (skippedSamples.length ? " " + t("samples") : "");
+  const nodes = skippedSamples.map(({ path, reason, code }) => {
     const item = document.createElement("li");
-    item.textContent = homeRelative(sample, home);
-    item.title = sample;
+    const directory = document.createElement("bdi");
+    directory.dir = "ltr";
+    directory.textContent = homeRelative(path, home);
+    directory.title = path;
+    const detail = document.createElement("span");
+    detail.textContent = skippedReason(reason) + (code == null ? "" : ` (${code})`);
+    item.append(directory, " — ", detail);
     return item;
   });
   skippedList.replaceChildren(...nodes);
   skippedList.hidden = nodes.length === 0;
+}
+skippedButton.addEventListener("click", () => {
+  renderSkipped();
   skippedDialog.showModal();
 });
 
-renderTargets();
 initPreferences(theme => {
   if (native) void api.setAppearance(theme).catch(error => showToast(errorText(error)));
+}, setting => {
+  applyLanguage(setting);
+  refreshFormats();
+  if (native) void api.setLanguage(locale).catch(error => showToast(errorText(error)));
+  // Keep the current scan, filters, selections and focus when the language changes.
+  const focused = document.activeElement;
+  const chipIndex = [...targetList.querySelectorAll("button")].findIndex(button => button === focused);
+  toast.hidden = true;
+  showPathErrors([]);
+  announceResults("");
+  renderActivity();
+  renderTargets();
+  if (chipIndex >= 0) targetList.querySelectorAll("button")[chipIndex]?.focus({ preventScroll: true });
+  refreshResults();
+  updateMetrics();
+  virtualList.refreshLanguage();
+  modal.refreshLanguage();
+  if (skippedDialog.open) renderSkipped();
 });
 if (native) {
   void api.observeMenu(dispatchMenu).then(() => { menuListening = true; })

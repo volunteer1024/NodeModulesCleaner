@@ -1,0 +1,76 @@
+"""Build the drag-and-drop disk image from the signed Tauri app bundle."""
+
+import argparse
+import plistlib
+import subprocess
+import tempfile
+from pathlib import Path
+
+from dmgbuild import build_dmg
+
+
+def main():
+    resources = Path(__file__).resolve().parent
+    bundles = resources.parent / "target" / "release" / "bundle"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--app", type=Path, default=bundles / "macos" / "NodeClean.app")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+
+    app = args.app.resolve()
+    with (app / "Contents" / "Info.plist").open("rb") as metadata:
+        info = plistlib.load(metadata)
+    executable = app / "Contents" / "MacOS" / info["CFBundleExecutable"]
+    arch = subprocess.check_output(["/usr/bin/lipo", "-archs", executable], text=True).strip()
+    if arch != "arm64":
+        parser.error(f"Expected an Apple Silicon app bundle, got {arch}.")
+    subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", app], check=True)
+    name = f"NodeClean_{info['CFBundleShortVersionString']}_aarch64.dmg"
+    output = (args.output or bundles / "dmg" / name).resolve()
+    if output.suffix.lower() != ".dmg":
+        parser.error("Output must have the .dmg extension.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    guide_name = "Install Guide.html"
+    settings = {
+        "symlinks": {"Applications": "/Applications"},
+        "hide_extensions": [guide_name],
+        "icon_locations": {app.name: (180, 130), "Applications": (540, 130), guide_name: (360, 290)},
+        "window_rect": ((100, 100), (720, 448)),
+        "icon_size": 112,
+        "text_size": 16,
+        "format": "UDZO",
+    }
+
+    with tempfile.TemporaryDirectory(prefix=".nodeclean-dmg-", dir=output.parent) as staging:
+        candidate = Path(staging) / output.name
+        guide = Path(staging) / guide_name
+        guide.write_bytes((resources / "install-guide.html").read_bytes())
+        subprocess.run(["/usr/bin/swift", resources / "render-background.swift", guide], check=True)
+        # dmgbuild combines the 1x and 2x files into a multi-resolution TIFF.
+        settings["background"] = str(Path(staging) / "background.png")
+        settings["files"] = [str(app), str(guide)]
+        build_dmg(str(candidate), "NodeClean → Applications", settings=settings)
+        subprocess.run(["/usr/bin/hdiutil", "verify", "-quiet", candidate], check=True)
+        image = plistlib.loads(subprocess.check_output([
+            "/usr/bin/hdiutil", "attach", "-readonly", "-nobrowse", "-noautoopen", "-plist", candidate
+        ]))
+        mount = next(entry for entry in image["system-entities"] if "mount-point" in entry)
+        try:
+            root = Path(mount["mount-point"])
+            if (root / guide_name).read_bytes() != (resources / "install-guide.html").read_bytes():
+                raise RuntimeError("The installation guide failed verification.")
+            if (root / "Applications").readlink() != Path("/Applications"):
+                raise RuntimeError("The Applications shortcut is invalid.")
+            subprocess.run([
+                "/usr/bin/codesign", "--verify", "--deep", "--strict",
+                root / app.name,
+            ], check=True)
+        finally:
+            subprocess.run(["/usr/bin/hdiutil", "detach", mount["dev-entry"]], check=True)
+        candidate.replace(output)
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

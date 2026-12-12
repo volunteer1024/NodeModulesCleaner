@@ -1,0 +1,68 @@
+# NodeClean
+
+[简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md)
+
+NodeClean menemukan folder `node_modules` di Mac dan menampilkan ruang yang digunakan setiap proyek. Anda memilih sendiri folder dependensi yang akan dihapus.
+
+## Instalasi
+
+Memerlukan Mac dengan Apple silicon yang menjalankan macOS 12.3 atau lebih baru.
+
+1. Unduh file yang namanya diakhiri dengan `_aarch64.dmg` dari [GitHub Releases](https://github.com/volunteer1024/NodeClean/releases/latest), lalu buka file tersebut.
+2. Seret **NodeClean** di sebelah kiri ke **Applications** (Aplikasi) di sebelah kanan. Untuk menggunakan papan ketik, pilih NodeClean, tekan `Command+C` untuk menyalin, `Shift+Command+A` untuk membuka Aplikasi, lalu `Command+V` untuk menempelkan.
+3. Setelah penyalinan selesai, buka NodeClean dari Aplikasi.
+
+App ini menggunakan tanda tangan ad hoc dan belum dinotarisasi oleh Apple. Gatekeeper mungkin menampilkan peringatan saat Anda pertama kali membukanya. [Panduan Apple untuk membuka app dengan aman](https://support.apple.com/id-id/102445)
+
+## Cara menggunakan
+
+1. Pilih folder proyek dan mulai pemindaian, atau seret satu atau beberapa folder dari Finder. Anda juga dapat memindai folder utama.
+2. Cari berdasarkan nama proyek atau jalur, lalu urutkan berdasarkan ukuran, tanggal modifikasi, atau jalur. Anda dapat menampilkan setiap folder di Finder.
+3. Pilih folder dan periksa jalurnya di dialog konfirmasi. Secara default, folder dipindahkan ke Tong Sampah. Anda dapat memulihkannya sebelum mengosongkan Tong Sampah untuk membebaskan ruang penyimpanan. **Penghapusan permanen tidak dapat dibatalkan.**
+
+## Bahasa dan aksesibilitas
+
+App yang dibuat dari repositori ini mendukung 18 bahasa. App mengikuti preferensi sistem dan menggunakan bahasa Inggris jika tidak ada bahasa yang cocok. Di Pengaturan, Anda dapat mengubah bahasa, memilih tampilan terang atau gelap, meningkatkan kontras, mengurangi gerakan, dan mengatur pengecualian pemindaian. File [Install Guide](../src-tauri/dmg/install-guide.html) di DMG dapat dibaca secara luring.
+
+Tekan Tab untuk memindahkan fokus ke hasil. Gunakan panah atas dan bawah untuk berpindah, Home dan End untuk menuju baris pertama dan terakhir, Spasi untuk mengubah pilihan, dan Return untuk menampilkan folder di Finder.
+
+`⌘` Command · `⇧` Shift · `⌫` Delete
+
+| Pintasan | Tindakan |
+| --- | --- |
+| `⌘ ,` | Buka Pengaturan |
+| `⌘ 1` | Kembali ke layar pemindaian |
+| `⌘ O` | Pilih folder |
+| `⌘ L` | Fokus ke kolom jalur |
+| `⌘ F` | Cari dalam hasil |
+| `⌘ R` | Pindai target saat ini |
+| `⇧ ⌘ R` | Pindai folder utama |
+| `⌘ A` | Pilih semua hasil yang difilter |
+| `⌘ ⌫` | Buka dialog konfirmasi penghapusan |
+| `Esc` | Hentikan pemindaian atau tutup dialog |
+
+## Pengembangan lokal
+
+Instal Xcode Command Line Tools, Rust versi stabil, Node.js 22 atau lebih baru, dan versi [pnpm](https://pnpm.io/installation) yang ditentukan di [`package.json`](../package.json). Lihat prasyarat [Tauri](https://v2.tauri.app/start/prerequisites/).
+
+```sh
+pnpm install --frozen-lockfile
+pnpm tauri dev
+```
+
+Periksa terjemahan, kompilasi antarmuka, lalu jalankan pengujian Rust.
+
+```sh
+pnpm check:i18n
+pnpm build
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+```
+
+Buat app dan paket DMG di Mac dengan Apple silicon. Hasilnya masing-masing disimpan di `src-tauri/target/release/bundle/macos/` dan `src-tauri/target/release/bundle/dmg/`.
+
+```sh
+pnpm tauri build --bundles app
+python3 -m venv .venv-dmg
+.venv-dmg/bin/pip install -r src-tauri/dmg/requirements.txt
+.venv-dmg/bin/python src-tauri/dmg/build.py
+```
