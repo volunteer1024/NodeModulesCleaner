@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>NodeClean</title>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-node" viewBox="0 0 24 24"><path d="m12 2 8.7 5v10l-8.7 5-8.7-5V7z"/><path d="m3.3 7 8.7 5 8.7-5M12 12v10M7.7 4.5l8.7 5"/></symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/><path d="M9 9h6v6H9z"/></symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="icon-folder-open" viewBox="0 0 24 24"><path d="M3 17V7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1"/><path d="M3 17.5 5 11h16l-2 6.5a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-1.5z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 20v-6h4v6"/></symbol>
+    <symbol id="icon-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-5 2v4"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="icon-sort" viewBox="0 0 24 24"><path d="M9 4v16m-3-3 3 3 3-3m3 3V4m-3 3 3-3 3 3"/></symbol>
+    <symbol id="icon-inactive" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></symbol>
+    <symbol id="icon-reveal" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9"/><path d="M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8v.1"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="wordmark" data-tauri-drag-region>
+      <span class="wordmark-icon" aria-hidden="true"><svg class="icon"><use href="#icon-node"/></svg></span>
+      <span data-tauri-drag-region>NodeClean</span>
+    </div>
+    <nav class="workspace-nav" aria-label="应用视图">
+      <button type="button" class="nav-button" id="open-scan" aria-current="page" aria-controls="scan-page" aria-keyshortcuts="Meta+1">
+        <svg class="icon" aria-hidden="true"><use href="#icon-scan"/></svg><span>扫描</span>
+      </button>
+      <button type="button" class="nav-button" id="open-settings" aria-controls="settings-page" aria-keyshortcuts="Meta+,">
+        <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>设置</span>
+      </button>
+    </nav>
+    <div id="activity" class="activity" data-state="idle">
+      <span class="activity-dot" aria-hidden="true"></span>
+      <span id="activity-text" role="status">就绪</span>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content" tabindex="-1">
+    <section class="scan-page" id="scan-page" data-stage="ready" data-scope="home" aria-labelledby="scan-heading">
+      <header class="scan-intro">
+        <div class="intro-copy">
+          <h1 id="scan-heading" tabindex="-1">清理项目依赖</h1>
+          <p>在 Mac 上查找 <code>node_modules</code>，按项目释放空间。</p>
+        </div>
+        <div class="intro-visual" aria-hidden="true"></div>
+      </header>
+
+      <section class="targets-pane" id="targets-pane" aria-labelledby="targets-heading">
+        <div class="drop-target">
+          <div class="drop-prompt">
+            <span class="drop-icon" aria-hidden="true"><svg class="icon"><use href="#icon-folder-open"/></svg></span>
+            <div>
+              <strong>拖入项目文件夹</strong>
+              <p>可从 Finder 同时拖入多个文件夹</p>
+            </div>
+          </div>
+          <button type="button" class="button choose-button" id="choose-folders" aria-keyshortcuts="Meta+O" aria-label="选择文件夹">
+            <svg class="icon" aria-hidden="true"><use href="#icon-add"/></svg><span>选择文件夹</span>
+          </button>
+        </div>
+
+        <div class="scope-footer">
+          <div class="scope-range">
+            <h2 id="targets-heading">扫描范围</h2>
+            <ul id="target-list" class="target-list" aria-label="待扫描文件夹"></ul>
+          </div>
+          <div class="scope-actions">
+            <details class="scope-options" id="scope-options">
+              <summary class="button path-toggle">
+                <span>输入路径</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+              </summary>
+              <div class="scope-details">
+                <form id="path-form" class="path-form">
+                  <label class="sr-only" for="path-input">输入文件夹路径</label>
+                  <input id="path-input" type="text" placeholder="例如 ~/Projects" autocomplete="off" spellcheck="false" aria-keyshortcuts="Meta+L" />
+                  <button type="submit" class="button button-icon" title="添加路径" aria-label="添加路径"><svg class="icon" aria-hidden="true"><use href="#icon-add"/></svg></button>
+                </form>
+                <button type="button" class="button button-quiet button-small" id="home-add">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>添加主目录
+                </button>
+              </div>
+            </details>
+            <button id="home-scan" type="button" class="button" aria-keyshortcuts="Meta+Shift+R">
+              <svg class="icon" aria-hidden="true"><use id="home-scan-icon" href="#icon-scan"/></svg>
+              <span id="home-scan-label">扫描主目录</span>
+            </button>
+            <button id="target-scan" type="button" class="button button-primary" aria-keyshortcuts="Meta+R">
+              <span id="target-scan-label">扫描主目录</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="target-note" class="target-note" role="status" hidden></p>
+      </section>
+
+      <section class="result-panel" aria-labelledby="results-heading">
+        <div class="result-toolbar">
+          <div class="result-heading">
+            <h2 id="results-heading">扫描结果</h2>
+            <span id="view-count" class="view-count"></span>
+          </div>
+          <div class="table-tools">
+            <label class="search-field">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+              <span class="sr-only">搜索项目名或路径</span>
+              <input id="result-search" type="search" placeholder="搜索项目或路径" autocomplete="off" spellcheck="false" aria-keyshortcuts="Meta+F" />
+            </label>
+            <label class="sort-field">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sort"/></svg>
+              <span class="sr-only">排序</span>
+              <select id="result-sort">
+                <option value="size">占用空间</option>
+                <option value="modified">修改时间</option>
+                <option value="path">项目路径</option>
+              </select>
+              <svg class="icon sort-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="metrics" aria-label="扫描统计">
+          <dl class="metric metric-lead"><dt>依赖目录</dt><dd id="metric-found">0</dd></dl>
+          <dl class="metric"><dt>占用空间</dt><dd id="metric-size">0 B</dd></dl>
+          <dl class="metric"><dt>已扫目录</dt><dd id="metric-scanned">0</dd></dl>
+          <button class="metric metric-button" id="skipped-button" type="button" disabled>
+            <span>已跳过</span><strong id="metric-skipped">0</strong><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+          </button>
+        </div>
+
+        <div class="result-table">
+          <div class="result-columns" aria-label="列标题">
+            <input id="select-all" type="checkbox" aria-label="选择所有筛选结果" title="选择所有筛选结果" aria-keyshortcuts="Meta+A" disabled />
+            <span>项目 / 路径</span><span>体积</span><span class="modified-column">修改时间</span><span class="sr-only">操作</span>
+          </div>
+          <p id="result-results-help" class="sr-only">使用上、下箭头移动，Home 和 End 跳到首尾。按空格选择，按回车在 Finder 中显示。</p>
+          <div id="results-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="results-body">
+            <div id="results-scroll" class="results-scroll" role="list" aria-label="node_modules 目录" aria-describedby="result-results-help" tabindex="0">
+              <div id="rows" class="virtual-rows"></div>
+            </div>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-symbol" aria-hidden="true"><svg class="icon"><use id="empty-icon" href="#icon-scan"/></svg></span>
+              <h3 id="empty-title">等待扫描</h3>
+              <p id="empty-description"></p>
+            </div>
+          </div>
+          <footer class="result-footer">
+            <span id="selection-count">已选 0 项</span>
+            <button id="select-old" type="button" class="button button-quiet button-small select-old" title="选中筛选结果中至少 30 天未修改的目录" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-inactive"/></svg><span>选择 30 天未修改</span>
+            </button>
+            <button id="delete-selected" type="button" class="button button-danger-outline button-small" aria-keyshortcuts="Meta+Backspace" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>删除所选</span>
+            </button>
+          </footer>
+        </div>
+      </section>
+    </section>
+
+    <section class="settings-page" id="settings-page" aria-labelledby="settings-heading" hidden>
+      <div class="settings-inner">
+        <header class="page-header settings-header">
+          <h1 id="settings-heading" tabindex="-1">设置</h1>
+        </header>
+
+        <fieldset class="settings-section appearance">
+          <legend>外观</legend>
+          <div class="appearance-options">
+            <label class="appearance-option">
+              <input type="radio" name="appearance" value="system" checked />
+              <span class="appearance-preview preview-system" aria-hidden="true"><i></i></span>
+              <span>跟随系统</span>
+            </label>
+            <label class="appearance-option">
+              <input type="radio" name="appearance" value="light" />
+              <span class="appearance-preview preview-light" aria-hidden="true"><i></i></span>
+              <span>浅色</span>
+            </label>
+            <label class="appearance-option">
+              <input type="radio" name="appearance" value="dark" />
+              <span class="appearance-preview preview-dark" aria-hidden="true"><i></i></span>
+              <span>深色</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <section class="settings-section" aria-labelledby="accessibility-heading">
+          <h2 id="accessibility-heading">无障碍</h2>
+          <div class="setting-list">
+            <label class="setting-row">
+              <span><span id="pref-contrast-title">提高对比度</span><small id="pref-contrast-description">增强文字、控件和焦点边框。</small></span>
+              <input class="setting-switch" id="pref-contrast" type="checkbox" role="switch" aria-labelledby="pref-contrast-title" aria-describedby="pref-contrast-description" />
+            </label>
+            <label class="setting-row">
+              <span><span id="pref-motion-title">减少动态效果</span><small id="pref-motion-description">停用界面过渡和进度动效。</small></span>
+              <input class="setting-switch" id="pref-motion" type="checkbox" role="switch" aria-labelledby="pref-motion-title" aria-describedby="pref-motion-description" />
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="scan-settings-heading">
+          <h2 id="scan-settings-heading">扫描选项</h2>
+          <div class="setting-list">
+            <label class="setting-row">
+              <span><span id="skip-library-title">跳过主目录的 Library</span><small id="skip-library-description">扫描主目录时跳过 ~/Library。</small></span>
+              <input class="setting-switch" id="skip-library" type="checkbox" role="switch" aria-labelledby="skip-library-title" aria-describedby="skip-library-description" checked />
+            </label>
+            <label class="setting-row">
+              <span><span id="skip-caches-title">跳过开发工具缓存</span><small id="skip-caches-description">包括 .npm、.nvm 和 .pnpm-store。</small></span>
+              <input class="setting-switch" id="skip-caches" type="checkbox" role="switch" aria-labelledby="skip-caches-title" aria-describedby="skip-caches-description" checked />
+            </label>
+            <label class="setting-row">
+              <span>扫描其他隐藏目录</span>
+              <input class="setting-switch" id="include-hidden" type="checkbox" role="switch" />
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="shortcuts-heading">
+          <h2 id="shortcuts-heading">键盘快捷键</h2>
+          <dl class="shortcut-list">
+            <div><dt>打开设置</dt><dd><span class="sr-only">Command 加逗号</span><kbd aria-hidden="true">⌘ ,</kbd></dd></div>
+            <div><dt>转到扫描</dt><dd><span class="sr-only">Command 加 1</span><kbd aria-hidden="true">⌘ 1</kbd></dd></div>
+            <div><dt>选择文件夹</dt><dd><span class="sr-only">Command 加 O</span><kbd aria-hidden="true">⌘ O</kbd></dd></div>
+            <div><dt>定位路径输入框</dt><dd><span class="sr-only">Command 加 L</span><kbd aria-hidden="true">⌘ L</kbd></dd></div>
+            <div><dt>搜索结果</dt><dd><span class="sr-only">Command 加 F</span><kbd aria-hidden="true">⌘ F</kbd></dd></div>
+            <div><dt>扫描目标列表</dt><dd><span class="sr-only">Command 加 R</span><kbd aria-hidden="true">⌘ R</kbd></dd></div>
+            <div><dt>扫描主目录</dt><dd><span class="sr-only">Shift 加 Command 加 R</span><kbd aria-hidden="true">⇧ ⌘ R</kbd></dd></div>
+            <div><dt>选择筛选结果</dt><dd><span class="sr-only">Command 加 A</span><kbd aria-hidden="true">⌘ A</kbd></dd></div>
+            <div><dt>打开删除确认</dt><dd><span class="sr-only">Command 加删除键</span><kbd aria-hidden="true">⌘ ⌫</kbd></dd></div>
+            <div><dt>停止扫描或关闭对话框</dt><dd><kbd>Esc</kbd></dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drop-overlay" id="drop-overlay" hidden>
+    <div class="drop-box">
+      <div class="empty-symbol"><svg class="icon" aria-hidden="true"><use href="#icon-drop"/></svg></div>
+      <h2>松开以递归扫描</h2>
+      <p>可同时拖入多个文件夹</p>
+    </div>
+  </aside>
+
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title" aria-describedby="delete-summary">
+    <div class="dialog-content">
+      <div class="dialog-icon danger-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></div>
+      <h2 id="delete-title">确认清理</h2>
+      <p id="delete-summary" class="dialog-description" role="status" aria-atomic="true"></p>
+      <div id="delete-confirmation">
+        <ul id="delete-paths" class="dialog-paths" tabindex="0" aria-label="将要清理的目录"></ul>
+        <fieldset class="delete-mode">
+          <legend class="sr-only">删除方式</legend>
+          <label><input name="delete-mode" type="radio" value="trash" checked autofocus /><span><strong>移到废纸篓</strong><small>可从废纸篓恢复，清空废纸篓后释放空间。</small></span></label>
+          <label><input id="delete-permanent" name="delete-mode" type="radio" value="permanent" /><span><strong>直接永久删除</strong><small>跳过废纸篓，删除后无法恢复。</small></span></label>
+        </fieldset>
+      </div>
+      <div id="delete-progress-area" hidden>
+        <progress id="delete-progress" value="0" max="1" aria-label="清理进度"></progress>
+        <p id="delete-current-path" class="delete-current-path"></p>
+        <ul id="delete-failures" class="dialog-paths failures" tabindex="0" aria-label="清理失败的目录" hidden></ul>
+      </div>
+      <div class="dialog-actions">
+        <button id="delete-cancel" type="button" class="button">取消</button>
+        <button id="delete-confirm" type="button" class="button button-primary">移到废纸篓</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="skipped-dialog" class="dialog" aria-labelledby="skipped-title">
+    <div class="dialog-content">
+      <div class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg></div>
+      <h2 id="skipped-title">跳过的目录</h2>
+      <p id="skipped-description" class="dialog-description"></p>
+      <ul id="skipped-list" class="dialog-paths" tabindex="0" aria-label="未能读取的目录" hidden></ul>
+      <div class="dialog-actions"><button id="close-skipped" type="button" class="button button-primary" autofocus>关闭</button></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

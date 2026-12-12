@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>zh_CN</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>NodeClean 需要读取桌面中的文件夹来查找 node_modules。</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>NodeClean 需要读取文稿中的文件夹来查找 node_modules。</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>NodeClean 需要读取下载中的文件夹来查找 node_modules。</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>NodeClean 需要读取你要扫描的外置磁盘来查找 node_modules。</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>NodeClean 需要读取你要扫描的网络磁盘来查找 node_modules。</string>
+</dict>
+</plist>
